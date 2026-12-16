@@ -63,6 +63,10 @@
 
     /* Dashboard mobile shell */
     .mobile-header { display: none; }
+    .logo-icon { overflow: hidden; background-color: #fff; flex-shrink: 0; }
+    .logo-icon img, .logo-mark img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;
+    }
     .sidebar-overlay { display: none; }
     .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .table-responsive .data-table { min-width: 680px; }
@@ -82,9 +86,11 @@
       .mobile-menu-btn:active { background: #F3F4F6; }
       .mobile-header-logo { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: #111827; }
       .mobile-header-logo .logo-mark {
-        width: 28px; height: 28px; border-radius: 6px; background: #7B1E2B; color: #fff;
+        width: 28px; height: 28px; border-radius: 6px; background: #fff; color: #fff;
+        overflow: hidden; flex-shrink: 0;
         display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
       }
+      .mobile-header-logo .logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .sidebar-overlay {
         display: none; position: fixed; inset: 0; z-index: 250;
         background: rgba(17,24,39,0.5);

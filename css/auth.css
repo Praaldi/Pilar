@@ -55,13 +55,23 @@
 .auth-panel-logo-icon {
   width: 48px;
   height: 48px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--white);
   border-radius: var(--radius-lg);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   font-weight: 800;
   font-size: var(--font-size-xl);
+}
+
+.auth-panel-logo-icon img,
+.auth-form-mobile-logo .logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .auth-panel-logo-text {
@@ -143,8 +153,10 @@
 .auth-form-mobile-logo .logo-icon {
   width: 40px;
   height: 40px;
-  background-color: var(--primary);
+  background-color: var(--white);
   border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
