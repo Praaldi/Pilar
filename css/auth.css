@@ -537,15 +537,15 @@
 .demo-quick-btn:hover::after { opacity: 1; }
 
 .demo-siswa {
-  background-color: #EFF6FF;
-  border-color: #BFDBFE;
-  color: #1D4ED8;
+  background-color: #F8ECEE;
+  border-color: #E4C2C7;
+  color: #7B1E2B;
 }
 .demo-siswa:hover {
-  background-color: #DBEAFE;
-  border-color: #93C5FD;
+  background-color: #F0DADE;
+  border-color: #7B1E2B;
   transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(37,99,235,0.15);
+  box-shadow: 0 4px 10px rgba(123,30,43,0.15);
 }
 
 .demo-lembaga {
