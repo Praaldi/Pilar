@@ -113,8 +113,10 @@
     }
     .flash-input { animation: input-flash 0.8s ease forwards; }
 
-    @media (max-width: 360px) {
+    @media (max-width: 480px) {
       .demo-quick-login { grid-template-columns: 1fr; }
+      .demo-quick-btn { flex-direction: row; justify-content: flex-start; text-align: left; padding: 12px 14px; }
+      .demo-quick-btn .d-email { word-break: normal; }
     }
   </style>
 </head>
@@ -196,7 +198,7 @@
               <input type="checkbox" id="rememberMe">
               <label for="rememberMe">Ingat saya</label>
             </div>
-            <a href="#" class="forgot-link">Lupa kata sandi?</a>
+            <a href="#" class="forgot-link" onclick="forgotPassword(event)">Lupa kata sandi?</a>
           </div>
 
 <button type="submit" class="auth-submit" id="loginSubmit">

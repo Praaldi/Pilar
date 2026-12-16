@@ -226,6 +226,18 @@ function handleRegister(event) {
   }, 1500);
 }
 
+function forgotPassword(event) {
+  if (event) event.preventDefault();
+  const emailInput = document.getElementById('loginEmail');
+  const email = emailInput ? emailInput.value.trim() : '';
+  if (!isValidEmail(email)) {
+    showAlert('loginAlert', 'Masukkan alamat email yang valid terlebih dahulu untuk reset kata sandi.', 'error');
+    if (emailInput) emailInput.focus();
+    return;
+  }
+  showAlert('loginAlert', `Instruksi reset kata sandi telah dikirim ke ${email} (simulasi).`, 'success');
+}
+
 function socialLogin(provider) {
   showAlert(
     document.getElementById('loginAlert') ? 'loginAlert' : 'registerAlert',

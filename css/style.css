@@ -1064,7 +1064,16 @@ input, select, textarea {
 }
 
 @media (max-width: 768px) {
-  .navbar-links {
+  .container {
+    padding: 0 16px;
+  }
+
+  .navbar .container {
+    height: 64px;
+  }
+
+  .navbar-links,
+  .navbar-actions {
     display: none;
   }
 
@@ -1072,22 +1081,58 @@ input, select, textarea {
     display: flex;
   }
 
-  
-  .navbar-menu.active .navbar-links {
+  .navbar-menu.active {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
     position: absolute;
-    top: 72px;
+    top: 64px;
     left: 0;
     right: 0;
     background-color: var(--white);
-    padding: var(--spacing-lg);
+    padding: 16px;
     border-bottom: 1px solid var(--gray-200);
     box-shadow: var(--shadow-md);
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .navbar-menu.active .navbar-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .navbar-menu.active .navbar-links a {
+    padding: 12px 8px;
+    border-radius: var(--radius-md);
+  }
+
+  .navbar-menu.active .navbar-links a.active {
+    background-color: var(--primary-lighter);
+  }
+
+  .navbar-menu.active .navbar-links a.active::after {
+    display: none;
+  }
+
+  .navbar-menu.active .navbar-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .navbar-menu.active .navbar-actions .btn {
+    width: 100%;
   }
 
   .hero {
-    padding: 120px 0 60px;
+    padding: 104px 0 48px;
   }
 
   .hero-title {
@@ -1095,9 +1140,14 @@ input, select, textarea {
   }
 
   .hero-stats {
-    flex-direction: column;
-    gap: var(--spacing-lg);
-    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    justify-content: center;
+  }
+
+  .section {
+    padding: 56px 0;
   }
 
   .section-title {
@@ -1114,8 +1164,14 @@ input, select, textarea {
     grid-template-columns: 1fr;
   }
 
+  .search-section {
+    padding: 32px 0;
+  }
+
   .search-bar {
     flex-direction: column;
+    padding: 16px;
+    gap: 12px;
   }
 
   .search-field {
@@ -1133,6 +1189,11 @@ input, select, textarea {
   .cta-buttons {
     flex-direction: column;
     align-items: center;
+  }
+
+  .cta-buttons .btn {
+    width: 100%;
+    max-width: 280px;
   }
 
   .footer-grid {

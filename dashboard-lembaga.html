@@ -270,23 +270,23 @@
 
     <nav class="sidebar-nav">
       <div class="nav-label">Menu Utama</div>
-      <a class="nav-item active" onclick="showSection('beranda', this)">
+      <a class="nav-item active" data-section="beranda" onclick="showSection('beranda', this)">
         <span class="icon">📊</span> Dashboard
       </a>
-      <a class="nav-item" onclick="showSection('profil-lembaga', this)">
+      <a class="nav-item" data-section="profil-lembaga" onclick="showSection('profil-lembaga', this)">
         <span class="icon">🏫</span> Profil Lembaga
       </a>
-      <a class="nav-item" onclick="showSection('promosi', this)">
+      <a class="nav-item" data-section="promosi" onclick="showSection('promosi', this)">
         <span class="icon">📣</span> Kelola Promosi
       </a>
-      <a class="nav-item" onclick="showSection('ulasan', this)">
+      <a class="nav-item" data-section="ulasan" onclick="showSection('ulasan', this)">
         <span class="icon">⭐</span> Ulasan & Rating
       </a>
-      <a class="nav-item" onclick="showSection('statistik', this)">
+      <a class="nav-item" data-section="statistik" onclick="showSection('statistik', this)">
         <span class="icon">📈</span> Statistik
       </a>
       <div class="nav-label">Akun</div>
-      <a class="nav-item" onclick="showSection('pengaturan', this)">
+      <a class="nav-item" data-section="pengaturan" onclick="showSection('pengaturan', this)">
         <span class="icon">⚙️</span> Pengaturan
       </a>
     </nav>
@@ -298,6 +298,12 @@
     </div>
   </aside>
 
+<div class="mobile-header">
+  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu">☰</button>
+  <div class="mobile-header-logo"><span class="logo-mark">P</span> PILAR</div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
 <main class="main-content">
 
 <div class="page-section active" id="section-beranda">
@@ -307,7 +313,7 @@
           <div class="topbar-sub">Kelola profil dan promosi lembaga bimbel Anda</div>
         </div>
         <div class="topbar-actions">
-          <button class="notif-btn">🔔<span class="notif-dot"></span></button>
+          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi">🔔<span class="notif-dot" id="notifDot"></span></button>
           <span id="verifyBadge" class="status-verified">✓ Terverifikasi</span>
         </div>
       </div>
@@ -351,7 +357,7 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">📣 Promosi Aktif</div>
-            <a class="card-link" onclick="showSection('promosi', document.querySelectorAll('.nav-item')[2])">Kelola →</a>
+            <a class="card-link" onclick="showSection('promosi')">Kelola →</a>
           </div>
           <div class="promo-item">
             <div class="promo-icon">🎉</div>
@@ -382,7 +388,7 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">⭐ Ulasan Terbaru</div>
-            <a class="card-link" onclick="showSection('ulasan', document.querySelectorAll('.nav-item')[3])">Semua →</a>
+            <a class="card-link" onclick="showSection('ulasan')">Semua →</a>
           </div>
           <div class="review-item">
             <div class="review-top">
@@ -444,7 +450,8 @@
           <div style="font-size:12px;color:var(--gray-500);margin-bottom:14px;">📍 Jakarta Selatan</div>
           <span class="status-verified">✓ Terverifikasi</span>
           <div style="margin-top:16px;">
-            <button class="save-btn">Ganti Logo</button>
+            <button class="save-btn" onclick="document.getElementById('logoInput').click()">Ganti Logo</button>
+            <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="changeLogo(this)">
           </div>
           <hr style="margin:16px 0;border:none;border-top:1px solid var(--gray-200);">
           <div style="text-align:left;">
@@ -542,11 +549,11 @@
         <div class="form-grid-2 form-mb">
           <div>
             <div class="form-label">Judul Promosi</div>
-            <input class="form-input" type="text" placeholder="Contoh: Diskon 20% untuk Siswa Baru">
+            <input class="form-input" type="text" id="promoTitle" placeholder="Contoh: Diskon 20% untuk Siswa Baru">
           </div>
           <div>
             <div class="form-label">Jenis Promosi</div>
-            <select class="form-input">
+            <select class="form-input" id="promoType">
               <option>Diskon Harga</option>
               <option>Paket Spesial</option>
               <option>Gratis Percobaan</option>
@@ -557,16 +564,16 @@
         <div class="form-grid-2 form-mb">
           <div>
             <div class="form-label">Tanggal Mulai</div>
-            <input class="form-input" type="date">
+            <input class="form-input" type="date" id="promoStart">
           </div>
           <div>
             <div class="form-label">Tanggal Berakhir</div>
-            <input class="form-input" type="date">
+            <input class="form-input" type="date" id="promoEnd">
           </div>
         </div>
         <div class="form-mb">
           <div class="form-label">Deskripsi Promosi</div>
-          <textarea class="form-input" rows="3" placeholder="Jelaskan detail promosi Anda..."></textarea>
+          <textarea class="form-input" rows="3" id="promoDesc" placeholder="Jelaskan detail promosi Anda..."></textarea>
         </div>
         <div style="display:flex;gap:10px;">
           <button class="save-btn" onclick="submitPromo()">Simpan Promosi</button>
@@ -576,7 +583,7 @@
 
       <div class="card">
         <div class="card-header"><div class="card-title">Daftar Promosi</div></div>
-        <table class="data-table">
+        <table class="data-table" id="promoTable">
           <thead>
             <tr>
               <th>Judul Promosi</th>
@@ -592,28 +599,28 @@
               <td>Diskon Harga</td>
               <td>1 Nov – 31 Des 2026</td>
               <td><span class="badge active-b">Aktif</span></td>
-              <td><button style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Edit</button></td>
+              <td><button onclick="editPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Edit</button></td>
             </tr>
             <tr>
               <td><strong>Paket SNBT Spesial 2026</strong></td>
               <td>Paket Spesial</td>
               <td>1 Okt – 15 Nov 2026</td>
               <td><span class="badge expired">Berakhir</span></td>
-              <td><button style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Perpanjang</button></td>
+              <td><button onclick="extendPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Perpanjang</button></td>
             </tr>
             <tr>
               <td><strong>Gratis 1 Bulan Referral</strong></td>
               <td>Program Referral</td>
               <td>15 Nov 2026 – 15 Jan 2027</td>
               <td><span class="badge active-b">Aktif</span></td>
-              <td><button style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Edit</button></td>
+              <td><button onclick="editPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Edit</button></td>
             </tr>
             <tr>
               <td><strong>Paket Liburan Semester</strong></td>
               <td>Paket Spesial</td>
               <td>-</td>
               <td><span class="badge draft">Draft</span></td>
-              <td><button style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Publikasi</button></td>
+              <td><button onclick="publishPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Publikasi</button></td>
             </tr>
           </tbody>
         </table>
@@ -637,7 +644,7 @@
             </div>
             <div class="review-text">"Pengajar sangat profesional, materi lengkap dan mudah dipahami. Sangat membantu persiapan SNBT saya!"</div>
             <div class="review-date">2 hari lalu</div>
-            <button style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
+            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
           </div>
           <div class="review-item">
             <div class="review-top">
@@ -646,7 +653,7 @@
             </div>
             <div class="review-text">"Fasilitas bagus, lokasi strategis. Harga sedikit mahal tapi sepadan dengan kualitasnya."</div>
             <div class="review-date">5 hari lalu</div>
-            <button style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
+            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
           </div>
           <div class="review-item">
             <div class="review-top">
@@ -655,7 +662,7 @@
             </div>
             <div class="review-text">"Nilai ujian saya meningkat signifikan setelah bimbel di sini! Metode belajarnya unik dan efektif."</div>
             <div class="review-date">1 minggu lalu</div>
-            <button style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
+            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
           </div>
         </div>
         <div class="card">
@@ -751,14 +758,18 @@
           </label>
         </div>
         <div style="margin-top:20px;">
-          <button class="save-btn">Simpan Pengaturan</button>
+          <button class="save-btn" onclick="saveLembagaSettings()">Simpan Pengaturan</button>
         </div>
       </div>
     </div>
 
   </main>
 
+  <script src="js/ui.js"></script>
   <script>
+    const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const ACTION_BTN_STYLE = 'font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;';
+
     document.addEventListener('DOMContentLoaded', () => {
       const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
       const name = session.name || 'Nama Lembaga';
@@ -767,19 +778,262 @@
       document.getElementById('sidebarLembagaEmail').textContent = email;
       document.getElementById('greetingLembaga').textContent = `Dashboard – ${name} 🏫`;
       document.getElementById('lembagaCardName').textContent = name;
+
+      const savedSettings = JSON.parse(localStorage.getItem('pilar_settings_lembaga') || 'null');
+      const checks = document.querySelectorAll('#section-pengaturan input[type="checkbox"]');
+      if (Array.isArray(savedSettings)) {
+        checks.forEach((cb, i) => { if (i < savedSettings.length) cb.checked = savedSettings[i]; });
+      }
     });
 
     function showSection(id, el) {
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.getElementById('section-' + id).classList.add('active');
-      if (el) el.classList.add('active');
+      const target = document.getElementById('section-' + id);
+      if (!target) return;
+      target.classList.add('active');
+      const navEl = el || document.querySelector(`.nav-item[data-section="${id}"]`);
+      if (navEl) navEl.classList.add('active');
+      if (window.closeSidebar) closeSidebar();
     }
 
-    function showPromoForm() { document.getElementById('promoForm').style.display = 'block'; }
+    function showNotifications() {
+      openDialog({
+        title: '🔔 Notifikasi',
+        body: `
+          <ul class="pilar-notif-list">
+            <li><strong>Ulasan baru masuk!</strong> Andi Pratama memberi rating bintang 5 untuk lembagamu.<span class="notif-time">2 hari lalu</span></li>
+            <li><strong>Promosi akan berakhir</strong> "Paket SNBT Spesial 2026" sudah berakhir. Perpanjang untuk mengaktifkan kembali.<span class="notif-time">1 hari lalu</span></li>
+            <li><strong>Profil dilihat 1.247 kali</strong> Kunjungan profilmu naik 12% bulan ini.<span class="notif-time">Minggu ini</span></li>
+          </ul>`,
+        confirmText: 'Tandai Sudah Dibaca',
+        hideCancel: true,
+        onConfirm() {
+          const dot = document.getElementById('notifDot');
+          if (dot) dot.style.display = 'none';
+          showToast('Semua notifikasi ditandai sudah dibaca');
+        }
+      });
+    }
+
+    function formatTanggal(value) {
+      if (!value) return '';
+      const parts = value.split('-');
+      if (parts.length !== 3) return value;
+      const d = Number(parts[2]);
+      const m = Number(parts[1]);
+      return `${d} ${BULAN[m - 1] || parts[1]} ${parts[0]}`;
+    }
+
+    function promoBadge(status) {
+      const map = { 'Aktif': 'active-b', 'Berakhir': 'expired', 'Draft': 'draft' };
+      const cls = map[status] || 'draft';
+      return `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
+    }
+
+    function setPromoEditAction(row) {
+      const cell = row.cells[4];
+      if (!cell) return;
+      cell.innerHTML = '';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Edit';
+      btn.style.cssText = ACTION_BTN_STYLE;
+      btn.addEventListener('click', function () { editPromo(this); });
+      cell.appendChild(btn);
+    }
+
+    function showPromoForm() {
+      const form = document.getElementById('promoForm');
+      form.style.display = 'block';
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('promoTitle').focus();
+    }
+
     function hidePromoForm() { document.getElementById('promoForm').style.display = 'none'; }
-    function submitPromo() { alert('Promosi berhasil disimpan!'); hidePromoForm(); }
-    function saveLembaga() { alert('Profil lembaga berhasil disimpan!'); }
+
+    function submitPromo() {
+      const titleEl = document.getElementById('promoTitle');
+      const title = titleEl.value.trim();
+      const type = document.getElementById('promoType').value;
+      const start = formatTanggal(document.getElementById('promoStart').value);
+      const end = formatTanggal(document.getElementById('promoEnd').value);
+      if (!title) {
+        showToast('Judul promosi wajib diisi', 'error');
+        titleEl.focus();
+        return;
+      }
+      const period = start && end ? `${start} – ${end}` : '16 Des 2026 – 16 Jan 2027';
+      const tbody = document.querySelector('#promoTable tbody');
+      const row = document.createElement('tr');
+      row.innerHTML = `<td><strong></strong></td><td></td><td></td><td>${promoBadge('Aktif')}</td><td></td>`;
+      row.cells[0].querySelector('strong').textContent = title;
+      row.cells[1].textContent = type;
+      row.cells[2].textContent = period;
+      setPromoEditAction(row);
+      tbody.appendChild(row);
+
+      titleEl.value = '';
+      document.getElementById('promoStart').value = '';
+      document.getElementById('promoEnd').value = '';
+      document.getElementById('promoDesc').value = '';
+      hidePromoForm();
+      showToast('Promosi berhasil disimpan dan dipublikasikan!');
+    }
+
+    function editPromo(btn) {
+      const row = btn.closest('tr');
+      const cells = row.cells;
+      const title = cells[0].textContent.trim();
+      const type = cells[1].textContent.trim();
+      const period = cells[2].textContent.trim();
+      const status = cells[3].textContent.trim();
+
+      const types = ['Diskon Harga', 'Paket Spesial', 'Gratis Percobaan', 'Program Referral'];
+      const statuses = ['Aktif', 'Berakhir', 'Draft'];
+      const typeOptions = types.map(t => `<option${t === type ? ' selected' : ''}>${t}</option>`).join('');
+      const statusOptions = statuses.map(s => `<option${s === status ? ' selected' : ''}>${s}</option>`).join('');
+
+      openDialog({
+        title: '✏️ Edit Promosi',
+        body: `
+          <div class="form-label">Judul Promosi</div>
+          <input class="form-input" type="text" id="editPromoTitle" value="${escapeHtml(title)}">
+          <div class="form-label">Jenis Promosi</div>
+          <select class="form-input" id="editPromoType">${typeOptions}</select>
+          <div class="form-label">Periode</div>
+          <input class="form-input" type="text" id="editPromoPeriod" value="${escapeHtml(period)}">
+          <div class="form-label">Status</div>
+          <select class="form-input" id="editPromoStatus">${statusOptions}</select>`,
+        confirmText: 'Simpan Perubahan',
+        onConfirm() {
+          const newTitle = document.getElementById('editPromoTitle').value.trim();
+          if (!newTitle) {
+            showToast('Judul promosi wajib diisi', 'error');
+            return false;
+          }
+          const newType = document.getElementById('editPromoType').value;
+          const newPeriod = document.getElementById('editPromoPeriod').value.trim() || '-';
+          const newStatus = document.getElementById('editPromoStatus').value;
+          cells[0].innerHTML = '<strong></strong>';
+          cells[0].querySelector('strong').textContent = newTitle;
+          cells[1].textContent = newType;
+          cells[2].textContent = newPeriod;
+          cells[3].innerHTML = promoBadge(newStatus);
+          showToast('Promosi berhasil diperbarui!');
+        }
+      });
+    }
+
+    function extendPromo(btn) {
+      const row = btn.closest('tr');
+      const title = row.cells[0].textContent.trim();
+      openDialog({
+        title: '⏱️ Perpanjang Promosi',
+        message: `Perpanjang masa berlaku promosi "${title}" hingga 16 Jan 2027?`,
+        confirmText: 'Ya, Perpanjang',
+        onConfirm() {
+          row.cells[2].textContent = '16 Des 2026 – 16 Jan 2027';
+          row.cells[3].innerHTML = promoBadge('Aktif');
+          setPromoEditAction(row);
+          showToast(`Promosi "${title}" berhasil diperpanjang!`);
+        }
+      });
+    }
+
+    function publishPromo(btn) {
+      const row = btn.closest('tr');
+      const title = row.cells[0].textContent.trim();
+      openDialog({
+        title: '📣 Publikasikan Promosi',
+        message: `Publikasikan promosi draft "${title}" sekarang? Promosi akan langsung tampil untuk siswa.`,
+        confirmText: 'Ya, Publikasikan',
+        onConfirm() {
+          row.cells[2].textContent = '16 Des 2026 – 16 Jan 2027';
+          row.cells[3].innerHTML = promoBadge('Aktif');
+          setPromoEditAction(row);
+          showToast(`Promosi "${title}" berhasil dipublikasikan!`);
+        }
+      });
+    }
+
+    function replyReview(btn) {
+      const review = btn.closest('.review-item');
+      const reviewer = review.querySelector('.review-name').textContent.trim();
+      const existing = review.querySelector('.review-reply');
+      const previous = existing ? (existing.dataset.reply || '') : '';
+
+      openDialog({
+        title: '💬 Balas Ulasan',
+        body: `
+          <div class="form-label">Balasan untuk ${escapeHtml(reviewer)}</div>
+          <textarea class="form-input" id="reviewReplyInput" rows="4" placeholder="Tulis balasan Anda...">${escapeHtml(previous)}</textarea>`,
+        confirmText: 'Kirim Balasan',
+        onConfirm() {
+          const val = document.getElementById('reviewReplyInput').value.trim();
+          if (!val) {
+            showToast('Balasan tidak boleh kosong', 'error');
+            return false;
+          }
+          let reply = existing;
+          if (!reply) {
+            reply = document.createElement('div');
+            reply.className = 'review-reply';
+            review.appendChild(reply);
+          }
+          reply.dataset.reply = val;
+          reply.style.cssText = 'margin-top:8px;padding:10px 12px;background:var(--gray-50);border-left:3px solid var(--primary);border-radius:6px;font-size:12px;color:var(--gray-700);line-height:1.5;';
+          reply.innerHTML = `<strong>Balasan Lembaga:</strong> ${escapeHtml(val)}`;
+          btn.textContent = '✏️ Edit Balasan';
+          showToast(`Balasan untuk ${reviewer} berhasil dikirim!`);
+        }
+      });
+    }
+
+    function changeLogo(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('File logo harus berupa gambar', 'error');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const logo = document.querySelector('.lembaga-logo-big');
+        if (logo) {
+          logo.innerHTML = `<img src="${e.target.result}" alt="Logo lembaga" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
+        }
+        showToast('Logo lembaga berhasil diperbarui!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveLembaga() {
+      const input = document.getElementById('lembagaNameInput');
+      const newName = input.value.trim();
+      if (!newName) {
+        showToast('Nama lembaga tidak boleh kosong', 'error');
+        input.focus();
+        return;
+      }
+      document.getElementById('lembagaCardName').textContent = newName;
+      document.getElementById('sidebarLembagaName').textContent = newName;
+      document.getElementById('greetingLembaga').textContent = `Dashboard – ${newName} 🏫`;
+      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+      if (session.email) {
+        session.name = newName;
+        localStorage.setItem('pilar_session', JSON.stringify(session));
+      }
+      showToast('Profil lembaga berhasil disimpan!');
+    }
+
+    function saveLembagaSettings() {
+      const checks = Array.from(document.querySelectorAll('#section-pengaturan input[type="checkbox"]'))
+        .map(cb => cb.checked);
+      localStorage.setItem('pilar_settings_lembaga', JSON.stringify(checks));
+      showToast('Pengaturan berhasil disimpan!');
+    }
 
     function logout() {
       localStorage.removeItem('pilar_session');

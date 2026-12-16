@@ -276,25 +276,25 @@
 
     <nav class="sidebar-nav">
       <div class="nav-label">Overview</div>
-      <a class="nav-item active" onclick="showSection('beranda', this)">
+      <a class="nav-item active" data-section="beranda" onclick="showSection('beranda', this)">
         <span class="icon">📊</span> Dashboard
       </a>
       <div class="nav-label">Manajemen Data</div>
-      <a class="nav-item" onclick="showSection('kelola-lembaga', this)">
+      <a class="nav-item" data-section="kelola-lembaga" onclick="showSection('kelola-lembaga', this)">
         <span class="icon">🏫</span> Kelola Lembaga Bimbel
       </a>
-      <a class="nav-item" onclick="showSection('verifikasi', this)">
+      <a class="nav-item" data-section="verifikasi" onclick="showSection('verifikasi', this)">
         <span class="icon">✅</span> Verifikasi Bimbel
-        <span style="margin-left:auto;background-color:var(--error);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;">3</span>
+        <span id="verifyCountBadge" style="margin-left:auto;background-color:var(--error);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;">3</span>
       </a>
-      <a class="nav-item" onclick="showSection('kelola-pengguna', this)">
+      <a class="nav-item" data-section="kelola-pengguna" onclick="showSection('kelola-pengguna', this)">
         <span class="icon">👥</span> Kelola Pengguna
       </a>
       <div class="nav-label">Sistem</div>
-      <a class="nav-item" onclick="showSection('laporan', this)">
+      <a class="nav-item" data-section="laporan" onclick="showSection('laporan', this)">
         <span class="icon">📋</span> Laporan & Statistik
       </a>
-      <a class="nav-item" onclick="showSection('pengaturan', this)">
+      <a class="nav-item" data-section="pengaturan" onclick="showSection('pengaturan', this)">
         <span class="icon">⚙️</span> Pengaturan Sistem
       </a>
     </nav>
@@ -306,6 +306,12 @@
     </div>
   </aside>
 
+<div class="mobile-header">
+  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu">☰</button>
+  <div class="mobile-header-logo"><span class="logo-mark">P</span> PILAR</div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
 <main class="main-content">
 
 <div class="page-section active" id="section-beranda">
@@ -315,7 +321,7 @@
           <div class="topbar-sub">Pantau dan kelola seluruh ekosistem PILAR</div>
         </div>
         <div class="topbar-actions">
-          <button class="notif-btn">🔔<span class="notif-dot"></span></button>
+          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi">🔔<span class="notif-dot" id="notifDot"></span></button>
         </div>
       </div>
 
@@ -359,7 +365,7 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">⏳ Menunggu Verifikasi</div>
-            <a class="card-link" onclick="showSection('verifikasi', document.querySelectorAll('.nav-item')[2])">Lihat Semua →</a>
+            <a class="card-link" onclick="showSection('verifikasi')">Lihat Semua →</a>
           </div>
           <table class="data-table">
             <thead>
@@ -531,7 +537,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-org="Primagama">
               <td>1</td>
               <td><strong>Primagama</strong></td>
               <td>Jakarta Selatan</td>
@@ -539,11 +545,11 @@
               <td><span class="badge verified">Terverifikasi</span></td>
               <td>Jan 2024</td>
               <td class="actions">
-                <button class="btn-warn" onclick="editLembaga('Primagama')">Edit</button>
-                <button class="btn-danger" onclick="suspendLembaga('Primagama')">Suspend</button>
+                <button class="btn-warn" onclick="editLembaga(this)">Edit</button>
+                <button class="btn-danger" onclick="suspendLembaga(this)">Suspend</button>
               </td>
             </tr>
-            <tr>
+            <tr data-org="Ganesha Operation">
               <td>2</td>
               <td><strong>Ganesha Operation</strong></td>
               <td>Bandung</td>
@@ -551,11 +557,11 @@
               <td><span class="badge verified">Terverifikasi</span></td>
               <td>Feb 2024</td>
               <td class="actions">
-                <button class="btn-warn" onclick="editLembaga('Ganesha')">Edit</button>
-                <button class="btn-danger" onclick="suspendLembaga('Ganesha')">Suspend</button>
+                <button class="btn-warn" onclick="editLembaga(this)">Edit</button>
+                <button class="btn-danger" onclick="suspendLembaga(this)">Suspend</button>
               </td>
             </tr>
-            <tr>
+            <tr data-org="Neutron">
               <td>3</td>
               <td><strong>Neutron</strong></td>
               <td>Yogyakarta</td>
@@ -564,10 +570,10 @@
               <td>Mar 2024</td>
               <td class="actions">
                 <button class="btn-success" onclick="verifyAction('Neutron', 'approve')">Verifikasi</button>
-                <button class="btn-danger" onclick="suspendLembaga('Neutron')">Tolak</button>
+                <button class="btn-danger" onclick="verifyAction('Neutron', 'reject')">Tolak</button>
               </td>
             </tr>
-            <tr>
+            <tr data-org="Supercamp">
               <td>4</td>
               <td><strong>Supercamp</strong></td>
               <td>Surabaya</td>
@@ -575,11 +581,11 @@
               <td><span class="badge verified">Terverifikasi</span></td>
               <td>Apr 2024</td>
               <td class="actions">
-                <button class="btn-warn">Edit</button>
-                <button class="btn-danger">Suspend</button>
+                <button class="btn-warn" onclick="editLembaga(this)">Edit</button>
+                <button class="btn-danger" onclick="suspendLembaga(this)">Suspend</button>
               </td>
             </tr>
-            <tr>
+            <tr data-org="Brilliant">
               <td>5</td>
               <td><strong>Brilliant</strong></td>
               <td>Jakarta Barat</td>
@@ -587,8 +593,8 @@
               <td><span class="badge suspended">Suspended</span></td>
               <td>May 2024</td>
               <td class="actions">
-                <button class="btn-success">Aktifkan</button>
-                <button class="btn-danger">Hapus</button>
+                <button class="btn-success" onclick="activateLembaga(this)">Aktifkan</button>
+                <button class="btn-danger" onclick="deleteLembaga(this)">Hapus</button>
               </td>
             </tr>
           </tbody>
@@ -606,7 +612,7 @@
 
       <div style="display:flex;flex-direction:column;gap:16px;">
         
-        <div class="card">
+        <div class="card verifikasi-card" data-org="Bimbel Cerdas Bangsa">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div style="flex:1;">
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
@@ -620,21 +626,21 @@
               <div style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;">
                 Lembaga bimbingan belajar fokus pada mata pelajaran Matematika dan IPA untuk jenjang SMP dan SMA. Telah beroperasi selama 3 tahun di Depok.
               </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
+              <div class="verify-info-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Kontak</div><div style="font-weight:600;">021-8765432</div></div>
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Email</div><div style="font-weight:600;">info@cerdasbangsa.id</div></div>
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Harga</div><div style="font-weight:600;">Rp 200.000 – 350.000</div></div>
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
+            <div class="verify-actions" style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
               <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Cerdas Bangsa', 'approve')">✓ Verifikasi</button>
               <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Cerdas Bangsa', 'reject')">✕ Tolak</button>
-              <button style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
+              <button onclick="showDocuments('Bimbel Cerdas Bangsa')" style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
             </div>
           </div>
         </div>
 
-<div class="card">
+<div class="card verifikasi-card" data-org="Edumax Learning">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div style="flex:1;">
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
@@ -648,21 +654,21 @@
               <div style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;">
                 Platform bimbel hybrid (online & offline) yang menawarkan program persiapan SNBT dan ujian masuk perguruan tinggi. Berbasis di Bekasi dengan 5 tenaga pengajar berpengalaman.
               </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
+              <div class="verify-info-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Kontak</div><div style="font-weight:600;">021-9876543</div></div>
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Email</div><div style="font-weight:600;">hello@edumax.id</div></div>
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Harga</div><div style="font-weight:600;">Rp 300.000 – 500.000</div></div>
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
+            <div class="verify-actions" style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
               <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Edumax Learning', 'approve')">✓ Verifikasi</button>
               <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Edumax Learning', 'reject')">✕ Tolak</button>
-              <button style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
+              <button onclick="showDocuments('Edumax Learning')" style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
             </div>
           </div>
         </div>
 
-<div class="card">
+<div class="card verifikasi-card" data-org="Smart Kid Academy">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div style="flex:1;">
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
@@ -676,16 +682,16 @@
               <div style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;">
                 Bimbingan belajar khusus untuk anak SD dengan metode belajar kreatif dan menyenangkan. Fokus pada Matematika, Bahasa Indonesia, dan Bahasa Inggris.
               </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
+              <div class="verify-info-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Kontak</div><div style="font-weight:600;">021-5556789</div></div>
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Email</div><div style="font-weight:600;">admin@smartkid.id</div></div>
                 <div><div style="color:var(--gray-400);margin-bottom:2px;">Harga</div><div style="font-weight:600;">Rp 150.000 – 250.000</div></div>
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
+            <div class="verify-actions" style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
               <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Smart Kid Academy', 'approve')">✓ Verifikasi</button>
               <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Smart Kid Academy', 'reject')">✕ Tolak</button>
-              <button style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
+              <button onclick="showDocuments('Smart Kid Academy')" style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
             </div>
           </div>
         </div>
@@ -727,7 +733,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-user="Andi Pratama">
               <td>1</td>
               <td><strong>Andi Pratama</strong></td>
               <td>andi@gmail.com</td>
@@ -735,11 +741,11 @@
               <td><span class="badge active">Aktif</span></td>
               <td>Nov 2026</td>
               <td class="actions">
-                <button class="btn-warn">Edit</button>
-                <button class="btn-danger">Suspend</button>
+                <button class="btn-warn" onclick="editUser(this)">Edit</button>
+                <button class="btn-danger" onclick="suspendUser(this)">Suspend</button>
               </td>
             </tr>
-            <tr>
+            <tr data-user="Primagama Admin">
               <td>2</td>
               <td><strong>Primagama Admin</strong></td>
               <td>primagama@email.com</td>
@@ -747,11 +753,11 @@
               <td><span class="badge active">Aktif</span></td>
               <td>Jan 2024</td>
               <td class="actions">
-                <button class="btn-warn">Edit</button>
-                <button class="btn-danger">Suspend</button>
+                <button class="btn-warn" onclick="editUser(this)">Edit</button>
+                <button class="btn-danger" onclick="suspendUser(this)">Suspend</button>
               </td>
             </tr>
-            <tr>
+            <tr data-user="Siti Rahayu">
               <td>3</td>
               <td><strong>Siti Rahayu</strong></td>
               <td>siti@gmail.com</td>
@@ -759,11 +765,11 @@
               <td><span class="badge suspended">Suspended</span></td>
               <td>Oct 2026</td>
               <td class="actions">
-                <button class="btn-success">Aktifkan</button>
-                <button class="btn-danger">Hapus</button>
+                <button class="btn-success" onclick="activateUser(this)">Aktifkan</button>
+                <button class="btn-danger" onclick="deleteUser(this)">Hapus</button>
               </td>
             </tr>
-            <tr>
+            <tr data-user="Admin PILAR">
               <td>4</td>
               <td><strong>Admin PILAR</strong></td>
               <td>admin@pilar.id</td>
@@ -771,7 +777,7 @@
               <td><span class="badge active">Aktif</span></td>
               <td>Jan 2024</td>
               <td class="actions">
-                <button class="btn-warn">Edit</button>
+                <button class="btn-warn" onclick="editUser(this)">Edit</button>
               </td>
             </tr>
           </tbody>
@@ -786,10 +792,10 @@
           <div class="topbar-sub">Ringkasan performa platform PILAR</div>
         </div>
         <div class="topbar-actions">
-          <button class="btn-primary">📥 Export Laporan</button>
+          <button class="btn-primary" onclick="exportLaporan()">📥 Export Laporan</button>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
+      <div class="report-summary-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
         <div class="stat-card"><div class="stat-icon purple">📅</div><div><div class="stat-number">Nov 2026</div><div class="stat-label">Periode Laporan</div></div></div>
         <div class="stat-card"><div class="stat-icon green">↑</div><div><div class="stat-number">+23%</div><div class="stat-label">Pertumbuhan Pengguna</div></div></div>
         <div class="stat-card"><div class="stat-icon blue">🏆</div><div><div class="stat-number">98.2%</div><div class="stat-label">Uptime Platform</div></div></div>
@@ -818,7 +824,7 @@
           <div class="topbar-sub">Konfigurasi pengaturan platform PILAR</div>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="settings-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
         <div class="card">
           <div class="card-title" style="margin-bottom:16px;">Konfigurasi Umum</div>
           <div class="form-mb">
@@ -837,7 +843,7 @@
             <div class="form-label">Maksimal Bimbel per Perbandingan</div>
             <input class="form-input" type="number" value="5">
           </div>
-          <button class="save-btn">Simpan Konfigurasi</button>
+          <button class="save-btn" onclick="saveAdminConfig()">Simpan Konfigurasi</button>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:16px;">Pengaturan Verifikasi</div>
@@ -863,7 +869,7 @@
               <option>7 hari kerja</option>
             </select>
           </div>
-          <button class="save-btn">Simpan Pengaturan</button>
+          <button class="save-btn" onclick="saveAdminSettings()">Simpan Pengaturan</button>
         </div>
       </div>
     </div>
@@ -881,7 +887,20 @@
     </div>
   </div>
 
+  <script src="js/ui.js"></script>
   <script>
+    const LEMBAGA_STATUS = {
+      'Terverifikasi': 'verified',
+      'Menunggu': 'pending',
+      'Ditolak': 'rejected',
+      'Suspended': 'suspended'
+    };
+    const ROLE_BADGE = {
+      'Siswa': { cls: 'siswa-role' },
+      'Lembaga': { cls: 'lembaga-role' },
+      'Admin': { cls: 'admin-role' }
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
       const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
       const name = session.name || 'Admin PILAR';
@@ -889,13 +908,235 @@
       document.getElementById('sidebarAdminName').textContent = name;
       document.getElementById('sidebarAdminEmail').textContent = email;
       document.getElementById('greetingAdmin').textContent = `Dashboard Admin – ${name} 🛡️`;
+
+      const cards = document.querySelectorAll('#section-pengaturan .card');
+      if (cards.length >= 2) {
+        const savedConfig = JSON.parse(localStorage.getItem('pilar_admin_config') || 'null');
+        const configFields = cards[0].querySelectorAll('.form-input');
+        if (Array.isArray(savedConfig)) {
+          configFields.forEach((field, i) => { if (i < savedConfig.length) field.value = savedConfig[i]; });
+        }
+        const savedSettings = JSON.parse(localStorage.getItem('pilar_admin_settings') || 'null');
+        if (savedSettings) {
+          const checks = cards[1].querySelectorAll('input[type="checkbox"]');
+          if (Array.isArray(savedSettings.checks)) {
+            checks.forEach((cb, i) => { if (i < savedSettings.checks.length) cb.checked = savedSettings.checks[i]; });
+          }
+          const sla = cards[1].querySelector('select');
+          if (sla && savedSettings.sla) sla.value = savedSettings.sla;
+        }
+      }
     });
 
     function showSection(id, el) {
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.getElementById('section-' + id).classList.add('active');
-      if (el) el.classList.add('active');
+      const target = document.getElementById('section-' + id);
+      if (!target) return;
+      target.classList.add('active');
+      const navEl = el || document.querySelector(`.nav-item[data-section="${id}"]`);
+      if (navEl) navEl.classList.add('active');
+      if (window.closeSidebar) closeSidebar();
+    }
+
+    function showNotifications() {
+      openDialog({
+        title: '🔔 Notifikasi',
+        body: `
+          <ul class="pilar-notif-list">
+            <li><strong>3 pengajuan menunggu verifikasi</strong> Bimbel Cerdas Bangsa, Edumax Learning, dan Smart Kid Academy menunggu review.<span class="notif-time">5 menit lalu</span></li>
+            <li><strong>Ulasan dilaporkan</strong> Ulasan dari user123 dilaporkan sebagai spam.<span class="notif-time">5 jam lalu</span></li>
+            <li><strong>Lembaga baru terdaftar</strong> 12 lembaga baru bergabung bulan ini.<span class="notif-time">Minggu ini</span></li>
+          </ul>`,
+        confirmText: 'Tandai Sudah Dibaca',
+        hideCancel: true,
+        onConfirm() {
+          const dot = document.getElementById('notifDot');
+          if (dot) dot.style.display = 'none';
+          showToast('Semua notifikasi ditandai sudah dibaca');
+        }
+      });
+    }
+
+    function makeButton(cls, text, handler) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = cls;
+      btn.textContent = text;
+      btn.addEventListener('click', function () { handler(this); });
+      return btn;
+    }
+
+    function renumberRows(tbody) {
+      Array.from(tbody.rows).forEach((row, i) => {
+        if (row.cells[0]) row.cells[0].textContent = i + 1;
+      });
+    }
+
+    function setLembagaStatusCell(row, status) {
+      const cell = row.cells[4];
+      if (!cell) return;
+      const cls = LEMBAGA_STATUS[status] || 'pending';
+      cell.innerHTML = `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
+    }
+
+    function setLembagaActions(row, status) {
+      const cell = row.querySelector('.actions');
+      if (!cell) return;
+      cell.innerHTML = '';
+      if (status === 'Suspended') {
+        cell.appendChild(makeButton('btn-success', 'Aktifkan', activateLembaga));
+        cell.appendChild(makeButton('btn-danger', 'Hapus', deleteLembaga));
+      } else if (status === 'Ditolak') {
+        cell.appendChild(makeButton('btn-danger', 'Hapus', deleteLembaga));
+      } else {
+        cell.appendChild(makeButton('btn-warn', 'Edit', editLembaga));
+        cell.appendChild(makeButton('btn-danger', 'Suspend', suspendLembaga));
+      }
+    }
+
+    function editLembaga(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const currentName = row.cells[1].textContent.trim();
+      const currentCity = row.cells[2].textContent.trim();
+      const currentStatus = row.cells[4].textContent.trim();
+      const statuses = ['Terverifikasi', 'Menunggu', 'Ditolak', 'Suspended'];
+      const statusOptions = statuses.map(s => `<option${s === currentStatus ? ' selected' : ''}>${s}</option>`).join('');
+      openDialog({
+        title: '✏️ Edit Lembaga',
+        body: `
+          <div class="form-label">Nama Lembaga</div>
+          <input class="form-input" type="text" id="editLembagaName" value="${escapeHtml(currentName)}">
+          <div class="form-label">Kota</div>
+          <input class="form-input" type="text" id="editLembagaCity" value="${escapeHtml(currentCity)}">
+          <div class="form-label">Status</div>
+          <select class="form-input" id="editLembagaStatus">${statusOptions}</select>`,
+        confirmText: 'Simpan Perubahan',
+        onConfirm() {
+          const newName = document.getElementById('editLembagaName').value.trim();
+          const newCity = document.getElementById('editLembagaCity').value.trim();
+          const newStatus = document.getElementById('editLembagaStatus').value;
+          if (!newName || !newCity) {
+            showToast('Nama lembaga dan kota wajib diisi', 'error');
+            return false;
+          }
+          row.dataset.org = newName;
+          row.cells[1].innerHTML = '<strong></strong>';
+          row.cells[1].querySelector('strong').textContent = newName;
+          row.cells[2].textContent = newCity;
+          setLembagaStatusCell(row, newStatus);
+          setLembagaActions(row, newStatus);
+          showToast(`Data lembaga "${newName}" berhasil diperbarui!`);
+        }
+      });
+    }
+
+    function suspendLembaga(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const name = row.cells[1].textContent.trim();
+      openDialog({
+        title: '⛔ Suspend Lembaga',
+        message: `Apakah Anda yakin ingin men-suspend lembaga "${name}"? Lembaga tidak akan tampil di platform sampai diaktifkan kembali.`,
+        confirmText: 'Ya, Suspend',
+        confirmClass: 'danger',
+        onConfirm() {
+          setLembagaStatusCell(row, 'Suspended');
+          setLembagaActions(row, 'Suspended');
+          showToast(`Lembaga "${name}" telah di-suspend`, 'info');
+        }
+      });
+    }
+
+    function activateLembaga(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const name = row.cells[1].textContent.trim();
+      openDialog({
+        title: '✅ Aktifkan Lembaga',
+        message: `Aktifkan kembali lembaga "${name}"? Status lembaga akan menjadi Terverifikasi.`,
+        confirmText: 'Ya, Aktifkan',
+        confirmClass: 'success',
+        onConfirm() {
+          setLembagaStatusCell(row, 'Terverifikasi');
+          setLembagaActions(row, 'Terverifikasi');
+          showToast(`Lembaga "${name}" berhasil diaktifkan!`);
+        }
+      });
+    }
+
+    function deleteLembaga(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const name = row.cells[1].textContent.trim();
+      openDialog({
+        title: '🗑️ Hapus Lembaga',
+        message: `Hapus lembaga "${name}" secara permanen dari daftar?`,
+        confirmText: 'Ya, Hapus',
+        confirmClass: 'danger',
+        onConfirm() {
+          const tbody = row.parentNode;
+          row.remove();
+          renumberRows(tbody);
+          showToast(`Lembaga "${name}" telah dihapus`, 'info');
+        }
+      });
+    }
+
+    function showDocuments(name) {
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const docs = [
+        ['Akta Pendirian Lembaga', `akta-pendirian-${slug}.pdf`],
+        ['Nomor Induk Berusaha (NIB)', `nib-${slug}.pdf`],
+        ['KTP Pemilik / Penanggung Jawab', `ktp-penanggung-jawab-${slug}.jpg`],
+        ['Izin Operasional', `izin-operasional-${slug}.pdf`],
+        ['Foto Tempat / Ruang Kelas', `foto-ruang-${slug}.jpg`]
+      ];
+      const items = docs.map(([label, file]) =>
+        `<li><span><strong>${escapeHtml(label)}</strong><br><span style="font-size:11px;color:#6B7280;">${escapeHtml(file)}</span></span><span class="doc-status">✓ Tersedia</span></li>`
+      ).join('');
+      openDialog({
+        title: '📋 Dokumen Verifikasi',
+        body: `<p>Dokumen yang diunggah oleh <strong>${escapeHtml(name)}</strong>:</p><ul class="pilar-doc-list">${items}</ul>`,
+        confirmText: 'Tutup',
+        hideCancel: true
+      });
+    }
+
+    function updateVerificationUI(name, action) {
+      const isApprove = action === 'approve';
+      const cards = document.querySelectorAll('.verifikasi-card');
+      cards.forEach(card => {
+        const org = card.dataset.org || '';
+        const matches = org.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(org.toLowerCase());
+        if (!matches) return;
+        const badge = card.querySelector('.badge');
+        if (badge) {
+          badge.className = `badge ${isApprove ? 'verified' : 'rejected'}`;
+          badge.textContent = isApprove ? 'Terverifikasi' : 'Ditolak';
+        }
+        const actions = card.querySelector('.verify-actions');
+        if (actions) {
+          actions.innerHTML = `<span class="badge ${isApprove ? 'verified' : 'rejected'}" style="padding:10px 12px;text-align:center;">${isApprove ? '✓ Terverifikasi' : '✕ Ditolak'}</span>`;
+        }
+      });
+
+      const pendingCount = document.querySelectorAll('.verifikasi-card .badge.pending').length;
+      const navBadge = document.getElementById('verifyCountBadge');
+      if (navBadge) {
+        navBadge.textContent = pendingCount;
+        navBadge.style.display = pendingCount > 0 ? '' : 'none';
+      }
+
+      document.querySelectorAll('#section-kelola-lembaga tr[data-org]').forEach(row => {
+        const org = row.dataset.org || '';
+        const matches = org.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(org.toLowerCase());
+        if (!matches) return;
+        const status = isApprove ? 'Terverifikasi' : 'Ditolak';
+        setLembagaStatusCell(row, status);
+        setLembagaActions(row, status);
+      });
     }
 
     let currentAction = null;
@@ -919,19 +1160,190 @@
 
     document.getElementById('modalConfirmBtn').addEventListener('click', () => {
       if (currentAction) {
-        const msg = currentAction.action === 'approve'
-          ? `✅ Lembaga "${currentAction.name}" berhasil diverifikasi!`
-          : `❌ Pengajuan lembaga "${currentAction.name}" telah ditolak.`;
+        const { name, action } = currentAction;
+        const isApprove = action === 'approve';
         closeModal();
-        setTimeout(() => alert(msg), 100);
+        updateVerificationUI(name, action);
+        showToast(
+          isApprove ? `Lembaga "${name}" berhasil diverifikasi!` : `Pengajuan lembaga "${name}" telah ditolak.`,
+          isApprove ? 'success' : 'info'
+        );
       }
     });
 
-    function editLembaga(name) { alert(`Membuka form edit untuk lembaga: ${name}`); }
-    function suspendLembaga(name) {
-      if (confirm(`Apakah Anda yakin ingin men-suspend lembaga "${name}"?`)) {
-        alert(`Lembaga "${name}" telah di-suspend.`);
+    function setUserStatusCell(row, status) {
+      const cell = row.cells[4];
+      if (!cell) return;
+      const cls = status === 'Aktif' ? 'active' : 'suspended';
+      cell.innerHTML = `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
+    }
+
+    function setUserActions(row, status) {
+      const cell = row.querySelector('.actions');
+      if (!cell) return;
+      const isAdmin = row.cells[3] && row.cells[3].textContent.trim() === 'Admin';
+      cell.innerHTML = '';
+      if (isAdmin) {
+        cell.appendChild(makeButton('btn-warn', 'Edit', editUser));
+        return;
       }
+      if (status === 'Suspended') {
+        cell.appendChild(makeButton('btn-success', 'Aktifkan', activateUser));
+        cell.appendChild(makeButton('btn-danger', 'Hapus', deleteUser));
+      } else {
+        cell.appendChild(makeButton('btn-warn', 'Edit', editUser));
+        cell.appendChild(makeButton('btn-danger', 'Suspend', suspendUser));
+      }
+    }
+
+    function editUser(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const currentName = row.cells[1].textContent.trim();
+      const currentEmail = row.cells[2].textContent.trim();
+      const currentRole = row.cells[3].textContent.trim();
+      const currentStatus = row.cells[4].textContent.trim();
+      const roles = ['Siswa', 'Lembaga', 'Admin'];
+      const roleOptions = roles.map(r => `<option${r === currentRole ? ' selected' : ''}>${r}</option>`).join('');
+      const statusOptions = ['Aktif', 'Suspended'].map(s => `<option${s === currentStatus ? ' selected' : ''}>${s}</option>`).join('');
+      openDialog({
+        title: '✏️ Edit Pengguna',
+        body: `
+          <div class="form-label">Nama</div>
+          <input class="form-input" type="text" id="editUserName" value="${escapeHtml(currentName)}">
+          <div class="form-label">Email</div>
+          <input class="form-input" type="email" id="editUserEmail" value="${escapeHtml(currentEmail)}">
+          <div class="form-label">Role</div>
+          <select class="form-input" id="editUserRole">${roleOptions}</select>
+          <div class="form-label">Status</div>
+          <select class="form-input" id="editUserStatus">${statusOptions}</select>`,
+        confirmText: 'Simpan Perubahan',
+        onConfirm() {
+          const newName = document.getElementById('editUserName').value.trim();
+          const newEmail = document.getElementById('editUserEmail').value.trim();
+          const newRole = document.getElementById('editUserRole').value;
+          const newStatus = document.getElementById('editUserStatus').value;
+          if (!newName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+            showToast('Nama dan email yang valid wajib diisi', 'error');
+            return false;
+          }
+          row.dataset.user = newName;
+          row.cells[1].innerHTML = '<strong></strong>';
+          row.cells[1].querySelector('strong').textContent = newName;
+          row.cells[2].textContent = newEmail;
+          row.cells[3].innerHTML = `<span class="badge ${ROLE_BADGE[newRole].cls}">${escapeHtml(newRole)}</span>`;
+          setUserStatusCell(row, newStatus);
+          setUserActions(row, newStatus);
+          showToast(`Data pengguna "${newName}" berhasil diperbarui!`);
+        }
+      });
+    }
+
+    function suspendUser(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const name = row.cells[1].textContent.trim();
+      openDialog({
+        title: '⛔ Suspend Pengguna',
+        message: `Suspend akun pengguna "${name}"? Pengguna tidak akan bisa mengakses akunnya sampai diaktifkan kembali.`,
+        confirmText: 'Ya, Suspend',
+        confirmClass: 'danger',
+        onConfirm() {
+          setUserStatusCell(row, 'Suspended');
+          setUserActions(row, 'Suspended');
+          showToast(`Pengguna "${name}" telah di-suspend`, 'info');
+        }
+      });
+    }
+
+    function activateUser(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const name = row.cells[1].textContent.trim();
+      openDialog({
+        title: '✅ Aktifkan Pengguna',
+        message: `Aktifkan kembali akun pengguna "${name}"?`,
+        confirmText: 'Ya, Aktifkan',
+        confirmClass: 'success',
+        onConfirm() {
+          setUserStatusCell(row, 'Aktif');
+          setUserActions(row, 'Aktif');
+          showToast(`Akun "${name}" berhasil diaktifkan!`);
+        }
+      });
+    }
+
+    function deleteUser(btn) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const name = row.cells[1].textContent.trim();
+      openDialog({
+        title: '🗑️ Hapus Pengguna',
+        message: `Hapus akun pengguna "${name}" secara permanen?`,
+        confirmText: 'Ya, Hapus',
+        confirmClass: 'danger',
+        onConfirm() {
+          const tbody = row.parentNode;
+          row.remove();
+          renumberRows(tbody);
+          showToast(`Akun "${name}" telah dihapus`, 'info');
+        }
+      });
+    }
+
+    function exportLaporan() {
+      const table = document.querySelector('#section-laporan table');
+      if (!table) {
+        showToast('Data laporan tidak ditemukan', 'error');
+        return;
+      }
+      const lines = [];
+      lines.push(['Laporan Performa Platform PILAR', 'Periode: Nov 2026']);
+      lines.push(['Total Pengguna', '1.482']);
+      lines.push(['Total Lembaga Bimbel', '247']);
+      lines.push(['Total Pencarian', '8.934']);
+      lines.push([]);
+      Array.from(table.querySelectorAll('tr')).forEach(tr => {
+        const cells = Array.from(tr.querySelectorAll('th, td')).map(td => td.textContent.trim().replace(/\s+/g, ' '));
+        lines.push(cells);
+      });
+      const csv = lines.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'laporan-pilar-nov-2026.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Laporan berhasil diexport!');
+    }
+
+    function saveAdminConfig() {
+      const cards = document.querySelectorAll('#section-pengaturan .card');
+      if (!cards.length) return;
+      const configFields = cards[0].querySelectorAll('.form-input');
+      const values = Array.from(configFields).map(field => field.value);
+      if (values.some(v => !v.trim())) {
+        showToast('Semua field konfigurasi wajib diisi', 'error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values[1])) {
+        showToast('Format email kontak admin tidak valid', 'error');
+        return;
+      }
+      localStorage.setItem('pilar_admin_config', JSON.stringify(values));
+      showToast('Konfigurasi umum berhasil disimpan!');
+    }
+
+    function saveAdminSettings() {
+      const cards = document.querySelectorAll('#section-pengaturan .card');
+      if (cards.length < 2) return;
+      const checks = Array.from(cards[1].querySelectorAll('input[type="checkbox"]')).map(cb => cb.checked);
+      const sla = cards[1].querySelector('select');
+      localStorage.setItem('pilar_admin_settings', JSON.stringify({ checks, sla: sla ? sla.value : '' }));
+      showToast('Pengaturan verifikasi berhasil disimpan!');
     }
 
     function logout() {
