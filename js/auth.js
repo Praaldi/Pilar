@@ -1,4 +1,6 @@
-﻿function togglePassword(inputId, btn) {
+﻿const API_BASE_URL = 'http://localhost:3000/api/auth';
+
+function togglePassword(inputId, btn) {
   const input = document.getElementById(inputId);
   if (input.type === 'password') {
     input.type = 'text';
@@ -18,9 +20,8 @@ function checkPasswordStrength(password) {
   ];
   const textEl = document.getElementById('strengthText');
 
-  if (!bars[0]) return; 
+  if (!bars[0]) return;
 
-  
   bars.forEach(bar => bar.className = 'password-strength-bar');
 
   if (password.length === 0) {
@@ -61,7 +62,6 @@ function showAlert(elementId, message, type) {
   alert.innerHTML = `${type === 'success' ? '✅' : '❌'} ${message}`;
   alert.style.display = 'flex';
 
-  
   setTimeout(() => {
     alert.style.display = 'none';
   }, 5000);
@@ -81,14 +81,13 @@ function showFieldError(inputId, errorId, show) {
   }
 }
 
-function handleLogin(event) {
+async function handleLogin(event) {
   event.preventDefault();
 
   const email = document.getElementById('loginEmail').value.trim();
   const password = document.getElementById('loginPassword').value;
   let valid = true;
 
-  
   if (!isValidEmail(email)) {
     showFieldError('loginEmail', 'loginEmailError', true);
     valid = false;
@@ -96,7 +95,6 @@ function handleLogin(event) {
     showFieldError('loginEmail', 'loginEmailError', false);
   }
 
-  
   if (password.length < 6) {
     showFieldError('loginPassword', 'loginPasswordError', true);
     valid = false;
@@ -106,48 +104,58 @@ function handleLogin(event) {
 
   if (!valid) return;
 
-  
   const submitBtn = document.getElementById('loginSubmit');
   submitBtn.disabled = true;
   submitBtn.textContent = 'Memproses...';
 
-  setTimeout(() => {
-    
-    const users = JSON.parse(localStorage.getItem('pilar_users') || '[]');
-    const user = users.find(u => u.email === email && u.password === password);
+  try {
+    const response = await fetch(`${API_BASE_URL}/login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, password })
+    });
 
-    if (user) {
-      
+    const data = await response.json();
+
+    if (response.ok && data.token) {
+      // Simpan token & session user ke localStorage
+      localStorage.setItem('pilar_token', data.token);
       localStorage.setItem('pilar_session', JSON.stringify({
-        email: user.email,
-        name: `${user.firstName} ${user.lastName}`,
-        role: user.role,
+        id: data.user.user_id || data.user.id,
+        email: data.user.email,
+        name: `${data.user.first_name} ${data.user.last_name}`,
+        role: data.user.role,
         loggedIn: true
       }));
 
-      showAlert('loginAlert', `Selamat datang kembali, ${user.firstName}!`, 'success');
+      showAlert('loginAlert', `Selamat datang kembali, ${data.user.first_name}!`, 'success');
 
-      
       setTimeout(() => {
-        const role = user.role;
+        const role = data.user.role;
         if (role === 'admin') {
           window.location.href = 'dashboard-admin.html';
         } else if (role === 'lembaga') {
           window.location.href = 'dashboard-lembaga.html';
         } else {
-          
           window.location.href = 'dashboard-siswa.html';
         }
       }, 1500);
     } else {
-      showAlert('loginAlert', 'Email atau kata sandi tidak valid.', 'error');
+      showAlert('loginAlert', data.message || 'Email atau kata sandi tidak valid.', 'error');
       submitBtn.disabled = false;
       submitBtn.textContent = 'Masuk';
     }
-  }, 1200);
+  } catch (error) {
+    console.error('Login error:', error);
+    showAlert('loginAlert', 'Gagal terhubung ke server. Pastikan server back-end menyala.', 'error');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Masuk';
+  }
 }
 
-function handleRegister(event) {
+async function handleRegister(event) {
   event.preventDefault();
 
   const firstName = document.getElementById('firstName').value.trim();
@@ -160,7 +168,6 @@ function handleRegister(event) {
 
   let valid = true;
 
-  
   if (!isValidEmail(email)) {
     showFieldError('registerEmail', 'registerEmailError', true);
     valid = false;
@@ -168,7 +175,6 @@ function handleRegister(event) {
     showFieldError('registerEmail', 'registerEmailError', false);
   }
 
-  
   if (password !== confirmPassword) {
     showFieldError('confirmPassword', 'confirmPasswordError', true);
     valid = false;
@@ -176,13 +182,11 @@ function handleRegister(event) {
     showFieldError('confirmPassword', 'confirmPasswordError', false);
   }
 
-  
   if (password.length < 8) {
     showAlert('registerAlert', 'Kata sandi minimal 8 karakter.', 'error');
     valid = false;
   }
 
-  
   if (!agreeTerms) {
     showAlert('registerAlert', 'Anda harus menyetujui syarat & ketentuan.', 'error');
     valid = false;
@@ -190,40 +194,47 @@ function handleRegister(event) {
 
   if (!valid) return;
 
-  
   const submitBtn = document.getElementById('registerSubmit');
   submitBtn.disabled = true;
   submitBtn.textContent = 'Mendaftarkan...';
 
-  setTimeout(() => {
-    
-    const users = JSON.parse(localStorage.getItem('pilar_users') || '[]');
-    const exists = users.find(u => u.email === email);
+  try {
+    const response = await fetch(`${API_BASE_URL}/register`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        first_name: firstName,
+        last_name: lastName,
+        email: email,
+        password: password,
+        role: role,
+        no_telepon: '',
+        kota: '',
+        jenjang: ''
+      })
+    });
 
-    if (exists) {
-      showAlert('registerAlert', 'Email sudah terdaftar. Silakan gunakan email lain.', 'error');
+    const data = await response.json();
+
+    if (response.ok) {
+      showAlert('registerAlert', 'Akun berhasil dibuat! Mengalihkan ke halaman login...', 'success');
+
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    } else {
+      showAlert('registerAlert', data.message || 'Registrasi gagal. Email mungkin sudah terdaftar.', 'error');
       submitBtn.disabled = false;
       submitBtn.textContent = 'Buat Akun';
-      return;
     }
-
-    
-    users.push({
-      firstName,
-      lastName,
-      email,
-      role,
-      password,
-      createdAt: new Date().toISOString()
-    });
-    localStorage.setItem('pilar_users', JSON.stringify(users));
-
-    showAlert('registerAlert', 'Akun berhasil dibuat! Mengalihkan ke halaman login...', 'success');
-
-    setTimeout(() => {
-      window.location.href = 'login.html';
-    }, 2000);
-  }, 1500);
+  } catch (error) {
+    console.error('Register error:', error);
+    showAlert('registerAlert', 'Gagal terhubung ke server. Pastikan server back-end menyala.', 'error');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Buat Akun';
+  }
 }
 
 function forgotPassword(event) {
@@ -247,7 +258,6 @@ function socialLogin(provider) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  
   const loginEmail = document.getElementById('loginEmail');
   if (loginEmail) {
     loginEmail.addEventListener('blur', function () {
@@ -260,7 +270,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   const registerEmail = document.getElementById('registerEmail');
   if (registerEmail) {
     registerEmail.addEventListener('blur', function () {
