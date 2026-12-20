@@ -843,7 +843,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+      const session = JSON.parse(localStorage.getItem('pilar_session') || 'null');
+      if (!session || !session.email) {
+        window.location.href = 'login.html';
+        return;
+      }
+
       const name = session.name || 'Nama Siswa';
       const email = session.email || 'email@gmail.com';
       document.getElementById('sidebarUserName').textContent = name;
