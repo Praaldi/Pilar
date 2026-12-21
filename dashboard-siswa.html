@@ -872,6 +872,129 @@
       updateFavoriteState();
     });
 
+    // === INTEGRASI API LEMBAGA (DARI MYSQL) ===
+    const API_LEMBAGA = 'http://localhost:3000/api/lembaga';
+    let DB_LEMBAGA = [];
+
+    async function loadLembagaFromAPI() {
+      try {
+        const res = await fetch(API_LEMBAGA);
+        const json = await res.json();
+        DB_LEMBAGA = json.data || [];
+
+        // 1. Update angka Total Bimbel Tersedia di Beranda
+        const statTotal = document.querySelector('#section-beranda .stat-number');
+        if (statTotal) statTotal.textContent = json.total ?? DB_LEMBAGA.length;
+
+        // 2. Render 3 Bimbel Terpopuler di Beranda
+        renderPopulerLembaga(DB_LEMBAGA.slice(0, 3));
+
+        // 3. Render semua kartu bimbel di halaman Cari Bimbel
+        renderBimbelGrid(DB_LEMBAGA);
+      } catch (err) {
+        console.error('Gagal memuat data lembaga dari API:', err);
+      }
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'verified') return '<span class="badge verified" style="position:absolute;top:8px;right:8px;">✓ Terverifikasi</span>';
+      if (status === 'rejected') return '<span class="badge" style="position:absolute;top:8px;right:8px;background:#FEE2E2;color:#991B1B;">Ditolak</span>';
+      return '<span class="badge pending" style="position:absolute;top:8px;right:8px;">Menunggu Verifikasi</span>';
+    }
+
+    function getStatusText(status) {
+      if (status === 'verified') return 'Terverifikasi';
+      if (status === 'rejected') return 'Ditolak';
+      return 'Menunggu Verifikasi';
+    }
+
+    function renderPopulerLembaga(list) {
+      const container = document.querySelector('#section-beranda .content-grid .card:first-child');
+      if (!container) return;
+      const header = container.querySelector('.card-header');
+      container.innerHTML = '';
+      if (header) container.appendChild(header);
+
+      list.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'bimbel-item';
+        div.innerHTML = `
+          <div class="bimbel-thumb">🏫</div>
+          <div>
+            <div class="bimbel-name">${escapeHtml(item.nama_lembaga)}</div>
+            <div class="bimbel-meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+            <div class="bimbel-rating">${getStatusText(item.status_verifikasi)}</div>
+          </div>
+          <div class="bimbel-actions">
+            <button class="btn-xs primary" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderBimbelGrid(list) {
+      const grid = document.getElementById('bimbelGrid');
+      const countEl = document.getElementById('searchResultCount');
+      if (!grid) return;
+
+      if (countEl) {
+        countEl.innerHTML = `Menampilkan <strong>${list.length}</strong> lembaga bimbel`;
+      }
+
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--gray-500);font-size:13px;"><div style="font-size:40px;margin-bottom:8px;">🔍</div><strong style="display:block;color:var(--gray-700);margin-bottom:4px;">Tidak ditemukan</strong>Coba ubah kata kunci atau filter pencarianmu.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <div class="bimbel-card-full" data-name="${escapeHtml(item.nama_lembaga)}" data-city="${escapeHtml(item.kota || '')}">
+          <div class="bimbel-card-top">
+            🏫
+            ${getStatusBadge(item.status_verifikasi)}
+          </div>
+          <div class="bimbel-card-body">
+            <div class="name">${escapeHtml(item.nama_lembaga)}</div>
+            <div class="meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+            <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
+          </div>
+          <div class="bimbel-card-footer">
+            <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Lihat Detail</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showLembagaDetail(id) {
+      const b = DB_LEMBAGA.find(item => item.lembaga_id === id);
+      if (!b) return;
+      const rows = [
+        ['Kota', b.kota || '-'],
+        ['Kecamatan', b.kecamatan || '-'],
+        ['Alamat Lengkap', b.alamat_lengkap || '-'],
+        ['No. Telepon', b.no_telepon || '-'],
+        ['Email', b.email_lembaga || '-'],
+        ['Status Verifikasi', getStatusText(b.status_verifikasi)]
+      ];
+      const details = rows.map(([label, value]) =>
+        `<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #F3F4F6;">
+          <span style="color:#6B7280;">${escapeHtml(label)}</span>
+          <span style="font-weight:600;color:#1F2937;text-align:right;">${escapeHtml(value)}</span>
+        </div>`
+      ).join('');
+      openDialog({
+        title: `🏫 ${b.nama_lembaga}`,
+        body: `
+          <p>${escapeHtml(b.deskripsi || 'Belum ada deskripsi lembaga.')}</p>
+          <div style="margin-top:10px;">${details}</div>`,
+        confirmText: 'Tutup',
+        hideCancel: true
+      });
+    }
+
+    // Panggil saat halaman selesai dimuat
+    document.addEventListener('DOMContentLoaded', loadLembagaFromAPI);
+    
     function showSection(id, el) {
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
