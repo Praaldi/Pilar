@@ -120,13 +120,14 @@ async function handleLogin(event) {
     const data = await response.json();
 
     if (response.ok && data.token) {
-      // Simpan token & session user ke localStorage
       localStorage.setItem('pilar_token', data.token);
       localStorage.setItem('pilar_session', JSON.stringify({
+        user_id: data.user.user_id || data.user.id,
         id: data.user.user_id || data.user.id,
         email: data.user.email,
         name: `${data.user.first_name} ${data.user.last_name}`,
         role: data.user.role,
+        foto_url: data.user.foto_url || null,
         loggedIn: true
       }));
 
@@ -173,6 +174,11 @@ async function handleRegister(event) {
     valid = false;
   } else {
     showFieldError('registerEmail', 'registerEmailError', false);
+  }
+
+  if (!role) {
+    showAlert('registerAlert', 'Silakan pilih peran Anda (Siswa atau Lembaga Bimbel).', 'error');
+    valid = false;
   }
 
   if (password !== confirmPassword) {

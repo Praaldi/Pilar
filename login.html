@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="css/auth.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    
     .demo-section {
       margin-top: 20px;
     }
@@ -56,7 +55,7 @@
     .demo-quick-btn .d-role { font-size: 11px; font-weight: 700; }
     .demo-quick-btn .d-email { font-size: 9.5px; opacity: 0.65; word-break: break-all; }
 
-.demo-siswa {
+    .demo-siswa {
       background-color: #F8ECEE;
       border-color: #E4C2C7;
       color: #7B1E2B;
@@ -68,7 +67,7 @@
       transform: translateY(-2px);
     }
 
-.demo-lembaga {
+    .demo-lembaga {
       background-color: #ECFDF5;
       border-color: #A7F3D0;
       color: #065F46;
@@ -80,7 +79,7 @@
       transform: translateY(-2px);
     }
 
-.demo-admin {
+    .demo-admin {
       background-color: #F5F3FF;
       border-color: #DDD6FE;
       color: #5B21B6;
@@ -92,7 +91,7 @@
       transform: translateY(-2px);
     }
 
-.demo-quick-btn.is-loading {
+    .demo-quick-btn.is-loading {
       opacity: 0.5;
       cursor: not-allowed;
       transform: none !important;
@@ -107,7 +106,7 @@
       to   { transform: scale(0.97); }
     }
 
-@keyframes input-flash {
+    @keyframes input-flash {
       0%   { border-color: #F59E0B; background-color: #FFFBEB; }
       70%  { border-color: #F59E0B; background-color: #FFFBEB; }
       100% { border-color: var(--gray-200); background-color: var(--white); }
@@ -124,7 +123,6 @@
 <body>
 
   <div class="auth-page">
-    
     <div class="auth-panel">
       <a href="index.html" class="auth-back">← Kembali ke Beranda</a>
 
@@ -157,7 +155,7 @@
       </div>
     </div>
 
-<div class="auth-form-panel">
+    <div class="auth-form-panel">
       <div class="auth-form-container">
         <div class="auth-form-mobile-logo">
           <div class="logo-icon"><img src="media/Logo_pilar.jpeg" alt="Logo PILAR"></div>
@@ -169,10 +167,9 @@
           <p>Belum punya akun? <a href="register.html">Daftar di sini</a></p>
         </div>
 
-<div class="auth-alert" id="loginAlert"></div>
+        <div class="auth-alert" id="loginAlert"></div>
 
         <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
-          
           <div class="form-group">
             <label for="loginEmail">Email <span class="required">*</span></label>
             <div class="form-input-wrapper">
@@ -182,7 +179,7 @@
             <span class="form-error" id="loginEmailError">Masukkan email yang valid</span>
           </div>
 
-<div class="form-group">
+          <div class="form-group">
             <label for="loginPassword">Kata Sandi <span class="required">*</span></label>
             <div class="form-input-wrapper">
               <span class="input-icon">🔒</span>
@@ -194,7 +191,7 @@
             <span class="form-error" id="loginPasswordError">Kata sandi minimal 6 karakter</span>
           </div>
 
-<div class="form-options">
+          <div class="form-options">
             <div class="form-checkbox">
               <input type="checkbox" id="rememberMe">
               <label for="rememberMe">Ingat saya</label>
@@ -202,13 +199,13 @@
             <a href="#" class="forgot-link" onclick="forgotPassword(event)">Lupa kata sandi?</a>
           </div>
 
-<button type="submit" class="auth-submit" id="loginSubmit">
+          <button type="submit" class="auth-submit" id="loginSubmit">
             Masuk
           </button>
 
-<div class="auth-divider">atau masuk dengan</div>
+          <div class="auth-divider">atau masuk dengan</div>
 
-<div class="auth-social">
+          <div class="auth-social">
             <button type="button" class="social-btn" onclick="socialLogin('google')">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
@@ -227,7 +224,7 @@
           </div>
         </form>
 
-<div class="demo-section">
+        <div class="demo-section">
           <div class="demo-label">coba demo akun</div>
           <div class="demo-quick-login">
             <button type="button" class="demo-quick-btn demo-siswa" id="demoBtn-siswa"
@@ -257,7 +254,6 @@
 
   <script src="js/auth.js"></script>
   <script>
-
     (function seedDemo() {
       const demos = [
         { firstName: 'Andi',      lastName: 'Pratama', email: 'siswa@pilar.id',   role: 'siswa',   password: 'demo123',  createdAt: new Date().toISOString() },
@@ -275,9 +271,9 @@
       if (changed) localStorage.setItem('pilar_users', JSON.stringify(stored));
     })();
 
-    function quickDemoLogin(role, btn) {
+    async function quickDemoLogin(role, btn) {
       var map = {
-        siswa:   { email: 'siswa@pilar.id',   name: 'Andi Pratama',    dest: 'dashboard-siswa.html',   pass: 'demo123'  },
+        siswa:   { email: 'siswa@pilar.id',   name: 'Andi Pratama',     dest: 'dashboard-siswa.html',   pass: 'demo123'  },
         lembaga: { email: 'lembaga@pilar.id', name: 'Primagama Jaksel', dest: 'dashboard-lembaga.html', pass: 'demo123'  },
         admin:   { email: 'admin@pilar.id',   name: 'Admin PILAR',      dest: 'dashboard-admin.html',   pass: 'admin123' }
       };
@@ -291,7 +287,7 @@
 
       emailEl.classList.remove('flash-input');
       passEl.classList.remove('flash-input');
-      void emailEl.offsetWidth; 
+      void emailEl.offsetWidth;
       emailEl.classList.add('flash-input');
       passEl.classList.add('flash-input');
 
@@ -301,15 +297,36 @@
       btn.classList.remove('is-loading');
       btn.classList.add('is-active');
 
-      setTimeout(function() {
+      try {
+        const res = await fetch('http://localhost:3000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: t.email, password: t.pass })
+        });
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.message || 'Login demo gagal');
+
+        const user = data.user || data;
+        localStorage.setItem('pilar_session', JSON.stringify({
+          user_id:  user.user_id || user.id,
+          email:    user.email || t.email,
+          name:     user.name || user.nama || t.name,
+          role:     user.role || role,
+          foto_url: user.foto_url || null,
+          loggedIn: true
+        }));
+      } catch (err) {
+        console.warn('Login API gagal, pakai sesi demo lokal:', err.message);
         localStorage.setItem('pilar_session', JSON.stringify({
           email: t.email,
           name:  t.name,
           role:  role,
           loggedIn: true
         }));
-        window.location.href = t.dest;
-      }, 800);
+      }
+
+      window.location.href = t.dest;
     }
   </script>
 </body>

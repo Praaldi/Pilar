@@ -55,6 +55,7 @@
       width: 40px; height: 40px; border-radius: 50%;
       background-color: var(--primary-lighter); display: flex; align-items: center;
       justify-content: center; font-size: 18px; flex-shrink: 0;
+      overflow: hidden;
     }
     .user-name { font-weight: 600; font-size: 14px; color: var(--gray-800); }
     .user-email { font-size: 11px; color: var(--gray-500); }
@@ -236,6 +237,7 @@
       width: 80px; height: 80px; border-radius: 12px;
       background-color: var(--primary-lighter); display: flex; align-items: center;
       justify-content: center; font-size: 36px; margin: 0 auto 12px;
+      overflow: hidden;
     }
 
     @media (max-width: 1024px) {
@@ -452,7 +454,7 @@
           <span class="status-verified">✓ Terverifikasi</span>
           <div style="margin-top:16px;">
             <button class="save-btn" onclick="document.getElementById('logoInput').click()">Ganti Logo</button>
-            <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="changeLogo(this)">
+            <input type="file" id="logoInput" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="changeLogo(this)">
           </div>
           <hr style="margin:16px 0;border:none;border-top:1px solid var(--gray-200);">
           <div style="text-align:left;">
@@ -773,12 +775,29 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+
+      // Proteksi: hanya role lembaga yang boleh membuka halaman ini
+      if (!session.email || session.role !== 'lembaga') {
+        window.location.href = 'login.html';
+        return;
+      }
+
       const name = session.name || 'Nama Lembaga';
       const email = session.email || 'lembaga@email.com';
       document.getElementById('sidebarLembagaName').textContent = name;
       document.getElementById('sidebarLembagaEmail').textContent = email;
       document.getElementById('greetingLembaga').textContent = `Dashboard – ${name} 🏫`;
       document.getElementById('lembagaCardName').textContent = name;
+
+      // Tampilkan foto / logo profil dari server jika sudah pernah upload
+      if (session.foto_url) {
+        const fullUrl = `http://localhost:3000${session.foto_url}`;
+        const imgHtml = `<img src="${fullUrl}" alt="Logo lembaga" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
+        const logoBig = document.querySelector('.lembaga-logo-big');
+        const sidebarAvatar = document.querySelector('.sidebar-user .user-avatar');
+        if (logoBig) logoBig.innerHTML = imgHtml;
+        if (sidebarAvatar) sidebarAvatar.innerHTML = imgHtml;
+      }
 
       const savedSettings = JSON.parse(localStorage.getItem('pilar_settings_lembaga') || 'null');
       const checks = document.querySelectorAll('#section-pengaturan input[type="checkbox"]');
@@ -991,23 +1010,59 @@
       });
     }
 
-    function changeLogo(input) {
+    async function changeLogo(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('File logo harus berupa gambar', 'error');
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        showToast('Format file harus JPG, PNG, atau WEBP', 'error');
         input.value = '';
         return;
       }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const logo = document.querySelector('.lembaga-logo-big');
-        if (logo) {
-          logo.innerHTML = `<img src="${e.target.result}" alt="Logo lembaga" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
-        }
-        showToast('Logo lembaga berhasil diperbarui!');
-      };
-      reader.readAsDataURL(file);
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Ukuran logo maksimal 2MB', 'error');
+        input.value = '';
+        return;
+      }
+
+      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+      const userId = session.user_id || session.id;
+      if (!userId) {
+        showToast('user_id tidak ditemukan di sesi login. Coba login ulang.', 'error');
+        input.value = '';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('foto', file);
+      formData.append('user_id', userId);
+
+      try {
+        const res = await fetch('http://localhost:3000/api/profil/foto', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Gagal mengunggah logo');
+
+        session.foto_url = data.foto_url;
+        localStorage.setItem('pilar_session', JSON.stringify(session));
+
+        const fullUrl = `http://localhost:3000${data.foto_url}`;
+        const imgHtml = `<img src="${fullUrl}" alt="Logo lembaga" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
+        const logoBig = document.querySelector('.lembaga-logo-big');
+        const sidebarAvatar = document.querySelector('.sidebar-user .user-avatar');
+        if (logoBig) logoBig.innerHTML = imgHtml;
+        if (sidebarAvatar) sidebarAvatar.innerHTML = imgHtml;
+
+        showToast('Logo lembaga berhasil diperbarui secara permanen!');
+      } catch (err) {
+        console.error('Error upload logo:', err);
+        showToast(err.message, 'error');
+      } finally {
+        input.value = '';
+      }
     }
 
     function saveLembaga() {

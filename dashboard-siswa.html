@@ -58,6 +58,7 @@
       width: 40px; height: 40px; border-radius: 50%;
       background-color: var(--primary-lighter); display: flex; align-items: center;
       justify-content: center; font-size: 18px; flex-shrink: 0;
+      overflow: hidden;
     }
     .user-name { font-weight: 600; font-size: 14px; color: var(--gray-800); }
     .user-email { font-size: 11px; color: var(--gray-500); }
@@ -260,6 +261,7 @@
       width: 80px; height: 80px; border-radius: 50%;
       background-color: var(--primary-lighter); display: flex; align-items: center;
       justify-content: center; font-size: 36px; margin: 0 auto 12px;
+      overflow: hidden;
     }
     .profile-change-btn {
       display: inline-block; padding: 6px 16px; background-color: var(--primary);
@@ -844,7 +846,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const session = JSON.parse(localStorage.getItem('pilar_session') || 'null');
-      if (!session || !session.email) {
+
+      // Proteksi: hanya role siswa yang boleh membuka halaman ini
+      if (!session || !session.email || session.role !== 'siswa') {
         window.location.href = 'login.html';
         return;
       }
