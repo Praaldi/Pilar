@@ -861,6 +861,16 @@
       document.getElementById('profLastName').value = parts.slice(1).join(' ') || '';
       document.getElementById('profEmail').value = email;
 
+      // Tampilkan foto profil dari server jika user sudah pernah upload
+      if (session.foto_url) {
+        const fullUrl = `http://localhost:3000${session.foto_url}`;
+        const imgHtml = `<img src="${fullUrl}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+        const bigAvatar = document.querySelector('.profile-avatar-big');
+        const sidebarAvatar = document.querySelector('.sidebar-user .user-avatar');
+        if (bigAvatar) bigAvatar.innerHTML = imgHtml;
+        if (sidebarAvatar) sidebarAvatar.innerHTML = imgHtml;
+      }
+
       const savedSettings = JSON.parse(localStorage.getItem('pilar_settings_siswa') || 'null');
       const settingChecks = document.querySelectorAll('#section-pengaturan input[type="checkbox"]');
       if (Array.isArray(savedSettings)) {
@@ -1198,23 +1208,61 @@
       });
     }
 
-    function changeProfilePhoto(input) {
+    async function changeProfilePhoto(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('File harus berupa gambar', 'error');
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        showToast('Format file harus JPG, PNG, atau WEBP', 'error');
         input.value = '';
         return;
       }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const imgHtml = `<img src="${e.target.result}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 2MB', 'error');
+        input.value = '';
+        return;
+      }
+
+      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+      const userId = session.user_id || session.id;
+
+      if (!userId) {
+        showToast('user_id tidak ditemukan di sesi login. Coba login ulang.', 'error');
+        input.value = '';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('foto', file);
+      formData.append('user_id', userId);
+
+      try {
+        const res = await fetch('http://localhost:3000/api/profil/foto', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Gagal mengunggah foto');
+
+        // Simpan URL foto baru ke pilar_session agar tetap muncul saat refresh
+        session.foto_url = data.foto_url;
+        localStorage.setItem('pilar_session', JSON.stringify(session));
+
+        // Tampilkan foto baru di halaman Profil & Sidebar
+        const fullUrl = `http://localhost:3000${data.foto_url}`;
+        const imgHtml = `<img src="${fullUrl}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
         document.querySelector('.profile-avatar-big').innerHTML = imgHtml;
         const sidebarAvatar = document.querySelector('.sidebar-user .user-avatar');
         if (sidebarAvatar) sidebarAvatar.innerHTML = imgHtml;
-        showToast('Foto profil berhasil diperbarui!');
-      };
-      reader.readAsDataURL(file);
+
+        showToast('Foto profil berhasil diperbarui secara permanen!');
+      } catch (err) {
+        console.error('Error upload foto:', err);
+        showToast(err.message, 'error');
+      } finally {
+        input.value = '';
+      }
     }
 
     function saveProfile() {
