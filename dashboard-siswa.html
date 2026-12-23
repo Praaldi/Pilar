@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Siswa - PILAR</title>
   <link rel="icon" type="image/jpeg" href="media/Logo_pilar.jpeg">
+  <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -321,7 +322,7 @@
     </div>
 
     <div class="sidebar-user">
-      <div class="user-avatar">🎓</div>
+      <div class="user-avatar"><span class="icon" data-icon="graduation-cap"></span></div>
       <div>
         <div class="user-name" id="sidebarUserName">Nama Siswa</div>
         <div class="user-email" id="sidebarUserEmail">email@gmail.com</div>
@@ -331,35 +332,35 @@
     <nav class="sidebar-nav">
       <div class="nav-label">Menu Utama</div>
       <a class="nav-item active" data-section="beranda" onclick="showSection('beranda', this)">
-        <span class="icon">🏠</span> Beranda
+        <span class="icon" data-icon="house"></span> Beranda
       </a>
       <a class="nav-item" data-section="cari-bimbel" onclick="showSection('cari-bimbel', this)">
-        <span class="icon">🔍</span> Cari Bimbel
+        <span class="icon" data-icon="search"></span> Cari Bimbel
       </a>
       <a class="nav-item" data-section="bandingkan" onclick="showSection('bandingkan', this)">
-        <span class="icon">⚖️</span> Bandingkan Bimbel
+        <span class="icon" data-icon="scale"></span> Bandingkan Bimbel
       </a>
       <a class="nav-item" data-section="favorit" onclick="showSection('favorit', this)">
-        <span class="icon">❤️</span> Favorit
+        <span class="icon" data-icon="heart"></span> Favorit
       </a>
       <div class="nav-label">Akun</div>
       <a class="nav-item" data-section="profil" onclick="showSection('profil', this)">
-        <span class="icon">👤</span> Profil Saya
+        <span class="icon" data-icon="user"></span> Profil Saya
       </a>
       <a class="nav-item" data-section="pengaturan" onclick="showSection('pengaturan', this)">
-        <span class="icon">⚙️</span> Pengaturan
+        <span class="icon" data-icon="settings"></span> Pengaturan
       </a>
     </nav>
 
     <div class="sidebar-footer">
       <button class="logout-btn" onclick="logout()">
-        <span>🚪</span> Keluar
+        <span class="icon" data-icon="log-out"></span> Keluar
       </button>
     </div>
   </aside>
 
 <div class="mobile-header">
-  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu">☰</button>
+  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu"><span class="icon" data-icon="menu"></span></button>
   <div class="mobile-header-logo"><span class="logo-mark"><img src="media/Logo_pilar.jpeg" alt=""></span> PILAR</div>
 </div>
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -369,38 +370,38 @@
 <div class="page-section active" id="section-beranda">
       <div class="topbar">
         <div>
-          <div class="topbar-title" id="greetingText">Selamat Datang! 👋</div>
+          <div class="topbar-title" id="greetingText">Selamat Datang!</div>
           <div class="topbar-sub">Temukan bimbel terbaik untuk perjalanan belajarmu</div>
         </div>
         <div class="topbar-actions">
-          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi">🔔<span class="notif-dot" id="notifDot"></span></button>
+          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi"><span class="icon" data-icon="bell"></span><span class="notif-dot" id="notifDot"></span></button>
         </div>
       </div>
 
 <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon blue">🏫</div>
+          <div class="stat-icon blue"><span class="icon" data-icon="school"></span></div>
           <div>
             <div class="stat-number">0</div>
             <div class="stat-label">Total Bimbel Tersedia</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon green">❤️</div>
+          <div class="stat-icon green"><span class="icon icon-fill" data-icon="heart"></span></div>
           <div>
             <div class="stat-number" id="favCount">0</div>
             <div class="stat-label">Bimbel Favorit</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon yellow">⚖️</div>
+          <div class="stat-icon yellow"><span class="icon" data-icon="scale"></span></div>
           <div>
             <div class="stat-number" id="compareCount">0</div>
             <div class="stat-label">Sedang Dibandingkan</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon purple">🔍</div>
+          <div class="stat-icon purple"><span class="icon" data-icon="search"></span></div>
           <div>
             <div class="stat-number">12</div>
             <div class="stat-label">Riwayat Pencarian</div>
@@ -410,7 +411,7 @@
 
 <div class="card" style="margin-bottom: 20px;">
         <div class="card-header">
-          <div class="card-title">🔍 Cari Bimbel Cepat</div>
+          <div class="card-title"><span class="icon" data-icon="search"></span> Cari Bimbel Cepat</div>
         </div>
         <div class="search-quick">
           <input type="text" placeholder="Nama bimbel atau mata pelajaran..." id="quickSearch">
@@ -437,19 +438,19 @@
 <div class="content-grid">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🏆 Bimbel Terpopuler</div>
-            <a class="card-link" onclick="showSection('cari-bimbel')">Lihat Semua →</a>
+            <div class="card-title"><span class="icon" data-icon="trophy"></span> Bimbel Terpopuler</div>
+            <a class="card-link" onclick="showSection('cari-bimbel')">Lihat Semua <span class="icon" data-icon="arrow-right"></span></a>
           </div>
         </div>
 
         <div class="card" id="berandaFavoritCard">
           <div class="card-header">
-            <div class="card-title">❤️ Bimbel Favorit Saya</div>
-            <a class="card-link" onclick="showSection('favorit')">Kelola →</a>
+            <div class="card-title"><span class="icon icon-fill" data-icon="heart"></span> Bimbel Favorit Saya</div>
+            <a class="card-link" onclick="showSection('favorit')">Kelola <span class="icon" data-icon="arrow-right"></span></a>
           </div>
           <div id="berandaFavoritList"></div>
           <div style="text-align:center; padding: 20px 0; color: var(--gray-400); font-size: 13px;" id="favoriteEmptyNote">
-            Belum ada bimbel favorit. Klik tombol 🤍 pada bimbel untuk menyimpannya.
+            Belum ada bimbel favorit. Klik tombol <span class="icon" data-icon="heart"></span> pada bimbel untuk menyimpannya.
           </div>
         </div>
       </div>
@@ -458,7 +459,7 @@
 <div class="page-section" id="section-cari-bimbel">
       <div class="topbar">
         <div>
-          <div class="topbar-title">🔍 Pencarian Bimbel</div>
+          <div class="topbar-title"><span class="icon" data-icon="search"></span> Pencarian Bimbel</div>
           <div class="topbar-sub">Temukan lembaga bimbingan belajar yang sesuai</div>
         </div>
       </div>
@@ -491,7 +492,7 @@
 <div class="page-section" id="section-bandingkan">
       <div class="topbar">
         <div>
-          <div class="topbar-title">⚖️ Perbandingan Bimbel</div>
+          <div class="topbar-title"><span class="icon" data-icon="scale"></span> Perbandingan Bimbel</div>
           <div class="topbar-sub">Bandingkan berbagai lembaga secara detail (maksimal 5 bimbel)</div>
         </div>
       </div>
@@ -517,7 +518,7 @@
 <div class="page-section" id="section-favorit">
       <div class="topbar">
         <div>
-          <div class="topbar-title">❤️ Bimbel Favorit</div>
+          <div class="topbar-title"><span class="icon icon-fill" data-icon="heart"></span> Bimbel Favorit</div>
           <div class="topbar-sub">Daftar bimbel yang kamu simpan</div>
         </div>
       </div>
@@ -530,13 +531,13 @@
 <div class="page-section" id="section-profil">
       <div class="topbar">
         <div>
-          <div class="topbar-title">👤 Profil Saya</div>
+          <div class="topbar-title"><span class="icon" data-icon="user"></span> Profil Saya</div>
           <div class="topbar-sub">Kelola informasi akun Anda</div>
         </div>
       </div>
       <div class="profile-grid">
         <div class="card profile-avatar-card">
-          <div class="profile-avatar-big">🎓</div>
+          <div class="profile-avatar-big"><span class="icon" data-icon="graduation-cap"></span></div>
           <div style="font-weight:700; font-size:15px; margin-bottom:4px;" id="profileName">Nama Siswa</div>
           <div style="font-size:12px; color:var(--gray-500); margin-bottom:14px;" id="profileEmail">email@gmail.com</div>
           <span class="role-badge" style="font-size:12px; padding: 4px 14px;">Siswa</span>
@@ -598,7 +599,7 @@
 <div class="page-section" id="section-pengaturan">
       <div class="topbar">
         <div>
-          <div class="topbar-title">⚙️ Pengaturan</div>
+          <div class="topbar-title"><span class="icon" data-icon="settings"></span> Pengaturan</div>
           <div class="topbar-sub">Atur preferensi akun Anda</div>
         </div>
       </div>
@@ -637,6 +638,7 @@
 
   </main>
 
+  <script src="js/icons.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script>
@@ -676,7 +678,7 @@
       const email = session.email || 'email@gmail.com';
       document.getElementById('sidebarUserName').textContent = name;
       document.getElementById('sidebarUserEmail').textContent = email;
-      document.getElementById('greetingText').textContent = `Halo, ${name.split(' ')[0]}! 👋`;
+      document.getElementById('greetingText').textContent = `Halo, ${name.split(' ')[0]}!`;
       document.getElementById('profileName').textContent = name;
       document.getElementById('profileEmail').textContent = email;
       const parts = name.split(' ');
@@ -773,8 +775,8 @@
         DB_PERBANDINGAN.map(item => {
           const safeName = escapeHtml(item.nama_lembaga).replace(/'/g, "\\'");
           return `<th>
-            🏫 ${escapeHtml(item.nama_lembaga)}<br>
-            <button class="compare-remove-btn" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">✕ Hapus</button>
+            ${icon('school')} ${escapeHtml(item.nama_lembaga)}<br>
+            <button class="compare-remove-btn" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">${icon('x')} Hapus</button>
           </th>`;
         }).join('') +
         '</tr>';
@@ -825,14 +827,14 @@
       if (berandaList) {
         berandaList.innerHTML = DB_FAVORIT.slice(0, 4).map(item => `
           <div class="bimbel-item">
-            <div class="bimbel-thumb">🏫</div>
+            <div class="bimbel-thumb">${icon('school')}</div>
             <div>
               <div class="bimbel-name">${escapeHtml(item.nama_lembaga)}</div>
-              <div class="bimbel-meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+              <div class="bimbel-meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
               <div class="bimbel-rating">${getStatusText(item.status_verifikasi)}</div>
             </div>
             <div class="bimbel-actions">
-              <button class="btn-xs outline" onclick="removeFavorite(${item.lembaga_id}, '${escapeHtml(item.nama_lembaga).replace(/'/g, "\\'")}')" title="Hapus dari favorit">❤️</button>
+              <button class="btn-xs outline" onclick="removeFavorite(${item.lembaga_id}, '${escapeHtml(item.nama_lembaga).replace(/'/g, "\\'")}')" title="Hapus dari favorit">${icon('heart', 'icon-fill')}</button>
             </div>
           </div>
         `).join('');
@@ -851,18 +853,18 @@
           return `
           <div class="bimbel-card-full">
             <div class="bimbel-card-top">
-              🏫
+              ${icon('school')}
               ${getStatusBadge(item.status_verifikasi)}
             </div>
             <div class="bimbel-card-body">
               <div class="name">${escapeHtml(item.nama_lembaga)}</div>
-              <div class="meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+              <div class="meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
               <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
             </div>
             <div class="bimbel-card-footer">
               <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
-              <button class="btn-compare ${comp ? 'active' : ''}" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">${comp ? '✓ Dibandingkan' : '+ Bandingkan'}</button>
-              <button class="btn-fav active" style="color:var(--error);" onclick="removeFavorite(${item.lembaga_id}, '${safeName}')" title="Hapus dari favorit">🗑️</button>
+              <button class="btn-compare ${comp ? 'active' : ''}" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">${comp ? icon('check') + ' Dibandingkan' : '+ Bandingkan'}</button>
+              <button class="btn-fav active" style="color:var(--error);" onclick="removeFavorite(${item.lembaga_id}, '${safeName}')" title="Hapus dari favorit">${icon('trash')}</button>
             </div>
           </div>
         `}).join('');
@@ -907,7 +909,7 @@
 
     function removeFavorite(lembagaId, name) {
       openDialog({
-        title: '💔 Hapus dari Favorit',
+        title: 'Hapus dari Favorit',
         message: `Hapus "${name}" dari daftar bimbel favoritmu?`,
         confirmText: 'Ya, Hapus',
         confirmClass: 'danger',
@@ -948,7 +950,7 @@
     }
 
     function getStatusBadge(status) {
-      if (status === 'verified') return '<span class="badge verified" style="position:absolute;top:8px;right:8px;">✓ Terverifikasi</span>';
+      if (status === 'verified') return '<span class="badge verified" style="position:absolute;top:8px;right:8px;">' + icon('check') + ' Terverifikasi</span>';
       if (status === 'rejected') return '<span class="badge" style="position:absolute;top:8px;right:8px;background:#FEE2E2;color:#991B1B;">Ditolak</span>';
       return '<span class="badge pending" style="position:absolute;top:8px;right:8px;">Menunggu Verifikasi</span>';
     }
@@ -973,15 +975,15 @@
         const div = document.createElement('div');
         div.className = 'bimbel-item';
         div.innerHTML = `
-          <div class="bimbel-thumb">🏫</div>
+          <div class="bimbel-thumb">${icon('school')}</div>
           <div>
             <div class="bimbel-name">${escapeHtml(item.nama_lembaga)}</div>
-            <div class="bimbel-meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+            <div class="bimbel-meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
             <div class="bimbel-rating">${getStatusText(item.status_verifikasi)}</div>
           </div>
           <div class="bimbel-actions">
-            <button class="btn-xs outline" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')" title="${comp ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}">${comp ? '✓' : '⚖️'}</button>
-            <button class="btn-xs outline" onclick="toggleFavorit(${item.lembaga_id}, '${safeName}')" title="${fav ? 'Hapus dari favorit' : 'Simpan ke favorit'}">${fav ? '❤️' : '🤍'}</button>
+            <button class="btn-xs outline" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')" title="${comp ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}">${comp ? icon('check') : icon('scale')}</button>
+            <button class="btn-xs outline" onclick="toggleFavorit(${item.lembaga_id}, '${safeName}')" title="${fav ? 'Hapus dari favorit' : 'Simpan ke favorit'}">${fav ? icon('heart', 'icon-fill') : icon('heart')}</button>
             <button class="btn-xs primary" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
           </div>
         `;
@@ -999,7 +1001,7 @@
       }
 
       if (!list.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--gray-500);font-size:13px;"><div style="font-size:40px;margin-bottom:8px;">🔍</div><strong style="display:block;color:var(--gray-700);margin-bottom:4px;">Tidak ditemukan</strong>Coba ubah kata kunci atau filter pencarianmu.</div>';
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--gray-500);font-size:13px;"><div style="margin-bottom:8px;">${icon('search', 'icon-xl')}</div><strong style="display:block;color:var(--gray-700);margin-bottom:4px;">Tidak ditemukan</strong>Coba ubah kata kunci atau filter pencarianmu.</div>`;
         return;
       }
 
@@ -1010,18 +1012,18 @@
         return `
           <div class="bimbel-card-full" data-name="${escapeHtml(item.nama_lembaga)}" data-city="${escapeHtml(item.kota || '')}">
             <div class="bimbel-card-top">
-              🏫
+              ${icon('school')}
               ${getStatusBadge(item.status_verifikasi)}
             </div>
             <div class="bimbel-card-body">
               <div class="name">${escapeHtml(item.nama_lembaga)}</div>
-              <div class="meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+              <div class="meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
               <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
             </div>
             <div class="bimbel-card-footer">
               <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
-              <button class="btn-compare ${comp ? 'active' : ''}" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">${comp ? '✓ Dibandingkan' : '+ Bandingkan'}</button>
-              <button class="btn-fav ${fav ? 'active' : ''}" onclick="toggleFavorit(${item.lembaga_id}, '${safeName}')" title="${fav ? 'Hapus dari favorit' : 'Simpan ke favorit'}">${fav ? '❤️' : '🤍'}</button>
+              <button class="btn-compare ${comp ? 'active' : ''}" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">${comp ? icon('check') + ' Dibandingkan' : '+ Bandingkan'}</button>
+              <button class="btn-fav ${fav ? 'active' : ''}" onclick="toggleFavorit(${item.lembaga_id}, '${safeName}')" title="${fav ? 'Hapus dari favorit' : 'Simpan ke favorit'}">${fav ? icon('heart', 'icon-fill') : icon('heart')}</button>
             </div>
           </div>
         `;
@@ -1048,7 +1050,7 @@
         </div>`
       ).join('');
       openDialog({
-        title: `🏫 ${b.nama_lembaga}`,
+        title: `${b.nama_lembaga}`,
         body: `
           <p>${escapeHtml(b.deskripsi || 'Belum ada deskripsi lembaga.')}</p>
           <div style="margin-top:10px;">${details}</div>`,
@@ -1070,7 +1072,7 @@
 
     function showNotifications() {
       openDialog({
-        title: '🔔 Notifikasi',
+        title: 'Notifikasi',
         body: `
           <ul class="pilar-notif-list">
             <li><strong>Bimbel baru di Jakarta!</strong> Brilliant menambahkan jadwal kelas akhir pekan.<span class="notif-time">10 menit lalu</span></li>
@@ -1123,7 +1125,7 @@
         empty = document.createElement('div');
         empty.id = 'searchEmpty';
         empty.style.cssText = 'grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--gray-500);font-size:13px;';
-        empty.innerHTML = '<div style="font-size:40px;margin-bottom:8px;">🔍</div><strong style="display:block;color:var(--gray-700);margin-bottom:4px;">Tidak ditemukan</strong>Coba ubah kata kunci atau filter pencarianmu.';
+        empty.innerHTML = `<div style="margin-bottom:8px;">${icon('search', 'icon-xl')}</div><strong style="display:block;color:var(--gray-700);margin-bottom:4px;">Tidak ditemukan</strong>Coba ubah kata kunci atau filter pencarianmu.`;
         document.getElementById('bimbelGrid').appendChild(empty);
       }
       empty.style.display = visible === 0 ? '' : 'none';
@@ -1212,7 +1214,7 @@
         }
 
         document.getElementById('sidebarUserName').textContent = fullName;
-        document.getElementById('greetingText').textContent = `Halo, ${parts[0] || 'Siswa'}! 👋`;
+        document.getElementById('greetingText').textContent = `Halo, ${parts[0] || 'Siswa'}!`;
         document.getElementById('profileName').textContent = fullName;
       } catch (err) {
         console.error('Gagal memuat profil siswa dari API:', err);
@@ -1253,7 +1255,7 @@
         localStorage.setItem('pilar_session', JSON.stringify(session));
 
         document.getElementById('sidebarUserName').textContent = fullName;
-        document.getElementById('greetingText').textContent = `Halo, ${first}! 👋`;
+        document.getElementById('greetingText').textContent = `Halo, ${first}!`;
         document.getElementById('profileName').textContent = fullName;
 
         showToast('Profil berhasil disimpan ke database!');
@@ -1272,7 +1274,7 @@
 
     function deleteAccount() {
       openDialog({
-        title: '⚠️ Hapus Akun Saya',
+        title: 'Hapus Akun Saya',
         body: '<p>Tindakan ini akan menghapus akunmu secara permanen dan kamu akan keluar dari sesi saat ini.</p><p><strong>Yakin ingin melanjutkan?</strong></p>',
         confirmText: 'Ya, Hapus Akun',
         confirmClass: 'danger',

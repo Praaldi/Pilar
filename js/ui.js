@@ -15,6 +15,7 @@
     .pilar-toast.error { background-color: #EF4444; }
     .pilar-toast.info { background-color: #374151; }
     .pilar-toast.leaving { opacity: 0; transform: translateX(20px); transition: all 200ms ease; }
+    .pilar-toast > .icon { margin-top: 2px; font-size: 15px; }
     @keyframes pilarToastIn {
       from { opacity: 0; transform: translateX(20px); }
       to { opacity: 1; transform: translateX(0); }
@@ -162,7 +163,8 @@
     const container = getToastContainer();
     const toast = document.createElement('div');
     toast.className = `pilar-toast ${type || 'success'}`;
-    toast.textContent = message;
+    const toastIcon = type === 'error' ? 'circle-x' : type === 'info' ? 'info' : 'circle-check';
+    toast.innerHTML = (typeof icon === 'function' ? icon(toastIcon) : '') + `<span>${escapeHtml(message)}</span>`;
     toast.addEventListener('click', () => removeToast(toast));
     container.appendChild(toast);
     setTimeout(() => removeToast(toast), 3200);

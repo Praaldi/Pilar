@@ -7,6 +7,7 @@
   <link rel="icon" type="image/jpeg" href="media/Logo_pilar.jpeg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/icons.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     .demo-section {
@@ -124,7 +125,7 @@
 
   <div class="auth-page">
     <div class="auth-panel">
-      <a href="index.html" class="auth-back">← Kembali ke Beranda</a>
+      <a href="index.html" class="auth-back"><span class="icon" data-icon="arrow-left"></span> Kembali ke Beranda</a>
 
       <div class="auth-panel-content">
         <div class="auth-panel-logo">
@@ -140,15 +141,15 @@
 
         <div class="auth-panel-features">
           <div class="auth-panel-feature">
-            <div class="auth-panel-feature-icon">🔍</div>
+            <div class="auth-panel-feature-icon"><span class="icon" data-icon="search"></span></div>
             <span class="auth-panel-feature-text">Cari bimbel berdasarkan lokasi &amp; harga</span>
           </div>
           <div class="auth-panel-feature">
-            <div class="auth-panel-feature-icon">⚖️</div>
+            <div class="auth-panel-feature-icon"><span class="icon" data-icon="scale"></span></div>
             <span class="auth-panel-feature-text">Bandingkan beberapa lembaga sekaligus</span>
           </div>
           <div class="auth-panel-feature">
-            <div class="auth-panel-feature-icon">📊</div>
+            <div class="auth-panel-feature-icon"><span class="icon" data-icon="chart-column"></span></div>
             <span class="auth-panel-feature-text">Kelola profil &amp; promosi lembaga Anda</span>
           </div>
         </div>
@@ -173,7 +174,7 @@
           <div class="form-group">
             <label for="loginEmail">Email <span class="required">*</span></label>
             <div class="form-input-wrapper">
-              <span class="input-icon">✉️</span>
+              <span class="input-icon" data-icon="mail"></span>
               <input type="email" id="loginEmail" placeholder="nama@email.com" required>
             </div>
             <span class="form-error" id="loginEmailError">Masukkan email yang valid</span>
@@ -182,10 +183,10 @@
           <div class="form-group">
             <label for="loginPassword">Kata Sandi <span class="required">*</span></label>
             <div class="form-input-wrapper">
-              <span class="input-icon">🔒</span>
+              <span class="input-icon" data-icon="lock"></span>
               <input type="password" id="loginPassword" placeholder="Masukkan kata sandi" required minlength="6">
-              <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)">
-                👁️
+              <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)" aria-label="Tampilkan kata sandi">
+                <span class="icon" data-icon="eye"></span>
               </button>
             </div>
             <span class="form-error" id="loginPasswordError">Kata sandi minimal 6 karakter</span>
@@ -229,19 +230,19 @@
           <div class="demo-quick-login">
             <button type="button" class="demo-quick-btn demo-siswa" id="demoBtn-siswa"
                     onclick="quickDemoLogin('siswa', this)">
-              <span class="d-icon">🎓</span>
+              <span class="d-icon" data-icon="graduation-cap"></span>
               <span class="d-role">Siswa</span>
               <span class="d-email">siswa@pilar.id</span>
             </button>
             <button type="button" class="demo-quick-btn demo-lembaga" id="demoBtn-lembaga"
                     onclick="quickDemoLogin('lembaga', this)">
-              <span class="d-icon">🏫</span>
+              <span class="d-icon" data-icon="school"></span>
               <span class="d-role">Lembaga</span>
               <span class="d-email">lembaga@pilar.id</span>
             </button>
             <button type="button" class="demo-quick-btn demo-admin" id="demoBtn-admin"
                     onclick="quickDemoLogin('admin', this)">
-              <span class="d-icon">🛡️</span>
+              <span class="d-icon" data-icon="shield-check"></span>
               <span class="d-role">Admin</span>
               <span class="d-email">admin@pilar.id</span>
             </button>
@@ -252,6 +253,7 @@
     </div>
   </div>
 
+  <script src="js/icons.js"></script>
   <script src="js/auth.js"></script>
   <script>
     (function seedDemo() {

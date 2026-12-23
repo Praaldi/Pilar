@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Admin - PILAR</title>
   <link rel="icon" type="image/jpeg" href="media/Logo_pilar.jpeg">
+  <link rel="stylesheet" href="css/icons.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -254,7 +255,7 @@
     </div>
 
     <div class="sidebar-user">
-      <div class="user-avatar" id="adminAvatar" title="Klik untuk ganti foto profil" onclick="document.getElementById('adminFotoInput').click()">🛡️</div>
+      <div class="user-avatar" id="adminAvatar" title="Klik untuk ganti foto profil" onclick="document.getElementById('adminFotoInput').click()"><span class="icon" data-icon="shield-check"></span></div>
       <input type="file" id="adminFotoInput" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="changeAdminPhoto(this)">
       <div>
         <div class="user-name" id="sidebarAdminName">Admin PILAR</div>
@@ -265,37 +266,37 @@
     <nav class="sidebar-nav">
       <div class="nav-label">Overview</div>
       <a class="nav-item active" data-section="beranda" onclick="showSection('beranda', this)">
-        <span class="icon">📊</span> Dashboard
+        <span class="icon" data-icon="layout-dashboard"></span> Dashboard
       </a>
       <div class="nav-label">Manajemen Data</div>
       <a class="nav-item" data-section="kelola-lembaga" onclick="showSection('kelola-lembaga', this)">
-        <span class="icon">🏫</span> Kelola Lembaga Bimbel
+        <span class="icon" data-icon="school"></span> Kelola Lembaga Bimbel
       </a>
       <a class="nav-item" data-section="verifikasi" onclick="showSection('verifikasi', this)">
-        <span class="icon">✅</span> Verifikasi Bimbel
+        <span class="icon" data-icon="shield-check"></span> Verifikasi Bimbel
         <span id="verifyCountBadge" style="margin-left:auto;background-color:var(--error);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;display:none;">0</span>
       </a>
       <a class="nav-item" data-section="kelola-pengguna" onclick="showSection('kelola-pengguna', this)">
-        <span class="icon">👥</span> Kelola Pengguna
+        <span class="icon" data-icon="users"></span> Kelola Pengguna
       </a>
       <div class="nav-label">Sistem</div>
       <a class="nav-item" data-section="laporan" onclick="showSection('laporan', this)">
-        <span class="icon">📋</span> Laporan & Statistik
+        <span class="icon" data-icon="clipboard-list"></span> Laporan & Statistik
       </a>
       <a class="nav-item" data-section="pengaturan" onclick="showSection('pengaturan', this)">
-        <span class="icon">⚙️</span> Pengaturan Sistem
+        <span class="icon" data-icon="settings"></span> Pengaturan Sistem
       </a>
     </nav>
 
     <div class="sidebar-footer">
       <button class="logout-btn" onclick="logout()">
-        <span>🚪</span> Keluar
+        <span class="icon" data-icon="log-out"></span> Keluar
       </button>
     </div>
   </aside>
 
 <div class="mobile-header">
-  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu">☰</button>
+  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu"><span class="icon" data-icon="menu"></span></button>
   <div class="mobile-header-logo"><span class="logo-mark"><img src="media/Logo_pilar.jpeg" alt=""></span> PILAR</div>
 </div>
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -305,31 +306,31 @@
 <div class="page-section active" id="section-beranda">
       <div class="topbar">
         <div>
-          <div class="topbar-title" id="greetingAdmin">Dashboard Admin 🛡️</div>
+          <div class="topbar-title" id="greetingAdmin">Dashboard Admin</div>
           <div class="topbar-sub">Pantau dan kelola seluruh ekosistem PILAR</div>
         </div>
         <div class="topbar-actions">
-          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi">🔔<span class="notif-dot" id="notifDot"></span></button>
+          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi"><span class="icon" data-icon="bell"></span><span class="notif-dot" id="notifDot"></span></button>
         </div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon purple">👥</div>
+          <div class="stat-icon purple"><span class="icon" data-icon="users"></span></div>
           <div>
             <div class="stat-number" id="statTotalUser">0</div>
             <div class="stat-label">Total Pengguna</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon green">🏫</div>
+          <div class="stat-icon green"><span class="icon" data-icon="school"></span></div>
           <div>
             <div class="stat-number" id="statTotalLembaga">0</div>
             <div class="stat-label">Total Lembaga Bimbel</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon orange">⏳</div>
+          <div class="stat-icon orange"><span class="icon" data-icon="hourglass"></span></div>
           <div>
             <div class="stat-number" id="statPendingLembaga">0</div>
             <div class="stat-label">Menunggu Verifikasi</div>
@@ -337,7 +338,7 @@
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon blue">🔍</div>
+          <div class="stat-icon blue"><span class="icon" data-icon="search"></span></div>
           <div>
             <div class="stat-number" id="statTotalPencarian">0</div>
             <div class="stat-label">Total Pencarian</div>
@@ -348,8 +349,8 @@
       <div class="content-grid">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⏳ Menunggu Verifikasi</div>
-            <a class="card-link" onclick="showSection('verifikasi')">Lihat Semua →</a>
+            <div class="card-title"><span class="icon" data-icon="hourglass"></span> Menunggu Verifikasi</div>
+            <a class="card-link" onclick="showSection('verifikasi')">Lihat Semua <span class="icon" data-icon="arrow-right"></span></a>
           </div>
           <table class="data-table">
             <thead>
@@ -367,7 +368,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title" style="margin-bottom:16px;">🏙️ Top Kota (Lembaga Bimbel)</div>
+          <div class="card-title" style="margin-bottom:16px;"><span class="icon" data-icon="building"></span> Top Kota (Lembaga Bimbel)</div>
           <div id="topKotaList" style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
             <span style="color:var(--gray-400);">Memuat data...</span>
           </div>
@@ -375,7 +376,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title" style="margin-bottom:16px;">📊 Distribusi Pengguna</div>
+        <div class="card-title" style="margin-bottom:16px;"><span class="icon" data-icon="chart-column"></span> Distribusi Pengguna</div>
         <div id="roleDistList" style="display:flex;flex-direction:column;gap:14px;">
           <span style="color:var(--gray-400);font-size:13px;">Memuat data...</span>
         </div>
@@ -385,7 +386,7 @@
 <div class="page-section" id="section-kelola-lembaga">
       <div class="topbar">
         <div>
-          <div class="topbar-title">🏫 Kelola Lembaga Bimbel</div>
+          <div class="topbar-title"><span class="icon" data-icon="school"></span> Kelola Lembaga Bimbel</div>
           <div class="topbar-sub">Kelola seluruh data lembaga bimbingan belajar</div>
         </div>
       </div>
@@ -420,7 +421,7 @@
 <div class="page-section" id="section-verifikasi">
       <div class="topbar">
         <div>
-          <div class="topbar-title">✅ Verifikasi Lembaga Bimbel</div>
+          <div class="topbar-title"><span class="icon" data-icon="shield-check"></span> Verifikasi Lembaga Bimbel</div>
           <div class="topbar-sub">Tinjau dan verifikasi pengajuan lembaga bimbel baru</div>
         </div>
       </div>
@@ -432,7 +433,7 @@
 <div class="page-section" id="section-kelola-pengguna">
       <div class="topbar">
         <div>
-          <div class="topbar-title">👥 Kelola Pengguna</div>
+          <div class="topbar-title"><span class="icon" data-icon="users"></span> Kelola Pengguna</div>
           <div class="topbar-sub">Kelola seluruh akun pengguna PILAR</div>
         </div>
       </div>
@@ -466,11 +467,11 @@
 <div class="page-section" id="section-laporan">
       <div class="topbar">
         <div>
-          <div class="topbar-title">📋 Laporan & Statistik</div>
+          <div class="topbar-title"><span class="icon" data-icon="clipboard-list"></span> Laporan & Statistik</div>
           <div class="topbar-sub">Ringkasan performa platform PILAR</div>
         </div>
         <div class="topbar-actions">
-          <button class="btn-primary" onclick="exportLaporan()">📥 Export CSV</button>
+          <button class="btn-primary" onclick="exportLaporan()"><span class="icon" data-icon="download"></span> Export CSV</button>
         </div>
       </div>
       <div class="card">
@@ -489,7 +490,7 @@
 <div class="page-section" id="section-pengaturan">
       <div class="topbar">
         <div>
-          <div class="topbar-title">⚙️ Pengaturan Sistem</div>
+          <div class="topbar-title"><span class="icon" data-icon="settings"></span> Pengaturan Sistem</div>
           <div class="topbar-sub">Konfigurasi pengaturan platform PILAR</div>
         </div>
       </div>
@@ -524,6 +525,7 @@
     </div>
   </div>
 
+  <script src="js/icons.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script>
@@ -545,7 +547,7 @@
       const email = session.email || 'admin@pilar.id';
       document.getElementById('sidebarAdminName').textContent = name;
       document.getElementById('sidebarAdminEmail').textContent = email;
-      document.getElementById('greetingAdmin').textContent = `Dashboard Admin – ${name} 🛡️`;
+      document.getElementById('greetingAdmin').textContent = `Dashboard Admin – ${name}`;
 
       if (session.foto_url) {
         const fullUrl = `http://localhost:3000${session.foto_url}`;
@@ -652,8 +654,8 @@
           <td>${escapeHtml(l.kota || '-')}</td>
           <td>${escapeHtml(l.email_lembaga || l.user_email || '-')}</td>
           <td class="actions">
-            <button class="btn-success" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">✓</button>
-            <button class="btn-danger" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'rejected')">✕</button>
+            <button class="btn-success" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">${icon('check')}</button>
+            <button class="btn-danger" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'rejected')">${icon('x')}</button>
           </td>
         </tr>`;
       }).join('');
@@ -704,7 +706,7 @@
       const pending = ALL_LEMBAGA.filter(l => l.status_verifikasi === 'pending');
 
       if (!pending.length) {
-        container.innerHTML = '<div class="card" style="text-align:center;color:var(--gray-500);padding:40px;">🎉 Semua lembaga sudah diverifikasi! Tidak ada pengajuan baru saat ini.</div>';
+        container.innerHTML = '<div class="card" style="text-align:center;color:var(--gray-500);padding:40px;">' + icon('party-popper') + ' Semua lembaga sudah diverifikasi! Tidak ada pengajuan baru saat ini.</div>';
         return;
       }
 
@@ -714,10 +716,10 @@
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div style="flex:1;">
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                <span style="font-size:28px;">🏫</span>
+                <span style="font-size:28px;display:inline-flex;">${icon('school')}</span>
                 <div>
                   <div style="font-weight:700;font-size:16px;">${escapeHtml(l.nama_lembaga)}</div>
-                  <div style="font-size:12px;color:var(--gray-500);">📍 ${escapeHtml(l.kota || '-')}${l.kecamatan ? ', ' + escapeHtml(l.kecamatan) : ''}</div>
+                  <div style="font-size:12px;color:var(--gray-500);">${icon('map-pin')} ${escapeHtml(l.kota || '-')}${l.kecamatan ? ', ' + escapeHtml(l.kecamatan) : ''}</div>
                 </div>
                 <span class="badge pending">Menunggu Review</span>
               </div>
@@ -731,8 +733,8 @@
               </div>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
-              <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">✓ Verifikasi</button>
-              <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'rejected')">✕ Tolak</button>
+              <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">${icon('check')} Verifikasi</button>
+              <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'rejected')">${icon('x')} Tolak</button>
             </div>
           </div>
         </div>`;
@@ -760,8 +762,8 @@
       const isApprove = targetStatus === 'verified';
       const isReject = targetStatus === 'rejected';
       document.getElementById('modalTitle').textContent = isApprove
-        ? '✓ Verifikasi Lembaga'
-        : isReject ? '✕ Tolak Lembaga' : '⏳ Reset Status Verifikasi';
+        ? 'Verifikasi Lembaga'
+        : isReject ? 'Tolak Lembaga' : 'Reset Status Verifikasi';
       document.getElementById('modalBody').textContent = isApprove
         ? `Verifikasi lembaga "${name}"? Status akan langsung berubah menjadi Terverifikasi di MySQL.`
         : isReject
@@ -802,7 +804,7 @@
 
     function deleteLembaga(lembagaId, name) {
       openDialog({
-        title: '🗑️ Hapus Lembaga',
+        title: 'Hapus Lembaga',
         message: `Hapus lembaga "${name}" secara permanen dari database MySQL?`,
         confirmText: 'Ya, Hapus',
         confirmClass: 'danger',
@@ -866,7 +868,7 @@
 
     function deleteUser(userId, name) {
       openDialog({
-        title: '🗑️ Hapus Pengguna',
+        title: 'Hapus Pengguna',
         message: `Hapus akun "${name}" secara permanen dari database MySQL?`,
         confirmText: 'Ya, Hapus',
         confirmClass: 'danger',
@@ -952,7 +954,7 @@
     function showNotifications() {
       const pendingCount = ALL_LEMBAGA.filter(l => l.status_verifikasi === 'pending').length;
       openDialog({
-        title: '🔔 Notifikasi',
+        title: 'Notifikasi',
         body: `<ul class="pilar-notif-list">
           <li><strong>${pendingCount} lembaga menunggu verifikasi</strong> Tinjau di menu Verifikasi Bimbel.<span class="notif-time">Baru saja</span></li>
         </ul>`,

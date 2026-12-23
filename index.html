@@ -6,6 +6,7 @@
   <title>PILAR - Pusat Informasi dan Layanan Akses Bimbingan Belajar</title>
   <link rel="icon" type="image/jpeg" href="media/Logo_pilar.jpeg">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/icons.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -54,7 +55,7 @@
           yang sesuai dengan kebutuhan, lokasi, dan kemampuan biaya.
         </p>
         <div class="hero-buttons">
-          <a href="#bimbel" class="btn btn-white btn-lg">🔍 Cari Bimbel</a>
+          <a href="#bimbel" class="btn btn-white btn-lg"><span class="icon" data-icon="search"></span> Cari Bimbel</a>
           <a href="register.html" class="btn btn-accent btn-lg">Daftar Gratis</a>
         </div>
         <div class="hero-stats">
@@ -76,7 +77,7 @@
       <div class="hero-illustration">
         <div class="hero-card">
           <div class="hero-card-header">
-            <div class="hero-card-icon">📚</div>
+            <div class="hero-card-icon"><span class="icon" data-icon="book-open"></span></div>
             <div>
               <div class="hero-card-title">Rekomendasi Hari Ini</div>
               <div class="hero-card-subtitle">Berdasarkan pencarian terakhir</div>
@@ -84,21 +85,21 @@
           </div>
           <div class="hero-card-items">
             <div class="hero-card-item">
-              <div class="hero-card-item-icon">🎓</div>
+              <div class="hero-card-item-icon"><span class="icon" data-icon="graduation-cap"></span></div>
               <div>
                 <div class="hero-card-item-text">Bimbel Prestasi Utama</div>
                 <div class="hero-card-item-sub">Jakarta Selatan • Rp 500rb/bln</div>
               </div>
             </div>
             <div class="hero-card-item">
-              <div class="hero-card-item-icon">📐</div>
+              <div class="hero-card-item-icon"><span class="icon" data-icon="ruler"></span></div>
               <div>
                 <div class="hero-card-item-text">Cerdas Akademi</div>
                 <div class="hero-card-item-sub">Bandung • Rp 450rb/bln</div>
               </div>
             </div>
             <div class="hero-card-item">
-              <div class="hero-card-item-icon">🧪</div>
+              <div class="hero-card-item-icon"><span class="icon" data-icon="flask-conical"></span></div>
               <div>
                 <div class="hero-card-item-text">Einstein Learning Center</div>
                 <div class="hero-card-item-sub">Surabaya • Rp 600rb/bln</div>
@@ -141,7 +142,7 @@
           </select>
         </div>
         <button class="btn btn-primary search-btn" onclick="handleSearch()">
-          🔍 Cari
+          <span class="icon" data-icon="search"></span> Cari
         </button>
       </div>
     </div>
@@ -159,7 +160,7 @@
 
       <div class="features-grid">
         <div class="feature-card fade-in">
-          <div class="feature-icon">🔍</div>
+          <div class="feature-icon"><span class="icon" data-icon="search"></span></div>
           <h3 class="feature-title">Pencarian Cerdas</h3>
           <p class="feature-description">
             Cari lembaga bimbingan belajar berdasarkan kata kunci, nama lembaga,
@@ -168,7 +169,7 @@
         </div>
 
         <div class="feature-card fade-in">
-          <div class="feature-icon">📍</div>
+          <div class="feature-icon"><span class="icon" data-icon="map-pin"></span></div>
           <h3 class="feature-title">Filter Lokasi & Harga</h3>
           <p class="feature-description">
             Filter pencarian berdasarkan lokasi dan kisaran harga sesuai
@@ -177,7 +178,7 @@
         </div>
 
         <div class="feature-card fade-in">
-          <div class="feature-icon">⚖️</div>
+          <div class="feature-icon"><span class="icon" data-icon="scale"></span></div>
           <h3 class="feature-title">Bandingkan Bimbel</h3>
           <p class="feature-description">
             Bandingkan informasi, program, fasilitas, dan biaya dari
@@ -186,7 +187,7 @@
         </div>
 
         <div class="feature-card fade-in">
-          <div class="feature-icon">📋</div>
+          <div class="feature-icon"><span class="icon" data-icon="clipboard-list"></span></div>
           <h3 class="feature-title">Detail Lengkap</h3>
           <p class="feature-description">
             Lihat profil lengkap lembaga termasuk program, jadwal, fasilitas,
@@ -195,7 +196,7 @@
         </div>
 
         <div class="feature-card fade-in">
-          <div class="feature-icon">✅</div>
+          <div class="feature-icon"><span class="icon" data-icon="circle-check"></span></div>
           <h3 class="feature-title">Terverifikasi Admin</h3>
           <p class="feature-description">
             Semua informasi lembaga telah diverifikasi oleh admin untuk
@@ -204,7 +205,7 @@
         </div>
 
         <div class="feature-card fade-in">
-          <div class="feature-icon">📢</div>
+          <div class="feature-icon"><span class="icon" data-icon="megaphone"></span></div>
           <h3 class="feature-title">Promosi Lembaga</h3>
           <p class="feature-description">
             Pemilik bimbel dapat mempromosikan lembaganya dan menjangkau
@@ -275,12 +276,12 @@
         
         <div class="bimbel-card fade-in">
           <div class="bimbel-card-image">
-            🏫
+            <span class="icon" data-icon="school"></span>
             <span class="bimbel-card-badge">Terverifikasi</span>
           </div>
           <div class="bimbel-card-body">
             <h3 class="bimbel-card-name">Bimbel Prestasi Utama</h3>
-            <div class="bimbel-card-location">📍 Jakarta Selatan</div>
+            <div class="bimbel-card-location"><span class="icon" data-icon="map-pin"></span> Jakarta Selatan</div>
             <div class="bimbel-card-tags">
               <span class="bimbel-tag">Matematika</span>
               <span class="bimbel-tag">Fisika</span>
@@ -288,19 +289,19 @@
             </div>
             <div class="bimbel-card-footer">
               <div class="bimbel-price">Rp 500rb <span>/bulan</span></div>
-              <div class="bimbel-rating">⭐ 4.8</div>
+              <div class="bimbel-rating"><span class="icon icon-fill" data-icon="star"></span> 4.8</div>
             </div>
           </div>
         </div>
 
 <div class="bimbel-card fade-in">
           <div class="bimbel-card-image">
-            🎓
+            <span class="icon" data-icon="graduation-cap"></span>
             <span class="bimbel-card-badge">Terverifikasi</span>
           </div>
           <div class="bimbel-card-body">
             <h3 class="bimbel-card-name">Cerdas Akademi</h3>
-            <div class="bimbel-card-location">📍 Bandung</div>
+            <div class="bimbel-card-location"><span class="icon" data-icon="map-pin"></span> Bandung</div>
             <div class="bimbel-card-tags">
               <span class="bimbel-tag">IPA</span>
               <span class="bimbel-tag">IPS</span>
@@ -308,19 +309,19 @@
             </div>
             <div class="bimbel-card-footer">
               <div class="bimbel-price">Rp 450rb <span>/bulan</span></div>
-              <div class="bimbel-rating">⭐ 4.7</div>
+              <div class="bimbel-rating"><span class="icon icon-fill" data-icon="star"></span> 4.7</div>
             </div>
           </div>
         </div>
 
 <div class="bimbel-card fade-in">
           <div class="bimbel-card-image">
-            🧪
+            <span class="icon" data-icon="flask-conical"></span>
             <span class="bimbel-card-badge">Terverifikasi</span>
           </div>
           <div class="bimbel-card-body">
             <h3 class="bimbel-card-name">Einstein Learning Center</h3>
-            <div class="bimbel-card-location">📍 Surabaya</div>
+            <div class="bimbel-card-location"><span class="icon" data-icon="map-pin"></span> Surabaya</div>
             <div class="bimbel-card-tags">
               <span class="bimbel-tag">Kimia</span>
               <span class="bimbel-tag">Biologi</span>
@@ -328,19 +329,19 @@
             </div>
             <div class="bimbel-card-footer">
               <div class="bimbel-price">Rp 600rb <span>/bulan</span></div>
-              <div class="bimbel-rating">⭐ 4.9</div>
+              <div class="bimbel-rating"><span class="icon icon-fill" data-icon="star"></span> 4.9</div>
             </div>
           </div>
         </div>
 
 <div class="bimbel-card fade-in">
           <div class="bimbel-card-image">
-            📐
+            <span class="icon" data-icon="ruler"></span>
             <span class="bimbel-card-badge">Terverifikasi</span>
           </div>
           <div class="bimbel-card-body">
             <h3 class="bimbel-card-name">Genius Tutor</h3>
-            <div class="bimbel-card-location">📍 Yogyakarta</div>
+            <div class="bimbel-card-location"><span class="icon" data-icon="map-pin"></span> Yogyakarta</div>
             <div class="bimbel-card-tags">
               <span class="bimbel-tag">Matematika</span>
               <span class="bimbel-tag">B. Inggris</span>
@@ -348,38 +349,38 @@
             </div>
             <div class="bimbel-card-footer">
               <div class="bimbel-price">Rp 350rb <span>/bulan</span></div>
-              <div class="bimbel-rating">⭐ 4.6</div>
+              <div class="bimbel-rating"><span class="icon icon-fill" data-icon="star"></span> 4.6</div>
             </div>
           </div>
         </div>
 
 <div class="bimbel-card fade-in">
           <div class="bimbel-card-image">
-            📖
+            <span class="icon" data-icon="book-open-text"></span>
             <span class="bimbel-card-badge">Terverifikasi</span>
           </div>
           <div class="bimbel-card-body">
             <h3 class="bimbel-card-name">Ruang Belajar Indonesia</h3>
-            <div class="bimbel-card-location">📍 Semarang</div>
+            <div class="bimbel-card-location"><span class="icon" data-icon="map-pin"></span> Semarang</div>
             <div class="bimbel-card-tags">
               <span class="bimbel-tag">Semua Mapel</span>
               <span class="bimbel-tag">SMP-SMA</span>
             </div>
             <div class="bimbel-card-footer">
               <div class="bimbel-price">Rp 400rb <span>/bulan</span></div>
-              <div class="bimbel-rating">⭐ 4.5</div>
+              <div class="bimbel-rating"><span class="icon icon-fill" data-icon="star"></span> 4.5</div>
             </div>
           </div>
         </div>
 
 <div class="bimbel-card fade-in">
           <div class="bimbel-card-image">
-            🌟
+            <span class="icon" data-icon="sparkles"></span>
             <span class="bimbel-card-badge">Terverifikasi</span>
           </div>
           <div class="bimbel-card-body">
             <h3 class="bimbel-card-name">Bintang Pelajar</h3>
-            <div class="bimbel-card-location">📍 Medan</div>
+            <div class="bimbel-card-location"><span class="icon" data-icon="map-pin"></span> Medan</div>
             <div class="bimbel-card-tags">
               <span class="bimbel-tag">UTBK</span>
               <span class="bimbel-tag">Olimpiade</span>
@@ -387,14 +388,14 @@
             </div>
             <div class="bimbel-card-footer">
               <div class="bimbel-price">Rp 750rb <span>/bulan</span></div>
-              <div class="bimbel-rating">⭐ 4.9</div>
+              <div class="bimbel-rating"><span class="icon icon-fill" data-icon="star"></span> 4.9</div>
             </div>
           </div>
         </div>
       </div>
 
       <div style="text-align: center; margin-top: var(--spacing-2xl);">
-        <a href="#bimbel" class="btn btn-outline btn-lg">Lihat Semua Bimbel →</a>
+        <a href="#bimbel" class="btn btn-outline btn-lg">Lihat Semua Bimbel <span class="icon" data-icon="arrow-right"></span></a>
       </div>
     </div>
   </section>
@@ -411,7 +412,7 @@
 
       <div class="testimonials-grid">
         <div class="testimonial-card fade-in">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-stars"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
           <p class="testimonial-text">
             "PILAR sangat membantu saya menemukan bimbel yang cocok. Fitur perbandingannya
             membuat saya bisa memilih dengan lebih mudah!"
@@ -426,7 +427,7 @@
         </div>
 
         <div class="testimonial-card fade-in">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-stars"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
           <p class="testimonial-text">
             "Sebagai orang tua, saya bisa dengan mudah membandingkan biaya dan lokasi
             bimbel. Sangat praktis dan informatif!"
@@ -441,7 +442,7 @@
         </div>
 
         <div class="testimonial-card fade-in">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <div class="testimonial-stars"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
           <p class="testimonial-text">
             "Sejak mendaftar di PILAR, jumlah siswa baru di lembaga kami meningkat
             signifikan. Platform yang sangat bermanfaat!"
@@ -522,15 +523,16 @@
       <div class="footer-bottom">
         <p>© 2026 PILAR. Kelompok Se(7) - Kelas E. All rights reserved.</p>
         <div class="footer-socials">
-          <a href="#" aria-label="Instagram">📷</a>
-          <a href="#" aria-label="Twitter">🐦</a>
-          <a href="#" aria-label="Facebook">📘</a>
-          <a href="https://github.com/Praaldi/Pilar.git" aria-label="GitHub">💻</a>
+          <a href="#" aria-label="Instagram"><span class="icon" data-icon="instagram"></span></a>
+          <a href="#" aria-label="Twitter"><span class="icon" data-icon="twitter"></span></a>
+          <a href="#" aria-label="Facebook"><span class="icon" data-icon="facebook"></span></a>
+          <a href="https://github.com/Praaldi/Pilar.git" aria-label="GitHub"><span class="icon" data-icon="github"></span></a>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="js/icons.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

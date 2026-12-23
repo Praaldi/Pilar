@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Lembaga - PILAR</title>
   <link rel="icon" type="image/jpeg" href="media/Logo_pilar.jpeg">
+  <link rel="stylesheet" href="css/icons.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -271,7 +272,7 @@
     </div>
 
     <div class="sidebar-user">
-      <div class="user-avatar">🏫</div>
+      <div class="user-avatar"><span class="icon" data-icon="school"></span></div>
       <div>
         <div class="user-name" id="sidebarLembagaName">Nama Lembaga</div>
         <div class="user-email" id="sidebarLembagaEmail">lembaga@email.com</div>
@@ -281,35 +282,35 @@
     <nav class="sidebar-nav">
       <div class="nav-label">Menu Utama</div>
       <a class="nav-item active" data-section="beranda" onclick="showSection('beranda', this)">
-        <span class="icon">📊</span> Dashboard
+        <span class="icon" data-icon="layout-dashboard"></span> Dashboard
       </a>
       <a class="nav-item" data-section="profil-lembaga" onclick="showSection('profil-lembaga', this)">
-        <span class="icon">🏫</span> Profil Lembaga
+        <span class="icon" data-icon="school"></span> Profil Lembaga
       </a>
       <a class="nav-item" data-section="promosi" onclick="showSection('promosi', this)">
-        <span class="icon">📣</span> Kelola Promosi
+        <span class="icon" data-icon="megaphone"></span> Kelola Promosi
       </a>
       <a class="nav-item" data-section="ulasan" onclick="showSection('ulasan', this)">
-        <span class="icon">⭐</span> Ulasan & Rating
+        <span class="icon" data-icon="star"></span> Ulasan & Rating
       </a>
       <a class="nav-item" data-section="statistik" onclick="showSection('statistik', this)">
-        <span class="icon">📈</span> Statistik
+        <span class="icon" data-icon="trending-up"></span> Statistik
       </a>
       <div class="nav-label">Akun</div>
       <a class="nav-item" data-section="pengaturan" onclick="showSection('pengaturan', this)">
-        <span class="icon">⚙️</span> Pengaturan
+        <span class="icon" data-icon="settings"></span> Pengaturan
       </a>
     </nav>
 
     <div class="sidebar-footer">
       <button class="logout-btn" onclick="logout()">
-        <span>🚪</span> Keluar
+        <span class="icon" data-icon="log-out"></span> Keluar
       </button>
     </div>
   </aside>
 
 <div class="mobile-header">
-  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu">☰</button>
+  <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu"><span class="icon" data-icon="menu"></span></button>
   <div class="mobile-header-logo"><span class="logo-mark"><img src="media/Logo_pilar.jpeg" alt=""></span> PILAR</div>
 </div>
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -319,26 +320,26 @@
 <div class="page-section active" id="section-beranda">
       <div class="topbar">
         <div>
-          <div class="topbar-title" id="greetingLembaga">Dashboard Lembaga 🏫</div>
+          <div class="topbar-title" id="greetingLembaga">Dashboard Lembaga</div>
           <div class="topbar-sub">Kelola profil dan promosi lembaga bimbel Anda</div>
         </div>
         <div class="topbar-actions">
-          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi">🔔<span class="notif-dot" id="notifDot"></span></button>
-          <span id="verifyBadge" class="status-pending">⏳ Menunggu Verifikasi</span>
+          <button class="notif-btn" onclick="showNotifications()" title="Notifikasi"><span class="icon" data-icon="bell"></span><span class="notif-dot" id="notifDot"></span></button>
+          <span id="verifyBadge" class="status-pending"><span class="icon" data-icon="hourglass"></span> Menunggu Verifikasi</span>
         </div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon green">👁️</div>
+          <div class="stat-icon green"><span class="icon" data-icon="eye"></span></div>
           <div>
             <div class="stat-number">1.247</div>
             <div class="stat-label">Total Kunjungan Profil</div>
-            <div class="stat-trend">↑ +12% bulan ini</div>
+            <div class="stat-trend"><span class="icon" data-icon="arrow-up"></span> +12% bulan ini</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon blue">📚</div>
+          <div class="stat-icon blue"><span class="icon" data-icon="book-open"></span></div>
           <div>
             <div class="stat-number" id="statMapel">0</div>
             <div class="stat-label">Mata Pelajaran</div>
@@ -346,7 +347,7 @@
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon yellow">📣</div>
+          <div class="stat-icon yellow"><span class="icon" data-icon="megaphone"></span></div>
           <div>
             <div class="stat-number" id="statPromosi">0</div>
             <div class="stat-label">Total Promosi</div>
@@ -354,7 +355,7 @@
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon red">🔖</div>
+          <div class="stat-icon red"><span class="icon" data-icon="bookmark"></span></div>
           <div>
             <div class="stat-number" id="statFavorit">0</div>
             <div class="stat-label">Disimpan Siswa</div>
@@ -366,8 +367,8 @@
       <div class="content-grid">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📣 Promosi Lembaga</div>
-            <a class="card-link" onclick="showSection('promosi')">Kelola →</a>
+            <div class="card-title"><span class="icon" data-icon="megaphone"></span> Promosi Lembaga</div>
+            <a class="card-link" onclick="showSection('promosi')">Kelola <span class="icon" data-icon="arrow-right"></span></a>
           </div>
           <div id="berandaPromoList">
             <div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Memuat promosi...</div>
@@ -376,13 +377,13 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⭐ Ulasan Terbaru</div>
-            <a class="card-link" onclick="showSection('ulasan')">Semua →</a>
+            <div class="card-title"><span class="icon" data-icon="star"></span> Ulasan Terbaru</div>
+            <a class="card-link" onclick="showSection('ulasan')">Semua <span class="icon" data-icon="arrow-right"></span></a>
           </div>
           <div class="review-item">
             <div class="review-top">
               <div class="review-name">Andi Pratama</div>
-              <div class="review-rating">⭐⭐⭐⭐⭐</div>
+              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
             </div>
             <div class="review-text">"Pengajar sangat profesional, materi lengkap dan mudah dipahami."</div>
             <div class="review-date">2 hari lalu</div>
@@ -390,7 +391,7 @@
           <div class="review-item">
             <div class="review-top">
               <div class="review-name">Siti Rahayu</div>
-              <div class="review-rating">⭐⭐⭐⭐</div>
+              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
             </div>
             <div class="review-text">"Fasilitas bagus, lokasi strategis. Harga sedikit mahal tapi sepadan."</div>
             <div class="review-date">5 hari lalu</div>
@@ -398,7 +399,7 @@
           <div class="review-item">
             <div class="review-top">
               <div class="review-name">Budi Santoso</div>
-              <div class="review-rating">⭐⭐⭐⭐⭐</div>
+              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
             </div>
             <div class="review-text">"Nilai ujian saya meningkat signifikan setelah bimbel di sini!"</div>
             <div class="review-date">1 minggu lalu</div>
@@ -408,7 +409,7 @@
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📈 Kunjungan Profil (7 Hari Terakhir)</div>
+          <div class="card-title"><span class="icon" data-icon="trending-up"></span> Kunjungan Profil (7 Hari Terakhir)</div>
         </div>
         <div class="bar-chart">
           <div class="bar-group"><div class="bar" style="height:60px;"></div><div class="bar-label">Sen</div></div>
@@ -425,19 +426,19 @@
 <div class="page-section" id="section-profil-lembaga">
       <div class="topbar">
         <div>
-          <div class="topbar-title">🏫 Profil Lembaga</div>
+          <div class="topbar-title"><span class="icon" data-icon="school"></span> Profil Lembaga</div>
           <div class="topbar-sub">Lengkapi profil untuk menarik lebih banyak siswa</div>
         </div>
         <div class="topbar-actions">
-          <span id="verifyBadgeProfil" class="status-pending">⏳ Menunggu Verifikasi</span>
+          <span id="verifyBadgeProfil" class="status-pending"><span class="icon" data-icon="hourglass"></span> Menunggu Verifikasi</span>
         </div>
       </div>
       <div class="profile-lembaga-grid">
         <div class="card lembaga-logo-card">
-          <div class="lembaga-logo-big">🏫</div>
+          <div class="lembaga-logo-big"><span class="icon" data-icon="school"></span></div>
           <div style="font-weight:700;font-size:15px;margin-bottom:4px;" id="lembagaCardName">Nama Lembaga</div>
-          <div style="font-size:12px;color:var(--gray-500);margin-bottom:14px;" id="lembagaCardCity">📍 -</div>
-          <span id="verifyBadgeCard" class="status-pending">⏳ Menunggu Verifikasi</span>
+          <div style="font-size:12px;color:var(--gray-500);margin-bottom:14px;" id="lembagaCardCity">-</div>
+          <span id="verifyBadgeCard" class="status-pending"><span class="icon" data-icon="hourglass"></span> Menunggu Verifikasi</span>
           <div style="margin-top:16px;">
             <button class="save-btn" onclick="document.getElementById('logoInput').click()">Ganti Logo</button>
             <input type="file" id="logoInput" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="changeLogo(this)">
@@ -509,7 +510,7 @@
 <div class="page-section" id="section-promosi">
       <div class="topbar">
         <div>
-          <div class="topbar-title">📣 Kelola Promosi</div>
+          <div class="topbar-title"><span class="icon" data-icon="megaphone"></span> Kelola Promosi</div>
           <div class="topbar-sub">Buat dan kelola promosi untuk menarik siswa baru</div>
         </div>
         <div class="topbar-actions">
@@ -518,7 +519,7 @@
       </div>
 
       <div class="card" id="promoForm" style="display:none;margin-bottom:20px;">
-        <div class="card-title" style="margin-bottom:16px;">📝 Buat Promosi Baru</div>
+        <div class="card-title" style="margin-bottom:16px;"><span class="icon" data-icon="notebook-pen"></span> Buat Promosi Baru</div>
         <div class="form-grid-2 form-mb">
           <div>
             <div class="form-label">Judul Promosi <span style="color:var(--error);">*</span></div>
@@ -575,7 +576,7 @@
 <div class="page-section" id="section-ulasan">
       <div class="topbar">
         <div>
-          <div class="topbar-title">⭐ Ulasan & Rating</div>
+          <div class="topbar-title"><span class="icon" data-icon="star"></span> Ulasan & Rating</div>
           <div class="topbar-sub">Pantau dan kelola ulasan dari siswa</div>
         </div>
       </div>
@@ -585,61 +586,61 @@
           <div class="review-item">
             <div class="review-top">
               <div class="review-name">Andi Pratama</div>
-              <div class="review-rating">⭐⭐⭐⭐⭐ (5.0)</div>
+              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span> (5.0)</div>
             </div>
             <div class="review-text">"Pengajar sangat profesional, materi lengkap dan mudah dipahami. Sangat membantu persiapan SNBT saya!"</div>
             <div class="review-date">2 hari lalu</div>
-            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
+            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;"><span class="icon" data-icon="message-circle"></span> Balas Ulasan</button>
           </div>
           <div class="review-item">
             <div class="review-top">
               <div class="review-name">Siti Rahayu</div>
-              <div class="review-rating">⭐⭐⭐⭐ (4.0)</div>
+              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span> (4.0)</div>
             </div>
             <div class="review-text">"Fasilitas bagus, lokasi strategis. Harga sedikit mahal tapi sepadan dengan kualitasnya."</div>
             <div class="review-date">5 hari lalu</div>
-            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
+            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;"><span class="icon" data-icon="message-circle"></span> Balas Ulasan</button>
           </div>
           <div class="review-item">
             <div class="review-top">
               <div class="review-name">Budi Santoso</div>
-              <div class="review-rating">⭐⭐⭐⭐⭐ (5.0)</div>
+              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span> (5.0)</div>
             </div>
             <div class="review-text">"Nilai ujian saya meningkat signifikan setelah bimbel di sini! Metode belajarnya unik dan efektif."</div>
             <div class="review-date">1 minggu lalu</div>
-            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;">💬 Balas Ulasan</button>
+            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;"><span class="icon" data-icon="message-circle"></span> Balas Ulasan</button>
           </div>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:16px;">Ringkasan Rating</div>
           <div style="text-align:center;margin-bottom:16px;">
             <div style="font-size:48px;font-weight:800;color:var(--gray-900);">4.8</div>
-            <div style="font-size:20px;color:var(--accent);margin-bottom:4px;">⭐⭐⭐⭐⭐</div>
+            <div style="font-size:20px;color:var(--accent);margin-bottom:4px;"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
             <div style="font-size:13px;color:var(--gray-500);">234 ulasan total</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="width:16px;">5⭐</span>
+              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">5<span class="icon icon-fill" data-icon="star"></span></span>
               <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:72%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">72%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="width:16px;">4⭐</span>
+              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">4<span class="icon icon-fill" data-icon="star"></span></span>
               <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:20%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">20%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="width:16px;">3⭐</span>
+              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">3<span class="icon icon-fill" data-icon="star"></span></span>
               <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:5%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">5%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="width:16px;">2⭐</span>
+              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">2<span class="icon icon-fill" data-icon="star"></span></span>
               <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:2%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">2%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="width:16px;">1⭐</span>
+              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">1<span class="icon icon-fill" data-icon="star"></span></span>
               <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:1%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">1%</span>
             </div>
@@ -651,20 +652,20 @@
 <div class="page-section" id="section-statistik">
       <div class="topbar">
         <div>
-          <div class="topbar-title">📈 Statistik Lembaga</div>
+          <div class="topbar-title"><span class="icon" data-icon="trending-up"></span> Statistik Lembaga</div>
           <div class="topbar-sub">Pantau performa profil lembaga Anda</div>
         </div>
       </div>
       <div class="stats-grid" style="margin-bottom:20px;">
-        <div class="stat-card"><div class="stat-icon green">👁️</div><div><div class="stat-number">1.247</div><div class="stat-label">Total Kunjungan</div></div></div>
-        <div class="stat-card"><div class="stat-icon blue">🔖</div><div><div class="stat-number" id="statFavorit2">0</div><div class="stat-label">Disimpan Siswa</div></div></div>
-        <div class="stat-card"><div class="stat-icon yellow">📚</div><div><div class="stat-number" id="statMapel2">0</div><div class="stat-label">Mata Pelajaran</div></div></div>
-        <div class="stat-card"><div class="stat-icon red">📣</div><div><div class="stat-number" id="statPromosi2">0</div><div class="stat-label">Total Promosi</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><span class="icon" data-icon="eye"></span></div><div><div class="stat-number">1.247</div><div class="stat-label">Total Kunjungan</div></div></div>
+        <div class="stat-card"><div class="stat-icon blue"><span class="icon" data-icon="bookmark"></span></div><div><div class="stat-number" id="statFavorit2">0</div><div class="stat-label">Disimpan Siswa</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><span class="icon" data-icon="book-open"></span></div><div><div class="stat-number" id="statMapel2">0</div><div class="stat-label">Mata Pelajaran</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><span class="icon" data-icon="megaphone"></span></div><div><div class="stat-number" id="statPromosi2">0</div><div class="stat-label">Total Promosi</div></div></div>
       </div>
       <div class="card">
         <div class="card-title" style="margin-bottom:16px;">Tren Kunjungan Profil (30 Hari)</div>
         <div class="chart-placeholder">
-          📊 Grafik statistik kunjungan akan ditampilkan di sini
+          <span class="icon" data-icon="chart-column" style="margin-right:6px;"></span><span>Grafik statistik kunjungan akan ditampilkan di sini</span>
         </div>
       </div>
     </div>
@@ -672,7 +673,7 @@
 <div class="page-section" id="section-pengaturan">
       <div class="topbar">
         <div>
-          <div class="topbar-title">⚙️ Pengaturan</div>
+          <div class="topbar-title"><span class="icon" data-icon="settings"></span> Pengaturan</div>
           <div class="topbar-sub">Atur preferensi akun lembaga Anda</div>
         </div>
       </div>
@@ -700,6 +701,7 @@
 
   </main>
 
+  <script src="js/icons.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script>
@@ -727,7 +729,7 @@
       const email = session.email || 'lembaga@email.com';
       document.getElementById('sidebarLembagaName').textContent = name;
       document.getElementById('sidebarLembagaEmail').textContent = email;
-      document.getElementById('greetingLembaga').textContent = `Dashboard – ${name} 🏫`;
+      document.getElementById('greetingLembaga').textContent = `Dashboard – ${name}`;
       document.getElementById('lembagaCardName').textContent = name;
 
       if (session.foto_url) {
@@ -760,13 +762,13 @@
         if (!el) return;
         if (status === 'verified') {
           el.className = 'status-verified';
-          el.textContent = '✓ Terverifikasi';
+          el.innerHTML = icon('check') + ' Terverifikasi';
         } else if (status === 'rejected') {
           el.className = 'status-rejected';
-          el.textContent = '✕ Ditolak';
+          el.innerHTML = icon('x') + ' Ditolak';
         } else {
           el.className = 'status-pending';
-          el.textContent = '⏳ Menunggu Verifikasi';
+          el.innerHTML = icon('hourglass') + ' Menunggu Verifikasi';
         }
       });
     }
@@ -785,9 +787,9 @@
 
         if (data) {
           document.getElementById('sidebarLembagaName').textContent = data.nama_lembaga;
-          document.getElementById('greetingLembaga').textContent = `Dashboard – ${data.nama_lembaga} 🏫`;
+          document.getElementById('greetingLembaga').textContent = `Dashboard – ${data.nama_lembaga}`;
           document.getElementById('lembagaCardName').textContent = data.nama_lembaga;
-          document.getElementById('lembagaCardCity').textContent = `📍 ${data.kota || '-'}`;
+          document.getElementById('lembagaCardCity').innerHTML = icon('map-pin') + ' ' + escapeHtml(data.kota || '-');
 
           document.getElementById('lembagaNameInput').value = data.nama_lembaga || '';
           const citySelect = document.getElementById('lembagaCityInput');
@@ -844,9 +846,9 @@
         if (!res.ok) throw new Error(result.message || 'Gagal menyimpan profil lembaga');
 
         document.getElementById('lembagaCardName').textContent = nama_lembaga;
-        document.getElementById('lembagaCardCity').textContent = `📍 ${kota || '-'}`;
+        document.getElementById('lembagaCardCity').innerHTML = icon('map-pin') + ' ' + escapeHtml(kota || '-');
         document.getElementById('sidebarLembagaName').textContent = nama_lembaga;
-        document.getElementById('greetingLembaga').textContent = `Dashboard – ${nama_lembaga} 🏫`;
+        document.getElementById('greetingLembaga').textContent = `Dashboard – ${nama_lembaga}`;
 
         const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
         if (session.email) {
@@ -958,7 +960,7 @@
         } else {
           berandaList.innerHTML = list.slice(0, 4).map(p => `
             <div class="promo-item">
-              <div class="promo-icon">🎉</div>
+              <div class="promo-icon">${icon('party-popper')}</div>
               <div>
                 <div class="promo-title">${escapeHtml(p.judul)}</div>
                 <div class="promo-meta">Berlaku: ${formatTanggal(p.tanggal_mulai)} – ${formatTanggal(p.tanggal_akhir)}</div>
@@ -980,7 +982,7 @@
               <td>${escapeHtml(p.deskripsi || '-')}</td>
               <td>${formatTanggal(p.tanggal_mulai)} – ${formatTanggal(p.tanggal_akhir)}</td>
               <td>${promoBadge(p.status)}</td>
-              <td><button onclick="deletePromo(${p.promosi_id}, '${safeTitle}')" style="font-size:12px;color:var(--error);cursor:pointer;border:none;background:none;font-weight:600;">🗑️ Hapus</button></td>
+              <td><button onclick="deletePromo(${p.promosi_id}, '${safeTitle}')" style="font-size:12px;color:var(--error);cursor:pointer;border:none;background:none;font-weight:600;">${icon('trash')} Hapus</button></td>
             </tr>`;
           }).join('');
         }
@@ -1035,7 +1037,7 @@
 
     function deletePromo(promosiId, title) {
       openDialog({
-        title: '🗑️ Hapus Promosi',
+        title: 'Hapus Promosi',
         message: `Hapus promosi "${title}" secara permanen dari database?`,
         confirmText: 'Ya, Hapus',
         confirmClass: 'danger',
@@ -1068,7 +1070,7 @@
 
     function showNotifications() {
       openDialog({
-        title: '🔔 Notifikasi',
+        title: 'Notifikasi',
         body: `
           <ul class="pilar-notif-list">
             <li><strong>Ulasan baru masuk!</strong> Andi Pratama memberi rating bintang 5 untuk lembagamu.<span class="notif-time">2 hari lalu</span></li>
@@ -1091,7 +1093,7 @@
       const previous = existing ? (existing.dataset.reply || '') : '';
 
       openDialog({
-        title: '💬 Balas Ulasan',
+        title: 'Balas Ulasan',
         body: `
           <div class="form-label">Balasan untuk ${escapeHtml(reviewer)}</div>
           <textarea class="form-input" id="reviewReplyInput" rows="4" placeholder="Tulis balasan Anda...">${escapeHtml(previous)}</textarea>`,
@@ -1111,7 +1113,7 @@
           reply.dataset.reply = val;
           reply.style.cssText = 'margin-top:8px;padding:10px 12px;background:var(--gray-50);border-left:3px solid var(--primary);border-radius:6px;font-size:12px;color:var(--gray-700);line-height:1.5;';
           reply.innerHTML = `<strong>Balasan Lembaga:</strong> ${escapeHtml(val)}`;
-          btn.textContent = '✏️ Edit Balasan';
+          btn.innerHTML = icon('pencil') + ' Edit Balasan';
           showToast(`Balasan untuk ${reviewer} berhasil dikirim!`);
         }
       });

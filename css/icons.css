@@ -1,0 +1,45 @@
+/* PILAR icon system - minimal outline icons (Lucide, ISC license).
+   Every icon is a <span class="icon"> wrapper around an inline <svg>; the svg is
+   sized in em so existing font-size rules on the surrounding element keep working. */
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+  color: inherit;
+}
+
+.icon > svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+/* Filled variant for star / heart active states */
+.icon-fill > svg {
+  fill: currentColor;
+}
+
+/* Size helpers for standalone illustrations (empty states etc.) */
+.icon-xl { font-size: 40px; }
+.icon-lg { font-size: 1.35em; }
+
+/* Icon-only controls */
+.mobile-menu-btn .icon,
+.notif-btn .icon {
+  font-size: 20px;
+}
+
+.toggle-password .icon {
+  font-size: 18px;
+}
+
+/* Compact action buttons (cards, tables) */
+.btn-xs .icon,
+.btn-fav .icon,
+.compare-remove-btn .icon {
+  font-size: 14px;
+}

@@ -4,10 +4,12 @@ function togglePassword(inputId, btn) {
   const input = document.getElementById(inputId);
   if (input.type === 'password') {
     input.type = 'text';
-    btn.textContent = '🙈';
+    btn.innerHTML = icon('eye-off');
+    btn.setAttribute('aria-label', 'Sembunyikan kata sandi');
   } else {
     input.type = 'password';
-    btn.textContent = '👁️';
+    btn.innerHTML = icon('eye');
+    btn.setAttribute('aria-label', 'Tampilkan kata sandi');
   }
 }
 
@@ -59,7 +61,7 @@ function showAlert(elementId, message, type) {
   if (!alert) return;
 
   alert.className = `auth-alert ${type}`;
-  alert.innerHTML = `${type === 'success' ? '✅' : '❌'} ${message}`;
+  alert.innerHTML = icon(type === 'success' ? 'circle-check' : 'circle-x') + `<span>${message}</span>`;
   alert.style.display = 'flex';
 
   setTimeout(() => {

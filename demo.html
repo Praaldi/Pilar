@@ -6,6 +6,7 @@
   <title>Demo Login - PILAR</title>
   <link rel="icon" type="image/jpeg" href="media/Logo_pilar.jpeg">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/icons.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
@@ -202,45 +203,46 @@
     <div class="demo-cards">
       <div class="demo-card" onclick="loginAs('siswa')">
         <div class="demo-card-info">
-          <div class="demo-card-icon icon-siswa">🎓</div>
+          <div class="demo-card-icon icon-siswa"><span class="icon" data-icon="graduation-cap"></span></div>
           <div>
             <div class="demo-card-name">Andi Pratama</div>
             <div class="demo-card-email">siswa@pilar.id &nbsp;·&nbsp; Password: demo123</div>
             <span class="demo-card-role role-siswa">Siswa</span>
           </div>
         </div>
-        <div class="demo-card-arrow">→</div>
+        <div class="demo-card-arrow"><span class="icon" data-icon="arrow-right"></span></div>
       </div>
 
       <div class="demo-card" onclick="loginAs('lembaga')">
         <div class="demo-card-info">
-          <div class="demo-card-icon icon-lembaga">🏫</div>
+          <div class="demo-card-icon icon-lembaga"><span class="icon" data-icon="school"></span></div>
           <div>
             <div class="demo-card-name">Primagama (Jaksel)</div>
             <div class="demo-card-email">lembaga@pilar.id &nbsp;·&nbsp; Password: demo123</div>
             <span class="demo-card-role role-lembaga">Lembaga Bimbel</span>
           </div>
         </div>
-        <div class="demo-card-arrow">→</div>
+        <div class="demo-card-arrow"><span class="icon" data-icon="arrow-right"></span></div>
       </div>
 
       <div class="demo-card" onclick="loginAs('admin')">
         <div class="demo-card-info">
-          <div class="demo-card-icon icon-admin">🛡️</div>
+          <div class="demo-card-icon icon-admin"><span class="icon" data-icon="shield-check"></span></div>
           <div>
             <div class="demo-card-name">Admin PILAR</div>
             <div class="demo-card-email">admin@pilar.id &nbsp;·&nbsp; Password: admin123</div>
             <span class="demo-card-role role-admin">Admin</span>
           </div>
         </div>
-        <div class="demo-card-arrow">→</div>
+        <div class="demo-card-arrow"><span class="icon" data-icon="arrow-right"></span></div>
       </div>
     </div>
 
-    <a href="login.html" class="demo-login-btn">Atau Login dengan Akun Sendiri →</a>
+    <a href="login.html" class="demo-login-btn">Atau Login dengan Akun Sendiri <span class="icon" data-icon="arrow-right"></span></a>
     <div class="demo-note">Akun demo disimpan di localStorage browser Anda</div>
   </div>
 
+  <script src="js/icons.js"></script>
   <script>
 
     const demoUsers = [

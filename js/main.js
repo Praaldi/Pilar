@@ -124,7 +124,7 @@ function handleSearch() {
       noResult.className = 'no-results';
       noResult.style.cssText = 'grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--gray-500);';
       noResult.innerHTML = `
-        <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+        <div style="margin-bottom: 16px;">${icon('search', 'icon-xl')}</div>
         <h3 style="color: var(--gray-700); margin-bottom: 8px;">Tidak ditemukan</h3>
         <p>Coba ubah kata kunci atau filter pencarian Anda.</p>
         <button class="btn btn-primary" style="margin-top: 16px;" onclick="resetSearch()">Reset Pencarian</button>
