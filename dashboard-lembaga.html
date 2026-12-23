@@ -27,7 +27,7 @@
     }
     body { font-family: var(--font-family); background-color: var(--gray-50); color: var(--gray-800); }
 
-.sidebar {
+    .sidebar {
       position: fixed; left: 0; top: 0; bottom: 0; width: 260px;
       background-color: var(--white); border-right: 1px solid var(--gray-200);
       display: flex; flex-direction: column; z-index: 100;
@@ -40,7 +40,9 @@
       width: 36px; height: 36px; background-color: var(--primary);
       border-radius: 8px; display: flex; align-items: center;
       justify-content: center; color: var(--white); font-weight: 800; font-size: 16px;
+      overflow: hidden;
     }
+    .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
     .logo-text { font-size: 18px; font-weight: 800; color: var(--gray-900); }
     .role-badge {
       display: inline-block; font-size: 10px; font-weight: 600; color: var(--primary);
@@ -91,7 +93,7 @@
     }
     .logout-btn:hover { background-color: #FEE2E2; }
 
-.status-verified {
+    .status-verified {
       display: inline-flex; align-items: center; gap: 4px;
       background-color: var(--primary-lighter); color: var(--primary);
       font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 9999px;
@@ -101,8 +103,13 @@
       background-color: #FEF3C7; color: #92400E;
       font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 9999px;
     }
+    .status-rejected {
+      display: inline-flex; align-items: center; gap: 4px;
+      background-color: #FEE2E2; color: #991B1B;
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 9999px;
+    }
 
-.main-content { margin-left: 260px; min-height: 100vh; padding: 24px; }
+    .main-content { margin-left: 260px; min-height: 100vh; padding: 24px; }
     .topbar {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
     }
@@ -127,7 +134,7 @@
     }
     .btn-primary:hover { background-color: var(--primary-dark); }
 
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
     .stat-card {
       background-color: var(--white); border: 1px solid var(--gray-200);
       border-radius: 12px; padding: 20px;
@@ -146,7 +153,7 @@
     .stat-label { font-size: 12px; color: var(--gray-500); font-weight: 500; }
     .stat-trend { font-size: 11px; color: var(--success); font-weight: 600; margin-top: 2px; }
 
-.content-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .content-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-bottom: 24px; }
     .card {
       background-color: var(--white); border: 1px solid var(--gray-200);
       border-radius: 12px; padding: 20px;
@@ -157,7 +164,7 @@
     .card-title { font-size: 15px; font-weight: 700; color: var(--gray-800); }
     .card-link { font-size: 12px; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer; }
 
-.promo-item {
+    .promo-item {
       display: flex; align-items: center; gap: 12px;
       padding: 12px; background-color: var(--gray-50);
       border-radius: 8px; margin-bottom: 10px;
@@ -167,7 +174,7 @@
     .promo-meta { font-size: 11px; color: var(--gray-500); }
     .promo-status { margin-left: auto; }
 
-.review-item { padding: 12px 0; border-bottom: 1px solid var(--gray-100); }
+    .review-item { padding: 12px 0; border-bottom: 1px solid var(--gray-100); }
     .review-item:last-child { border-bottom: none; }
     .review-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
     .review-name { font-size: 13px; font-weight: 600; color: var(--gray-800); }
@@ -175,10 +182,10 @@
     .review-text { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
     .review-date { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
 
-.page-section { display: none; }
+    .page-section { display: none; }
     .page-section.active { display: block; }
 
-.form-label { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+    .form-label { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
     .form-input {
       width: 100%; padding: 10px 14px; border: 2px solid var(--gray-200);
       border-radius: 8px; font-size: 13px; font-family: inherit;
@@ -195,7 +202,7 @@
     }
     .save-btn:hover { background-color: var(--primary-dark); }
 
-.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .data-table th {
       padding: 10px 12px; text-align: left; font-weight: 600; font-size: 11px;
       text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-500);
@@ -213,7 +220,7 @@
     .badge.expired { background-color: #FEE2E2; color: #991B1B; }
     .badge.draft { background-color: var(--gray-100); color: var(--gray-600); }
 
-.chart-placeholder {
+    .chart-placeholder {
       height: 160px; background-color: var(--gray-50);
       border-radius: 8px; display: flex; align-items: center; justify-content: center;
       color: var(--gray-400); font-size: 13px; margin-top: 8px;
@@ -231,7 +238,7 @@
     .bar:hover { opacity: 0.75; }
     .bar-label { font-size: 10px; color: var(--gray-500); }
 
-.profile-lembaga-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+    .profile-lembaga-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
     .lembaga-logo-card { text-align: center; }
     .lembaga-logo-big {
       width: 80px; height: 80px; border-radius: 12px;
@@ -317,11 +324,11 @@
         </div>
         <div class="topbar-actions">
           <button class="notif-btn" onclick="showNotifications()" title="Notifikasi">🔔<span class="notif-dot" id="notifDot"></span></button>
-          <span id="verifyBadge" class="status-verified">✓ Terverifikasi</span>
+          <span id="verifyBadge" class="status-pending">⏳ Menunggu Verifikasi</span>
         </div>
       </div>
 
-<div class="stats-grid">
+      <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-icon green">👁️</div>
           <div>
@@ -331,60 +338,39 @@
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon blue">⭐</div>
+          <div class="stat-icon blue">📚</div>
           <div>
-            <div class="stat-number">4.8</div>
-            <div class="stat-label">Rating Rata-rata</div>
-            <div class="stat-trend">234 ulasan</div>
+            <div class="stat-number" id="statMapel">0</div>
+            <div class="stat-label">Mata Pelajaran</div>
+            <div class="stat-trend">Terdaftar di database</div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon yellow">📣</div>
           <div>
-            <div class="stat-number">3</div>
-            <div class="stat-label">Promosi Aktif</div>
-            <div class="stat-trend">1 akan berakhir segera</div>
+            <div class="stat-number" id="statPromosi">0</div>
+            <div class="stat-label">Total Promosi</div>
+            <div class="stat-trend">Terhubung ke MySQL</div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon red">🔖</div>
           <div>
-            <div class="stat-number">89</div>
+            <div class="stat-number" id="statFavorit">0</div>
             <div class="stat-label">Disimpan Siswa</div>
-            <div class="stat-trend">↑ +5 minggu ini</div>
+            <div class="stat-trend">Dari tabel favorit</div>
           </div>
         </div>
       </div>
 
-<div class="content-grid">
+      <div class="content-grid">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📣 Promosi Aktif</div>
+            <div class="card-title">📣 Promosi Lembaga</div>
             <a class="card-link" onclick="showSection('promosi')">Kelola →</a>
           </div>
-          <div class="promo-item">
-            <div class="promo-icon">🎉</div>
-            <div>
-              <div class="promo-title">Diskon 20% Pendaftaran Baru</div>
-              <div class="promo-meta">Berlaku: 1 Nov - 31 Des 2026</div>
-            </div>
-            <div class="promo-status"><span class="badge active-b">Aktif</span></div>
-          </div>
-          <div class="promo-item">
-            <div class="promo-icon">📚</div>
-            <div>
-              <div class="promo-title">Paket SNBT Spesial 2026</div>
-              <div class="promo-meta">Berlaku: 1 Okt - 15 Nov 2026</div>
-            </div>
-            <div class="promo-status"><span class="badge expired">Berakhir</span></div>
-          </div>
-          <div class="promo-item">
-            <div class="promo-icon">🏆</div>
-            <div>
-              <div class="promo-title">Gratis 1 Bulan Referral</div>
-              <div class="promo-meta">Berlaku: 15 Nov - 15 Jan 2027</div>
-            </div>
-            <div class="promo-status"><span class="badge active-b">Aktif</span></div>
+          <div id="berandaPromoList">
+            <div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Memuat promosi...</div>
           </div>
         </div>
 
@@ -420,7 +406,7 @@
         </div>
       </div>
 
-<div class="card">
+      <div class="card">
         <div class="card-header">
           <div class="card-title">📈 Kunjungan Profil (7 Hari Terakhir)</div>
         </div>
@@ -443,15 +429,15 @@
           <div class="topbar-sub">Lengkapi profil untuk menarik lebih banyak siswa</div>
         </div>
         <div class="topbar-actions">
-          <span class="status-verified">✓ Terverifikasi</span>
+          <span id="verifyBadgeProfil" class="status-pending">⏳ Menunggu Verifikasi</span>
         </div>
       </div>
       <div class="profile-lembaga-grid">
         <div class="card lembaga-logo-card">
           <div class="lembaga-logo-big">🏫</div>
           <div style="font-weight:700;font-size:15px;margin-bottom:4px;" id="lembagaCardName">Nama Lembaga</div>
-          <div style="font-size:12px;color:var(--gray-500);margin-bottom:14px;">📍 Jakarta Selatan</div>
-          <span class="status-verified">✓ Terverifikasi</span>
+          <div style="font-size:12px;color:var(--gray-500);margin-bottom:14px;" id="lembagaCardCity">📍 -</div>
+          <span id="verifyBadgeCard" class="status-pending">⏳ Menunggu Verifikasi</span>
           <div style="margin-top:16px;">
             <button class="save-btn" onclick="document.getElementById('logoInput').click()">Ganti Logo</button>
             <input type="file" id="logoInput" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="changeLogo(this)">
@@ -462,7 +448,7 @@
             <div style="height:8px;background-color:var(--gray-200);border-radius:4px;overflow:hidden;">
               <div style="height:100%;width:80%;background-color:var(--primary);border-radius:4px;"></div>
             </div>
-            <div style="font-size:12px;color:var(--primary);font-weight:600;margin-top:4px;">80% Lengkap</div>
+            <div style="font-size:12px;color:var(--primary);font-weight:600;margin-top:4px;">80% Complete</div>
           </div>
         </div>
         <div class="card">
@@ -471,65 +457,49 @@
           </div>
           <div class="form-mb">
             <div class="form-label">Nama Lembaga <span style="color:var(--error);">*</span></div>
-            <input class="form-input" type="text" value="Primagama Cabang Jaksel" id="lembagaNameInput">
+            <input class="form-input" type="text" id="lembagaNameInput" placeholder="Nama lengkap lembaga bimbel">
           </div>
           <div class="form-grid-2 form-mb">
             <div>
               <div class="form-label">Kota <span style="color:var(--error);">*</span></div>
-              <select class="form-input">
-                <option>Jakarta Selatan</option><option>Jakarta Pusat</option>
-                <option>Bandung</option><option>Surabaya</option>
+              <select class="form-input" id="lembagaCityInput">
+                <option value="Jakarta">Jakarta</option>
+                <option value="Jakarta Selatan">Jakarta Selatan</option>
+                <option value="Jakarta Pusat">Jakarta Pusat</option>
+                <option value="Bandung">Bandung</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Yogyakarta">Yogyakarta</option>
+                <option value="Semarang">Semarang</option>
               </select>
             </div>
             <div>
               <div class="form-label">Kecamatan</div>
-              <input class="form-input" type="text" value="Kebayoran Baru">
+              <input class="form-input" type="text" id="lembagaDistrictInput" placeholder="Contoh: Kebayoran Baru">
             </div>
           </div>
           <div class="form-mb">
             <div class="form-label">Alamat Lengkap</div>
-            <textarea class="form-input" rows="2" style="resize:vertical;">Jl. Fatmawati No. 15, Kebayoran Baru, Jakarta Selatan 12140</textarea>
+            <textarea class="form-input" rows="2" id="lembagaAddressInput" style="resize:vertical;" placeholder="Jl. ..."></textarea>
           </div>
           <div class="form-grid-2 form-mb">
             <div>
               <div class="form-label">No. Telepon</div>
-              <input class="form-input" type="tel" value="021-7654321">
+              <input class="form-input" type="tel" id="lembagaPhoneInput" placeholder="021-...">
             </div>
             <div>
               <div class="form-label">Email Lembaga</div>
-              <input class="form-input" type="email" value="primagama.jaksel@email.com">
+              <input class="form-input" type="email" id="lembagaEmailInput" placeholder="email@lembaga.com">
             </div>
           </div>
           <div class="form-mb">
             <div class="form-label">Mata Pelajaran yang Tersedia</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
-              <label style="display:flex;align-items:center;gap:5px;font-size:12px;">
-                <input type="checkbox" checked style="accent-color:var(--primary);"> Matematika</label>
-              <label style="display:flex;align-items:center;gap:5px;font-size:12px;">
-                <input type="checkbox" checked style="accent-color:var(--primary);"> Bahasa Inggris</label>
-              <label style="display:flex;align-items:center;gap:5px;font-size:12px;">
-                <input type="checkbox" checked style="accent-color:var(--primary);"> IPA</label>
-              <label style="display:flex;align-items:center;gap:5px;font-size:12px;">
-                <input type="checkbox" style="accent-color:var(--primary);"> IPS</label>
-              <label style="display:flex;align-items:center;gap:5px;font-size:12px;">
-                <input type="checkbox" style="accent-color:var(--primary);"> Bahasa Indonesia</label>
-              <label style="display:flex;align-items:center;gap:5px;font-size:12px;">
-                <input type="checkbox" checked style="accent-color:var(--primary);"> SNBT/UTBK</label>
-            </div>
-          </div>
-          <div class="form-grid-2 form-mb">
-            <div>
-              <div class="form-label">Harga Terendah (Rp/bulan)</div>
-              <input class="form-input" type="number" value="250000">
-            </div>
-            <div>
-              <div class="form-label">Harga Tertinggi (Rp/bulan)</div>
-              <input class="form-input" type="number" value="500000">
+            <div id="mapelCheckboxContainer" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+              <span style="font-size:12px;color:var(--gray-400);">Memuat daftar mata pelajaran...</span>
             </div>
           </div>
           <div class="form-mb">
             <div class="form-label">Deskripsi Lembaga</div>
-            <textarea class="form-input" rows="4" style="resize:vertical;">Primagama adalah lembaga bimbingan belajar terkemuka yang berpengalaman lebih dari 30 tahun dalam membantu siswa meraih prestasi akademik terbaik. Dengan metode pembelajaran yang inovatif dan pengajar berpengalaman, kami siap membantu Anda meraih impian.</textarea>
+            <textarea class="form-input" rows="4" id="lembagaDescInput" style="resize:vertical;" placeholder="Ceritakan keunggulan lembaga Anda..."></textarea>
           </div>
           <button class="save-btn" onclick="saveLembaga()">Simpan Perubahan</button>
         </div>
@@ -547,30 +517,29 @@
         </div>
       </div>
 
-<div class="card" id="promoForm" style="display:none;margin-bottom:20px;">
+      <div class="card" id="promoForm" style="display:none;margin-bottom:20px;">
         <div class="card-title" style="margin-bottom:16px;">📝 Buat Promosi Baru</div>
         <div class="form-grid-2 form-mb">
           <div>
-            <div class="form-label">Judul Promosi</div>
+            <div class="form-label">Judul Promosi <span style="color:var(--error);">*</span></div>
             <input class="form-input" type="text" id="promoTitle" placeholder="Contoh: Diskon 20% untuk Siswa Baru">
           </div>
           <div>
-            <div class="form-label">Jenis Promosi</div>
-            <select class="form-input" id="promoType">
-              <option>Diskon Harga</option>
-              <option>Paket Spesial</option>
-              <option>Gratis Percobaan</option>
-              <option>Program Referral</option>
+            <div class="form-label">Status</div>
+            <select class="form-input" id="promoStatus">
+              <option value="aktif">Aktif</option>
+              <option value="draft">Draft</option>
+              <option value="berakhir">Berakhir</option>
             </select>
           </div>
         </div>
         <div class="form-grid-2 form-mb">
           <div>
-            <div class="form-label">Tanggal Mulai</div>
+            <div class="form-label">Tanggal Mulai <span style="color:var(--error);">*</span></div>
             <input class="form-input" type="date" id="promoStart">
           </div>
           <div>
-            <div class="form-label">Tanggal Berakhir</div>
+            <div class="form-label">Tanggal Berakhir <span style="color:var(--error);">*</span></div>
             <input class="form-input" type="date" id="promoEnd">
           </div>
         </div>
@@ -590,41 +559,14 @@
           <thead>
             <tr>
               <th>Judul Promosi</th>
-              <th>Jenis</th>
+              <th>Deskripsi</th>
               <th>Periode</th>
               <th>Status</th>
               <th>Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>Diskon 20% Pendaftaran Baru</strong></td>
-              <td>Diskon Harga</td>
-              <td>1 Nov – 31 Des 2026</td>
-              <td><span class="badge active-b">Aktif</span></td>
-              <td><button onclick="editPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Edit</button></td>
-            </tr>
-            <tr>
-              <td><strong>Paket SNBT Spesial 2026</strong></td>
-              <td>Paket Spesial</td>
-              <td>1 Okt – 15 Nov 2026</td>
-              <td><span class="badge expired">Berakhir</span></td>
-              <td><button onclick="extendPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Perpanjang</button></td>
-            </tr>
-            <tr>
-              <td><strong>Gratis 1 Bulan Referral</strong></td>
-              <td>Program Referral</td>
-              <td>15 Nov 2026 – 15 Jan 2027</td>
-              <td><span class="badge active-b">Aktif</span></td>
-              <td><button onclick="editPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Edit</button></td>
-            </tr>
-            <tr>
-              <td><strong>Paket Liburan Semester</strong></td>
-              <td>Paket Spesial</td>
-              <td>-</td>
-              <td><span class="badge draft">Draft</span></td>
-              <td><button onclick="publishPromo(this)" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;">Publikasi</button></td>
-            </tr>
+          <tbody id="promoTableBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data promosi...</td></tr>
           </tbody>
         </table>
       </div>
@@ -678,37 +620,27 @@
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
               <span style="width:16px;">5⭐</span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;">
-                <div style="height:100%;width:72%;background:var(--accent);"></div>
-              </div>
+              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:72%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">72%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
               <span style="width:16px;">4⭐</span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;">
-                <div style="height:100%;width:20%;background:var(--accent);"></div>
-              </div>
+              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:20%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">20%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
               <span style="width:16px;">3⭐</span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;">
-                <div style="height:100%;width:5%;background:var(--accent);"></div>
-              </div>
+              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:5%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">5%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
               <span style="width:16px;">2⭐</span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;">
-                <div style="height:100%;width:2%;background:var(--accent);"></div>
-              </div>
+              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:2%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">2%</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
               <span style="width:16px;">1⭐</span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;">
-                <div style="height:100%;width:1%;background:var(--accent);"></div>
-              </div>
+              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:1%;background:var(--accent);"></div></div>
               <span style="color:var(--gray-500);">1%</span>
             </div>
           </div>
@@ -725,9 +657,9 @@
       </div>
       <div class="stats-grid" style="margin-bottom:20px;">
         <div class="stat-card"><div class="stat-icon green">👁️</div><div><div class="stat-number">1.247</div><div class="stat-label">Total Kunjungan</div></div></div>
-        <div class="stat-card"><div class="stat-icon blue">🔖</div><div><div class="stat-number">89</div><div class="stat-label">Disimpan Siswa</div></div></div>
-        <div class="stat-card"><div class="stat-icon yellow">⚖️</div><div><div class="stat-number">45</div><div class="stat-label">Dibandingkan</div></div></div>
-        <div class="stat-card"><div class="stat-icon red">📞</div><div><div class="stat-number">12</div><div class="stat-label">Kontak Diterima</div></div></div>
+        <div class="stat-card"><div class="stat-icon blue">🔖</div><div><div class="stat-number" id="statFavorit2">0</div><div class="stat-label">Disimpan Siswa</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow">📚</div><div><div class="stat-number" id="statMapel2">0</div><div class="stat-label">Mata Pelajaran</div></div></div>
+        <div class="stat-card"><div class="stat-icon red">📣</div><div><div class="stat-number" id="statPromosi2">0</div><div class="stat-label">Total Promosi</div></div></div>
       </div>
       <div class="card">
         <div class="card-title" style="margin-bottom:16px;">Tren Kunjungan Profil (30 Hari)</div>
@@ -770,8 +702,16 @@
 
   <script src="js/ui.js"></script>
   <script>
+    const API_DASHBOARD = 'http://localhost:3000/api/lembaga-dashboard';
     const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-    const ACTION_BTN_STYLE = 'font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;';
+
+    let MASTER_MAPEL = [];
+    let LEMBAGA_MAPEL_IDS = new Set();
+
+    function getCurrentUserId() {
+      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+      return session.user_id || session.id || null;
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
@@ -789,7 +729,6 @@
       document.getElementById('greetingLembaga').textContent = `Dashboard – ${name} 🏫`;
       document.getElementById('lembagaCardName').textContent = name;
 
-      // Tampilkan foto / logo profil dari server jika sudah pernah upload
       if (session.foto_url) {
         const fullUrl = `http://localhost:3000${session.foto_url}`;
         const imgHtml = `<img src="${fullUrl}" alt="Logo lembaga" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
@@ -804,7 +743,316 @@
       if (Array.isArray(savedSettings)) {
         checks.forEach((cb, i) => { if (i < savedSettings.length) cb.checked = savedSettings[i]; });
       }
+
+      loadLembagaProfil();
+      loadMapel();
+      loadPromosi();
     });
+
+    function applyVerifyBadges(status) {
+      const badges = [
+        document.getElementById('verifyBadge'),
+        document.getElementById('verifyBadgeProfil'),
+        document.getElementById('verifyBadgeCard')
+      ];
+      badges.forEach(el => {
+        if (!el) return;
+        if (status === 'verified') {
+          el.className = 'status-verified';
+          el.textContent = '✓ Terverifikasi';
+        } else if (status === 'rejected') {
+          el.className = 'status-rejected';
+          el.textContent = '✕ Ditolak';
+        } else {
+          el.className = 'status-pending';
+          el.textContent = '⏳ Menunggu Verifikasi';
+        }
+      });
+    }
+
+    // === 1. LOAD & SAVE PROFIL LEMBAGA ===
+    async function loadLembagaProfil() {
+      const userId = getCurrentUserId();
+      if (!userId) return;
+
+      try {
+        const res = await fetch(`${API_DASHBOARD}/profil/${userId}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        const data = json.data;
+        const stats = json.stats || {};
+
+        if (data) {
+          document.getElementById('sidebarLembagaName').textContent = data.nama_lembaga;
+          document.getElementById('greetingLembaga').textContent = `Dashboard – ${data.nama_lembaga} 🏫`;
+          document.getElementById('lembagaCardName').textContent = data.nama_lembaga;
+          document.getElementById('lembagaCardCity').textContent = `📍 ${data.kota || '-'}`;
+
+          document.getElementById('lembagaNameInput').value = data.nama_lembaga || '';
+          const citySelect = document.getElementById('lembagaCityInput');
+          if (data.kota && !Array.from(citySelect.options).some(o => o.value === data.kota)) {
+            citySelect.add(new Option(data.kota, data.kota));
+          }
+          citySelect.value = data.kota || '';
+          document.getElementById('lembagaDistrictInput').value = data.kecamatan || '';
+          document.getElementById('lembagaAddressInput').value = data.alamat_lengkap || '';
+          document.getElementById('lembagaPhoneInput').value = data.no_telepon || '';
+          document.getElementById('lembagaEmailInput').value = data.email_lembaga || '';
+          document.getElementById('lembagaDescInput').value = data.deskripsi || '';
+
+          applyVerifyBadges(data.status_verifikasi);
+        }
+
+        document.getElementById('statFavorit').textContent = stats.favorit ?? 0;
+        document.getElementById('statMapel').textContent = stats.mapel ?? 0;
+        document.getElementById('statPromosi').textContent = stats.promosi ?? 0;
+        document.getElementById('statFavorit2').textContent = stats.favorit ?? 0;
+        document.getElementById('statMapel2').textContent = stats.mapel ?? 0;
+        document.getElementById('statPromosi2').textContent = stats.promosi ?? 0;
+      } catch (err) {
+        console.error('Gagal memuat profil lembaga:', err);
+      }
+    }
+
+    async function saveLembaga() {
+      const userId = getCurrentUserId();
+      const nama_lembaga = document.getElementById('lembagaNameInput').value.trim();
+      const kota = document.getElementById('lembagaCityInput').value;
+      const kecamatan = document.getElementById('lembagaDistrictInput').value.trim();
+      const alamat_lengkap = document.getElementById('lembagaAddressInput').value.trim();
+      const no_telepon = document.getElementById('lembagaPhoneInput').value.trim();
+      const email_lembaga = document.getElementById('lembagaEmailInput').value.trim();
+      const deskripsi = document.getElementById('lembagaDescInput').value.trim();
+
+      if (!nama_lembaga) {
+        showToast('Nama lembaga tidak boleh kosong', 'error');
+        document.getElementById('lembagaNameInput').focus();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_DASHBOARD}/profil/${userId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nama_lembaga, kota, kecamatan, alamat_lengkap,
+            no_telepon, email_lembaga, deskripsi
+          })
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Gagal menyimpan profil lembaga');
+
+        document.getElementById('lembagaCardName').textContent = nama_lembaga;
+        document.getElementById('lembagaCardCity').textContent = `📍 ${kota || '-'}`;
+        document.getElementById('sidebarLembagaName').textContent = nama_lembaga;
+        document.getElementById('greetingLembaga').textContent = `Dashboard – ${nama_lembaga} 🏫`;
+
+        const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+        if (session.email) {
+          session.name = nama_lembaga;
+          localStorage.setItem('pilar_session', JSON.stringify(session));
+        }
+
+        showToast('Profil lembaga berhasil disimpan ke database!');
+      } catch (err) {
+        console.error('Error simpan lembaga:', err);
+        showToast(err.message, 'error');
+      }
+    }
+
+    // === 2. MATA PELAJARAN (lembaga_mapel) ===
+    async function loadMapel() {
+      const userId = getCurrentUserId();
+      const container = document.getElementById('mapelCheckboxContainer');
+      if (!userId || !container) return;
+
+      try {
+        const [masterRes, myRes] = await Promise.all([
+          fetch(`${API_DASHBOARD}/mapel-master`),
+          fetch(`${API_DASHBOARD}/mapel/${userId}`)
+        ]);
+        const masterJson = await masterRes.json();
+        const myJson = await myRes.json();
+
+        MASTER_MAPEL = masterJson.data || [];
+        LEMBAGA_MAPEL_IDS = new Set((myJson.data || []).map(m => Number(m.mapel_id)));
+
+        if (!MASTER_MAPEL.length) {
+          container.innerHTML = '<span style="font-size:12px;color:var(--gray-400);">Belum ada data master mata pelajaran.</span>';
+          return;
+        }
+
+        container.innerHTML = MASTER_MAPEL.map(m => {
+          const checked = LEMBAGA_MAPEL_IDS.has(Number(m.mapel_id)) ? 'checked' : '';
+          return `<label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 8px;background:var(--gray-50);border-radius:6px;">
+            <input type="checkbox" ${checked} style="accent-color:var(--primary);" onchange="toggleMapel(${m.mapel_id}, this.checked)">
+            ${escapeHtml(m.nama_mapel)}
+          </label>`;
+        }).join('');
+      } catch (err) {
+        console.error('Gagal memuat mapel:', err);
+      }
+    }
+
+    async function toggleMapel(mapelId, isChecked) {
+      const userId = getCurrentUserId();
+      if (!userId) return;
+
+      try {
+        if (isChecked) {
+          const res = await fetch(`${API_DASHBOARD}/mapel`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId, mapel_id: mapelId, harga_per_bulan: 0 })
+          });
+          if (!res.ok) throw new Error('Gagal menambahkan mata pelajaran');
+          LEMBAGA_MAPEL_IDS.add(Number(mapelId));
+          showToast('Mata pelajaran ditambahkan ke database');
+        } else {
+          const res = await fetch(`${API_DASHBOARD}/mapel/${userId}/${mapelId}`, { method: 'DELETE' });
+          if (!res.ok) throw new Error('Gagal menghapus mata pelajaran');
+          LEMBAGA_MAPEL_IDS.delete(Number(mapelId));
+          showToast('Mata pelajaran dihapus dari database', 'info');
+        }
+        document.getElementById('statMapel').textContent = LEMBAGA_MAPEL_IDS.size;
+        document.getElementById('statMapel2').textContent = LEMBAGA_MAPEL_IDS.size;
+      } catch (err) {
+        console.error(err);
+        showToast(err.message, 'error');
+        loadMapel();
+      }
+    }
+
+    // === 3. PROMOSI (tabel promosi) ===
+    function formatTanggal(value) {
+      if (!value) return '-';
+      const dateStr = String(value).slice(0, 10);
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${Number(parts[2])} ${BULAN[Number(parts[1]) - 1] || parts[1]} ${parts[0]}`;
+    }
+
+    function promoBadge(status) {
+      if (status === 'aktif') return '<span class="badge active-b">Aktif</span>';
+      if (status === 'berakhir') return '<span class="badge expired">Berakhir</span>';
+      return '<span class="badge draft">Draft</span>';
+    }
+
+    async function loadPromosi() {
+      const userId = getCurrentUserId();
+      if (!userId) return;
+
+      try {
+        const res = await fetch(`${API_DASHBOARD}/promosi/${userId}`);
+        const json = await res.json();
+        const list = json.data || [];
+
+        document.getElementById('statPromosi').textContent = list.length;
+        document.getElementById('statPromosi2').textContent = list.length;
+
+        // 1. Render di Beranda
+        const berandaList = document.getElementById('berandaPromoList');
+        if (!list.length) {
+          berandaList.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Belum ada promosi. Klik <strong>Kelola</strong> untuk membuat promosi baru.</div>';
+        } else {
+          berandaList.innerHTML = list.slice(0, 4).map(p => `
+            <div class="promo-item">
+              <div class="promo-icon">🎉</div>
+              <div>
+                <div class="promo-title">${escapeHtml(p.judul)}</div>
+                <div class="promo-meta">Berlaku: ${formatTanggal(p.tanggal_mulai)} – ${formatTanggal(p.tanggal_akhir)}</div>
+              </div>
+              <div class="promo-status">${promoBadge(p.status)}</div>
+            </div>
+          `).join('');
+        }
+
+        // 2. Render di Tabel Kelola Promosi
+        const tbody = document.getElementById('promoTableBody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:20px;">Belum ada promosi di database.</td></tr>';
+        } else {
+          tbody.innerHTML = list.map(p => {
+            const safeTitle = escapeHtml(p.judul).replace(/'/g, "\\'");
+            return `<tr>
+              <td><strong>${escapeHtml(p.judul)}</strong></td>
+              <td>${escapeHtml(p.deskripsi || '-')}</td>
+              <td>${formatTanggal(p.tanggal_mulai)} – ${formatTanggal(p.tanggal_akhir)}</td>
+              <td>${promoBadge(p.status)}</td>
+              <td><button onclick="deletePromo(${p.promosi_id}, '${safeTitle}')" style="font-size:12px;color:var(--error);cursor:pointer;border:none;background:none;font-weight:600;">🗑️ Hapus</button></td>
+            </tr>`;
+          }).join('');
+        }
+      } catch (err) {
+        console.error('Gagal memuat promosi:', err);
+      }
+    }
+
+    function showPromoForm() {
+      const form = document.getElementById('promoForm');
+      form.style.display = 'block';
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('promoTitle').focus();
+    }
+
+    function hidePromoForm() { document.getElementById('promoForm').style.display = 'none'; }
+
+    async function submitPromo() {
+      const userId = getCurrentUserId();
+      const judul = document.getElementById('promoTitle').value.trim();
+      const deskripsi = document.getElementById('promoDesc').value.trim();
+      const tanggal_mulai = document.getElementById('promoStart').value;
+      const tanggal_akhir = document.getElementById('promoEnd').value;
+      const status = document.getElementById('promoStatus').value;
+
+      if (!judul || !tanggal_mulai || !tanggal_akhir) {
+        showToast('Judul, tanggal mulai, dan tanggal berakhir wajib diisi', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_DASHBOARD}/promosi`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: userId, judul, deskripsi, tanggal_mulai, tanggal_akhir, status })
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Gagal menambahkan promosi');
+
+        document.getElementById('promoTitle').value = '';
+        document.getElementById('promoStart').value = '';
+        document.getElementById('promoEnd').value = '';
+        document.getElementById('promoDesc').value = '';
+        hidePromoForm();
+        await loadPromosi();
+        showToast('Promosi berhasil disimpan ke database!');
+      } catch (err) {
+        console.error('Error simpan promosi:', err);
+        showToast(err.message, 'error');
+      }
+    }
+
+    function deletePromo(promosiId, title) {
+      openDialog({
+        title: '🗑️ Hapus Promosi',
+        message: `Hapus promosi "${title}" secara permanen dari database?`,
+        confirmText: 'Ya, Hapus',
+        confirmClass: 'danger',
+        async onConfirm() {
+          const userId = getCurrentUserId();
+          try {
+            const res = await fetch(`${API_DASHBOARD}/promosi/${userId}/${promosiId}`, { method: 'DELETE' });
+            const result = await res.json();
+            if (!res.ok) throw new Error(result.message || 'Gagal menghapus promosi');
+            await loadPromosi();
+            showToast(`Promosi "${title}" berhasil dihapus!`);
+          } catch (err) {
+            console.error('Error hapus promosi:', err);
+            showToast(err.message, 'error');
+          }
+        }
+      });
+    }
 
     function showSection(id, el) {
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
@@ -823,8 +1071,7 @@
         body: `
           <ul class="pilar-notif-list">
             <li><strong>Ulasan baru masuk!</strong> Andi Pratama memberi rating bintang 5 untuk lembagamu.<span class="notif-time">2 hari lalu</span></li>
-            <li><strong>Promosi akan berakhir</strong> "Paket SNBT Spesial 2026" sudah berakhir. Perpanjang untuk mengaktifkan kembali.<span class="notif-time">1 hari lalu</span></li>
-            <li><strong>Profil dilihat 1.247 kali</strong> Kunjungan profilmu naik 12% bulan ini.<span class="notif-time">Minggu ini</span></li>
+            <li><strong>Profil terhubung ke MySQL</strong> Semua perubahan profil, mapel, dan promosi tersimpan otomatis.<span class="notif-time">Hari ini</span></li>
           </ul>`,
         confirmText: 'Tandai Sudah Dibaca',
         hideCancel: true,
@@ -832,147 +1079,6 @@
           const dot = document.getElementById('notifDot');
           if (dot) dot.style.display = 'none';
           showToast('Semua notifikasi ditandai sudah dibaca');
-        }
-      });
-    }
-
-    function formatTanggal(value) {
-      if (!value) return '';
-      const parts = value.split('-');
-      if (parts.length !== 3) return value;
-      const d = Number(parts[2]);
-      const m = Number(parts[1]);
-      return `${d} ${BULAN[m - 1] || parts[1]} ${parts[0]}`;
-    }
-
-    function promoBadge(status) {
-      const map = { 'Aktif': 'active-b', 'Berakhir': 'expired', 'Draft': 'draft' };
-      const cls = map[status] || 'draft';
-      return `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
-    }
-
-    function setPromoEditAction(row) {
-      const cell = row.cells[4];
-      if (!cell) return;
-      cell.innerHTML = '';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = 'Edit';
-      btn.style.cssText = ACTION_BTN_STYLE;
-      btn.addEventListener('click', function () { editPromo(this); });
-      cell.appendChild(btn);
-    }
-
-    function showPromoForm() {
-      const form = document.getElementById('promoForm');
-      form.style.display = 'block';
-      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      document.getElementById('promoTitle').focus();
-    }
-
-    function hidePromoForm() { document.getElementById('promoForm').style.display = 'none'; }
-
-    function submitPromo() {
-      const titleEl = document.getElementById('promoTitle');
-      const title = titleEl.value.trim();
-      const type = document.getElementById('promoType').value;
-      const start = formatTanggal(document.getElementById('promoStart').value);
-      const end = formatTanggal(document.getElementById('promoEnd').value);
-      if (!title) {
-        showToast('Judul promosi wajib diisi', 'error');
-        titleEl.focus();
-        return;
-      }
-      const period = start && end ? `${start} – ${end}` : '16 Des 2026 – 16 Jan 2027';
-      const tbody = document.querySelector('#promoTable tbody');
-      const row = document.createElement('tr');
-      row.innerHTML = `<td><strong></strong></td><td></td><td></td><td>${promoBadge('Aktif')}</td><td></td>`;
-      row.cells[0].querySelector('strong').textContent = title;
-      row.cells[1].textContent = type;
-      row.cells[2].textContent = period;
-      setPromoEditAction(row);
-      tbody.appendChild(row);
-
-      titleEl.value = '';
-      document.getElementById('promoStart').value = '';
-      document.getElementById('promoEnd').value = '';
-      document.getElementById('promoDesc').value = '';
-      hidePromoForm();
-      showToast('Promosi berhasil disimpan dan dipublikasikan!');
-    }
-
-    function editPromo(btn) {
-      const row = btn.closest('tr');
-      const cells = row.cells;
-      const title = cells[0].textContent.trim();
-      const type = cells[1].textContent.trim();
-      const period = cells[2].textContent.trim();
-      const status = cells[3].textContent.trim();
-
-      const types = ['Diskon Harga', 'Paket Spesial', 'Gratis Percobaan', 'Program Referral'];
-      const statuses = ['Aktif', 'Berakhir', 'Draft'];
-      const typeOptions = types.map(t => `<option${t === type ? ' selected' : ''}>${t}</option>`).join('');
-      const statusOptions = statuses.map(s => `<option${s === status ? ' selected' : ''}>${s}</option>`).join('');
-
-      openDialog({
-        title: '✏️ Edit Promosi',
-        body: `
-          <div class="form-label">Judul Promosi</div>
-          <input class="form-input" type="text" id="editPromoTitle" value="${escapeHtml(title)}">
-          <div class="form-label">Jenis Promosi</div>
-          <select class="form-input" id="editPromoType">${typeOptions}</select>
-          <div class="form-label">Periode</div>
-          <input class="form-input" type="text" id="editPromoPeriod" value="${escapeHtml(period)}">
-          <div class="form-label">Status</div>
-          <select class="form-input" id="editPromoStatus">${statusOptions}</select>`,
-        confirmText: 'Simpan Perubahan',
-        onConfirm() {
-          const newTitle = document.getElementById('editPromoTitle').value.trim();
-          if (!newTitle) {
-            showToast('Judul promosi wajib diisi', 'error');
-            return false;
-          }
-          const newType = document.getElementById('editPromoType').value;
-          const newPeriod = document.getElementById('editPromoPeriod').value.trim() || '-';
-          const newStatus = document.getElementById('editPromoStatus').value;
-          cells[0].innerHTML = '<strong></strong>';
-          cells[0].querySelector('strong').textContent = newTitle;
-          cells[1].textContent = newType;
-          cells[2].textContent = newPeriod;
-          cells[3].innerHTML = promoBadge(newStatus);
-          showToast('Promosi berhasil diperbarui!');
-        }
-      });
-    }
-
-    function extendPromo(btn) {
-      const row = btn.closest('tr');
-      const title = row.cells[0].textContent.trim();
-      openDialog({
-        title: '⏱️ Perpanjang Promosi',
-        message: `Perpanjang masa berlaku promosi "${title}" hingga 16 Jan 2027?`,
-        confirmText: 'Ya, Perpanjang',
-        onConfirm() {
-          row.cells[2].textContent = '16 Des 2026 – 16 Jan 2027';
-          row.cells[3].innerHTML = promoBadge('Aktif');
-          setPromoEditAction(row);
-          showToast(`Promosi "${title}" berhasil diperpanjang!`);
-        }
-      });
-    }
-
-    function publishPromo(btn) {
-      const row = btn.closest('tr');
-      const title = row.cells[0].textContent.trim();
-      openDialog({
-        title: '📣 Publikasikan Promosi',
-        message: `Publikasikan promosi draft "${title}" sekarang? Promosi akan langsung tampil untuk siswa.`,
-        confirmText: 'Ya, Publikasikan',
-        onConfirm() {
-          row.cells[2].textContent = '16 Des 2026 – 16 Jan 2027';
-          row.cells[3].innerHTML = promoBadge('Aktif');
-          setPromoEditAction(row);
-          showToast(`Promosi "${title}" berhasil dipublikasikan!`);
         }
       });
     }
@@ -1063,25 +1169,6 @@
       } finally {
         input.value = '';
       }
-    }
-
-    function saveLembaga() {
-      const input = document.getElementById('lembagaNameInput');
-      const newName = input.value.trim();
-      if (!newName) {
-        showToast('Nama lembaga tidak boleh kosong', 'error');
-        input.focus();
-        return;
-      }
-      document.getElementById('lembagaCardName').textContent = newName;
-      document.getElementById('sidebarLembagaName').textContent = newName;
-      document.getElementById('greetingLembaga').textContent = `Dashboard – ${newName} 🏫`;
-      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
-      if (session.email) {
-        session.name = newName;
-        localStorage.setItem('pilar_session', JSON.stringify(session));
-      }
-      showToast('Profil lembaga berhasil disimpan!');
     }
 
     function saveLembagaSettings() {

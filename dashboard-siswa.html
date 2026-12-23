@@ -151,7 +151,7 @@
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
     }
     .card-title { font-size: 15px; font-weight: 700; color: var(--gray-800); }
-    .card-link { font-size: 12px; color: var(--primary); font-weight: 600; text-decoration: none; }
+    .card-link { font-size: 12px; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer; }
     .card-link:hover { text-decoration: underline; }
 
 .bimbel-item {
@@ -209,12 +209,19 @@
       padding: 10px 12px; text-align: left; font-weight: 600; font-size: 11px;
       text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-500);
       background-color: var(--gray-50); border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
     }
     .compare-table td {
       padding: 10px 12px; border-bottom: 1px solid var(--gray-100);
-      color: var(--gray-700);
+      color: var(--gray-700); vertical-align: top;
     }
     .compare-table tr:last-child td { border-bottom: none; }
+    .compare-remove-btn {
+      display: inline-block; margin-top: 6px; padding: 3px 8px;
+      font-size: 10px; font-weight: 600; border-radius: var(--radius-sm);
+      background-color: #FEE2E2; color: #991B1B; border: none; cursor: pointer;
+    }
+    .compare-remove-btn:hover { background-color: #FECACA; }
     .badge {
       display: inline-block; padding: 2px 8px; border-radius: var(--radius-full);
       font-size: 10px; font-weight: 600;
@@ -243,10 +250,10 @@
     .bimbel-card-body .price { font-size: 13px; font-weight: 700; color: var(--primary); }
     .bimbel-card-footer {
       padding: 10px 14px; border-top: 1px solid var(--gray-100);
-      display: flex; gap: 8px;
+      display: flex; gap: 6px;
     }
     .bimbel-card-footer button {
-      flex: 1; padding: 7px; font-size: 12px; font-weight: 600;
+      flex: 1; padding: 7px; font-size: 11px; font-weight: 600;
       border-radius: var(--radius-sm); cursor: pointer; border: none;
       transition: all var(--transition-fast);
     }
@@ -254,6 +261,9 @@
     .bimbel-card-footer .btn-detail:hover { background-color: var(--primary-dark); }
     .bimbel-card-footer .btn-compare { background-color: var(--gray-100); color: var(--gray-700); }
     .bimbel-card-footer .btn-compare:hover { background-color: var(--gray-200); }
+    .bimbel-card-footer .btn-compare.active { background-color: var(--primary-lighter); color: var(--primary); }
+    .bimbel-card-footer .btn-fav { background-color: var(--gray-100); color: var(--gray-700); flex: 0 0 auto; padding: 7px 10px; }
+    .bimbel-card-footer .btn-fav.active { background-color: var(--primary-lighter); color: var(--primary); }
 
 .profile-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
     .profile-avatar-card { text-align: center; }
@@ -371,21 +381,21 @@
         <div class="stat-card">
           <div class="stat-icon blue">🏫</div>
           <div>
-            <div class="stat-number">247</div>
+            <div class="stat-number">0</div>
             <div class="stat-label">Total Bimbel Tersedia</div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon green">❤️</div>
           <div>
-            <div class="stat-number" id="favCount">2</div>
+            <div class="stat-number" id="favCount">0</div>
             <div class="stat-label">Bimbel Favorit</div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon yellow">⚖️</div>
           <div>
-            <div class="stat-number" id="compareCount">3</div>
+            <div class="stat-number" id="compareCount">0</div>
             <div class="stat-label">Sedang Dibandingkan</div>
           </div>
         </div>
@@ -430,75 +440,16 @@
             <div class="card-title">🏆 Bimbel Terpopuler</div>
             <a class="card-link" onclick="showSection('cari-bimbel')">Lihat Semua →</a>
           </div>
-          <div class="bimbel-item">
-            <div class="bimbel-thumb">🏫</div>
-            <div>
-              <div class="bimbel-name">Primagama</div>
-              <div class="bimbel-meta">📍 Jakarta Selatan</div>
-              <div class="bimbel-rating">⭐ 4.8 (234 ulasan)</div>
-              <div class="bimbel-price">Rp 350.000 / bulan</div>
-            </div>
-            <div class="bimbel-actions">
-              <button class="btn-xs primary" onclick="showBimbelDetail('Primagama')">Detail</button>
-            </div>
-          </div>
-          <div class="bimbel-item">
-            <div class="bimbel-thumb">📚</div>
-            <div>
-              <div class="bimbel-name">Neutron</div>
-              <div class="bimbel-meta">📍 Yogyakarta</div>
-              <div class="bimbel-rating">⭐ 4.7 (189 ulasan)</div>
-              <div class="bimbel-price">Rp 280.000 / bulan</div>
-            </div>
-            <div class="bimbel-actions">
-              <button class="btn-xs primary" onclick="showBimbelDetail('Neutron')">Detail</button>
-            </div>
-          </div>
-          <div class="bimbel-item">
-            <div class="bimbel-thumb">✏️</div>
-            <div>
-              <div class="bimbel-name">Ganesha Operation</div>
-              <div class="bimbel-meta">📍 Bandung</div>
-              <div class="bimbel-rating">⭐ 4.9 (312 ulasan)</div>
-              <div class="bimbel-price">Rp 420.000 / bulan</div>
-            </div>
-            <div class="bimbel-actions">
-              <button class="btn-xs primary" onclick="showBimbelDetail('Ganesha Operation')">Detail</button>
-            </div>
-          </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="berandaFavoritCard">
           <div class="card-header">
             <div class="card-title">❤️ Bimbel Favorit Saya</div>
             <a class="card-link" onclick="showSection('favorit')">Kelola →</a>
           </div>
-          <div class="bimbel-item" data-favorite-name="Supercamp">
-            <div class="bimbel-thumb">🎯</div>
-            <div>
-              <div class="bimbel-name">Supercamp</div>
-              <div class="bimbel-meta">📍 Surabaya</div>
-              <div class="bimbel-rating">⭐ 4.6</div>
-              <div class="bimbel-price">Rp 300.000 / bulan</div>
-            </div>
-            <div class="bimbel-actions">
-              <button class="btn-xs outline" onclick="removeFavorite('Supercamp')" title="Hapus dari favorit">❤️</button>
-            </div>
-          </div>
-          <div class="bimbel-item" data-favorite-name="Brilliant">
-            <div class="bimbel-thumb">🌟</div>
-            <div>
-              <div class="bimbel-name">Brilliant</div>
-              <div class="bimbel-meta">📍 Jakarta Barat</div>
-              <div class="bimbel-rating">⭐ 4.5</div>
-              <div class="bimbel-price">Rp 250.000 / bulan</div>
-            </div>
-            <div class="bimbel-actions">
-              <button class="btn-xs outline" onclick="removeFavorite('Brilliant')" title="Hapus dari favorit">❤️</button>
-            </div>
-          </div>
+          <div id="berandaFavoritList"></div>
           <div style="text-align:center; padding: 20px 0; color: var(--gray-400); font-size: 13px;" id="favoriteEmptyNote">
-            Semua bimbel favoritmu tampil di sini
+            Belum ada bimbel favorit. Klik tombol 🤍 pada bimbel untuk menyimpannya.
           </div>
         </div>
       </div>
@@ -533,118 +484,30 @@
           <button onclick="searchBimbel()">Cari</button>
         </div>
       </div>
-      <div style="margin-bottom:14px; font-size:13px; color:var(--gray-500);" id="searchResultCount">Menampilkan <strong>6</strong> lembaga bimbel</div>
-      <div class="bimbel-cards-grid" id="bimbelGrid">
-        <div class="bimbel-card-full" data-name="Primagama" data-city="Jakarta" data-level="SD SMP SMA" data-price="350000">
-          <div class="bimbel-card-top">🏫<span class="badge verified" style="position:absolute;top:8px;right:8px;">✓ Terverifikasi</span></div>
-          <div class="bimbel-card-body">
-            <div class="name">Primagama</div>
-            <div class="meta">📍 Jakarta Selatan &nbsp;|&nbsp; ⭐ 4.8 (234)</div>
-            <div class="meta">📖 Matematika, IPA, Bahasa Inggris</div>
-            <div class="price">Rp 350.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Primagama')">Lihat Detail</button>
-            <button class="btn-compare" onclick="toggleCompare(this, 'Primagama')">+ Bandingkan</button>
-          </div>
-        </div>
-        <div class="bimbel-card-full" data-name="Ganesha Operation" data-city="Bandung" data-level="SMA SNBT/UTBK" data-price="420000">
-          <div class="bimbel-card-top">📚<span class="badge verified" style="position:absolute;top:8px;right:8px;">✓ Terverifikasi</span></div>
-          <div class="bimbel-card-body">
-            <div class="name">Ganesha Operation</div>
-            <div class="meta">📍 Bandung &nbsp;|&nbsp; ⭐ 4.9 (312)</div>
-            <div class="meta">📖 SNBT, Matematika, IPA</div>
-            <div class="price">Rp 420.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Ganesha Operation')">Lihat Detail</button>
-            <button class="btn-compare" onclick="toggleCompare(this, 'Ganesha Operation')">+ Bandingkan</button>
-          </div>
-        </div>
-        <div class="bimbel-card-full" data-name="Neutron" data-city="Yogyakarta" data-level="SMP SMA" data-price="280000">
-          <div class="bimbel-card-top">✏️</div>
-          <div class="bimbel-card-body">
-            <div class="name">Neutron</div>
-            <div class="meta">📍 Yogyakarta &nbsp;|&nbsp; ⭐ 4.7 (189)</div>
-            <div class="meta">📖 IPA, Kimia, Fisika</div>
-            <div class="price">Rp 280.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Neutron')">Lihat Detail</button>
-            <button class="btn-compare" onclick="toggleCompare(this, 'Neutron')">+ Bandingkan</button>
-          </div>
-        </div>
-        <div class="bimbel-card-full" data-name="Supercamp" data-city="Surabaya" data-level="SD SMP SMA" data-price="300000">
-          <div class="bimbel-card-top">🌟<span class="badge verified" style="position:absolute;top:8px;right:8px;">✓ Terverifikasi</span></div>
-          <div class="bimbel-card-body">
-            <div class="name">Supercamp</div>
-            <div class="meta">📍 Surabaya &nbsp;|&nbsp; ⭐ 4.6 (145)</div>
-            <div class="meta">📖 Semua Mata Pelajaran</div>
-            <div class="price">Rp 300.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Supercamp')">Lihat Detail</button>
-            <button class="btn-compare" onclick="toggleCompare(this, 'Supercamp')">+ Bandingkan</button>
-          </div>
-        </div>
-        <div class="bimbel-card-full" data-name="Brilliant" data-city="Jakarta" data-level="SMP SMA" data-price="250000">
-          <div class="bimbel-card-top">🎯</div>
-          <div class="bimbel-card-body">
-            <div class="name">Brilliant</div>
-            <div class="meta">📍 Jakarta Barat &nbsp;|&nbsp; ⭐ 4.5 (98)</div>
-            <div class="meta">📖 Bahasa Inggris, IPS</div>
-            <div class="price">Rp 250.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Brilliant')">Lihat Detail</button>
-            <button class="btn-compare" onclick="toggleCompare(this, 'Brilliant')">+ Bandingkan</button>
-          </div>
-        </div>
-        <div class="bimbel-card-full" data-name="Matrix Education" data-city="Semarang" data-level="SMA" data-price="200000">
-          <div class="bimbel-card-top">📐</div>
-          <div class="bimbel-card-body">
-            <div class="name">Matrix Education</div>
-            <div class="meta">📍 Semarang &nbsp;|&nbsp; ⭐ 4.4 (67)</div>
-            <div class="meta">📖 Matematika, Fisika</div>
-            <div class="price">Rp 200.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Matrix Education')">Lihat Detail</button>
-            <button class="btn-compare" onclick="toggleCompare(this, 'Matrix Education')">+ Bandingkan</button>
-          </div>
-        </div>
-      </div>
+      <div style="margin-bottom:14px; font-size:13px; color:var(--gray-500);" id="searchResultCount">Menampilkan <strong>0</strong> lembaga bimbel</div>
+      <div class="bimbel-cards-grid" id="bimbelGrid"></div>
     </div>
 
 <div class="page-section" id="section-bandingkan">
       <div class="topbar">
         <div>
           <div class="topbar-title">⚖️ Perbandingan Bimbel</div>
-          <div class="topbar-sub">Bandingkan berbagai lembaga secara detail</div>
+          <div class="topbar-sub">Bandingkan berbagai lembaga secara detail (maksimal 5 bimbel)</div>
         </div>
       </div>
-      <div class="card">
+      <div class="card" style="overflow-x:auto;">
         <table class="compare-table" id="compareTable">
           <thead>
             <tr>
               <th>Kriteria</th>
-              <th>🏫 Primagama</th>
-              <th>📚 Ganesha Operation</th>
-              <th>✏️ Neutron</th>
+              <th>Belum ada bimbel dipilih</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Kota</strong></td><td>Jakarta Selatan</td><td>Bandung</td><td>Yogyakarta</td></tr>
-            <tr><td><strong>Harga / Bulan</strong></td><td>Rp 350.000</td><td>Rp 420.000</td><td>Rp 280.000</td></tr>
-            <tr><td><strong>Rating</strong></td><td>⭐ 4.8</td><td>⭐ 4.9</td><td>⭐ 4.7</td></tr>
-            <tr><td><strong>Jumlah Ulasan</strong></td><td>234</td><td>312</td><td>189</td></tr>
-            <tr><td><strong>Jenjang</strong></td><td>SD, SMP, SMA</td><td>SMA, SNBT</td><td>SMP, SMA</td></tr>
-            <tr><td><strong>Metode Belajar</strong></td><td>Offline & Online</td><td>Offline</td><td>Offline & Online</td></tr>
-            <tr><td><strong>Fasilitas</strong></td><td>AC, WiFi, Kantin</td><td>AC, Perpustakaan</td><td>AC, WiFi</td></tr>
-            <tr><td><strong>Status</strong></td>
-              <td><span class="badge verified">Terverifikasi</span></td>
-              <td><span class="badge verified">Terverifikasi</span></td>
-              <td><span class="badge pending">Proses</span></td>
+            <tr>
+              <td colspan="2" style="text-align:center;color:var(--gray-500);padding:24px;">
+                Pilih tombol <strong>"+ Bandingkan"</strong> pada bimbel di menu <strong>Cari Bimbel</strong> atau <strong>Favorit</strong> untuk memulai perbandingan.
+              </td>
             </tr>
           </tbody>
         </table>
@@ -658,34 +521,9 @@
           <div class="topbar-sub">Daftar bimbel yang kamu simpan</div>
         </div>
       </div>
-      <div class="bimbel-cards-grid">
-        <div class="bimbel-card-full" data-favorite-name="Supercamp">
-          <div class="bimbel-card-top">🎯</div>
-          <div class="bimbel-card-body">
-            <div class="name">Supercamp</div>
-            <div class="meta">📍 Surabaya &nbsp;|&nbsp; ⭐ 4.6</div>
-            <div class="price">Rp 300.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Supercamp')">Lihat Detail</button>
-            <button class="btn-compare" style="color:var(--error);" onclick="removeFavorite('Supercamp')">🗑️ Hapus</button>
-          </div>
-        </div>
-        <div class="bimbel-card-full" data-favorite-name="Brilliant">
-          <div class="bimbel-card-top">🌟</div>
-          <div class="bimbel-card-body">
-            <div class="name">Brilliant</div>
-            <div class="meta">📍 Jakarta Barat &nbsp;|&nbsp; ⭐ 4.5</div>
-            <div class="price">Rp 250.000 / bulan</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showBimbelDetail('Brilliant')">Lihat Detail</button>
-            <button class="btn-compare" style="color:var(--error);" onclick="removeFavorite('Brilliant')">🗑️ Hapus</button>
-          </div>
-        </div>
-      </div>
+      <div class="bimbel-cards-grid" id="favoritGrid"></div>
       <div id="favoritEmpty" style="display:none;text-align:center;padding:40px 20px;color:var(--gray-500);font-size:13px;">
-        Belum ada bimbel favorit. Hapus semua dari daftar favorit.
+        Belum ada bimbel favorit. Silakan tambahkan dari menu <strong>Cari Bimbel</strong>!
       </div>
     </div>
 
@@ -723,25 +561,34 @@
           </div>
           <div style="margin-bottom:14px;">
             <div class="form-label">Email</div>
-            <input class="form-input" type="email" id="profEmail" value="siswa@gmail.com">
+            <input class="form-input" type="email" id="profEmail" value="siswa@gmail.com" readonly style="background-color:var(--gray-100);cursor:not-allowed;">
           </div>
-          <div class="form-grid-2" style="margin-bottom:14px;">
+          <div style="margin-bottom:14px;">
+            <div class="form-label">No. Telepon</div>
+            <input class="form-input" type="text" id="profPhone" placeholder="Contoh: 081234567890">
+          </div>
+          <div class="form-grid-2" style="margin-bottom:20px;">
             <div>
               <div class="form-label">Kota</div>
-              <select class="form-input">
-                <option>Jakarta</option><option>Bandung</option><option>Surabaya</option>
+              <select class="form-input" id="profCity">
+                <option value="">-- Pilih Kota --</option>
+                <option value="Jakarta">Jakarta</option>
+                <option value="Bandung">Bandung</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Yogyakarta">Yogyakarta</option>
+                <option value="Semarang">Semarang</option>
               </select>
             </div>
             <div>
               <div class="form-label">Jenjang Pendidikan</div>
-              <select class="form-input">
-                <option>SMP</option><option>SMA</option><option>Kuliah</option>
+              <select class="form-input" id="profLevel">
+                <option value="">-- Pilih Jenjang --</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA</option>
+                <option value="Kuliah">Kuliah</option>
               </select>
             </div>
-          </div>
-          <div style="margin-bottom:20px;">
-            <div class="form-label">Bio Singkat</div>
-            <textarea class="form-input" rows="3" style="resize:vertical;">Siswa aktif yang sedang mencari bimbel terbaik.</textarea>
           </div>
           <button class="save-btn" onclick="saveProfile()">Simpan Perubahan</button>
         </div>
@@ -792,56 +639,27 @@
 
   <script src="js/ui.js"></script>
   <script>
+    // === API ENDPOINTS ===
+    const API_LEMBAGA = 'http://localhost:3000/api/lembaga';
+    const API_PROFIL_SISWA = 'http://localhost:3000/api/profil/siswa';
+    const API_FAVORIT = 'http://localhost:3000/api/favorit';
+    const API_PERBANDINGAN = 'http://localhost:3000/api/perbandingan';
 
-    const BIMBEL_DATA = {
-      'Primagama': {
-        icon: '🏫', city: 'Jakarta Selatan', address: 'Jl. Fatmawati No. 15, Kebayoran Baru',
-        rating: 4.8, reviews: 234, price: 350000,
-        subjects: 'Matematika, IPA, Bahasa Inggris', level: 'SD, SMP, SMA',
-        method: 'Offline & Online', facilities: 'AC, WiFi, Kantin', status: 'Terverifikasi',
-        description: 'Lembaga bimbingan belajar terkemuka dengan pengalaman lebih dari 30 tahun dan pengajar berpengalaman.'
-      },
-      'Ganesha Operation': {
-        icon: '📚', city: 'Bandung', address: 'Jl. Dago No. 88, Coblong',
-        rating: 4.9, reviews: 312, price: 420000,
-        subjects: 'SNBT, Matematika, IPA', level: 'SMA, SNBT',
-        method: 'Offline', facilities: 'AC, Perpustakaan', status: 'Terverifikasi',
-        description: 'Fokus pada persiapan ujian masuk perguruan tinggi dengan program intensif dan try out berkala.'
-      },
-      'Neutron': {
-        icon: '✏️', city: 'Yogyakarta', address: 'Jl. Kaliurang Km 5, Sleman',
-        rating: 4.7, reviews: 189, price: 280000,
-        subjects: 'IPA, Kimia, Fisika', level: 'SMP, SMA',
-        method: 'Offline & Online', facilities: 'AC, WiFi', status: 'Proses Verifikasi',
-        description: 'Bimbel dengan pendekatan latihan soal terstruktur dan kelas kecil untuk pendampingan personal.'
-      },
-      'Supercamp': {
-        icon: '🌟', city: 'Surabaya', address: 'Jl. Raya Darmo No. 21, Wonokromo',
-        rating: 4.6, reviews: 145, price: 300000,
-        subjects: 'Semua Mata Pelajaran', level: 'SD, SMP, SMA',
-        method: 'Offline', facilities: 'Asrama, Kolam Renang, Kantin', status: 'Terverifikasi',
-        description: 'Program belajar intensif dengan suasana camp yang menyenangkan dan pembinaan karakter.'
-      },
-      'Brilliant': {
-        icon: '🎯', city: 'Jakarta Barat', address: 'Jl. Puri Indah Raya No. 7, Kembangan',
-        rating: 4.5, reviews: 98, price: 250000,
-        subjects: 'Bahasa Inggris, IPS', level: 'SMP, SMA',
-        method: 'Offline', facilities: 'AC, Ruang Diskusi', status: 'Terverifikasi',
-        description: 'Menekankan kemampuan bahasa Inggris aktif dan pemahaman konsep IPS melalui diskusi kelompok.'
-      },
-      'Matrix Education': {
-        icon: '📐', city: 'Semarang', address: 'Jl. Pemuda No. 42, Semarang Tengah',
-        rating: 4.4, reviews: 67, price: 200000,
-        subjects: 'Matematika, Fisika', level: 'SMA',
-        method: 'Online & Offline', facilities: 'Modul Digital, Try Out', status: 'Terverifikasi',
-        description: 'Bimbel hemat biaya dengan modul digital dan latihan soal Matematika-Fisika yang lengkap.'
-      }
-    };
+    let DB_LEMBAGA = [];
+    let DB_FAVORIT = [];
+    let DB_PERBANDINGAN = [];
 
-    let compared = ['Primagama', 'Ganesha Operation', 'Neutron'];
+    function getCurrentUserId() {
+      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+      return session.user_id || session.id || null;
+    }
 
-    function formatRupiah(value) {
-      return 'Rp ' + Number(value).toLocaleString('id-ID');
+    function isFavorited(lembagaId) {
+      return DB_FAVORIT.some(f => Number(f.lembaga_id) === Number(lembagaId));
+    }
+
+    function isCompared(lembagaId) {
+      return DB_PERBANDINGAN.some(p => Number(p.lembaga_id) === Number(lembagaId));
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -881,29 +699,247 @@
         settingChecks.forEach((cb, i) => { if (i < savedSettings.length) cb.checked = savedSettings[i]; });
       }
 
-      syncCompareButtons();
-      renderCompareTable();
-      updateFavoriteState();
+      loadProfilFromAPI();
+      Promise.all([loadFavoritFromAPI(), loadPerbandinganFromAPI()]).then(() => loadLembagaFromAPI());
     });
 
-    // === INTEGRASI API LEMBAGA (DARI MYSQL) ===
-    const API_LEMBAGA = 'http://localhost:3000/api/lembaga';
-    let DB_LEMBAGA = [];
+    // === INTEGRASI API PERBANDINGAN (DARI MYSQL) ===
+    async function loadPerbandinganFromAPI() {
+      const userId = getCurrentUserId();
+      if (!userId) return;
 
+      try {
+        const res = await fetch(`${API_PERBANDINGAN}/${userId}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        DB_PERBANDINGAN = json.data || [];
+        renderCompareTable();
+      } catch (err) {
+        console.error('Gagal memuat data perbandingan:', err);
+      }
+    }
+
+    async function togglePerbandingan(lembagaId, namaLembaga) {
+      const userId = getCurrentUserId();
+      if (!userId) {
+        showToast('Sesi login tidak valid. Silakan login ulang.', 'error');
+        return;
+      }
+
+      try {
+        if (isCompared(lembagaId)) {
+          const res = await fetch(`${API_PERBANDINGAN}/${userId}/${lembagaId}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Gagal menghapus dari perbandingan');
+          showToast(`"${namaLembaga}" dihapus dari perbandingan`, 'info');
+        } else {
+          const res = await fetch(API_PERBANDINGAN, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId, lembaga_id: lembagaId })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Gagal menambahkan ke perbandingan');
+          showToast(`"${namaLembaga}" ditambahkan ke perbandingan!`);
+        }
+
+        await loadPerbandinganFromAPI();
+        renderPopulerLembaga(DB_LEMBAGA.slice(0, 3));
+        renderBimbelGrid(DB_LEMBAGA);
+        renderFavoritUI();
+      } catch (err) {
+        console.error('Error toggle perbandingan:', err);
+        showToast(err.message, 'error');
+      }
+    }
+
+    function renderCompareTable() {
+      const countEl = document.getElementById('compareCount');
+      if (countEl) countEl.textContent = DB_PERBANDINGAN.length;
+
+      const table = document.getElementById('compareTable');
+      if (!table) return;
+      const thead = table.querySelector('thead');
+      const tbody = table.querySelector('tbody');
+
+      if (!DB_PERBANDINGAN.length) {
+        thead.innerHTML = '<tr><th>Kriteria</th><th>Belum ada bimbel dipilih</th></tr>';
+        tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:var(--gray-500);padding:24px;">Pilih tombol <strong>"+ Bandingkan"</strong> pada bimbel di menu <strong>Cari Bimbel</strong> atau <strong>Favorit</strong> untuk memulai perbandingan.</td></tr>';
+        return;
+      }
+
+      thead.innerHTML = '<tr><th>Kriteria</th>' +
+        DB_PERBANDINGAN.map(item => {
+          const safeName = escapeHtml(item.nama_lembaga).replace(/'/g, "\\'");
+          return `<th>
+            🏫 ${escapeHtml(item.nama_lembaga)}<br>
+            <button class="compare-remove-btn" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">✕ Hapus</button>
+          </th>`;
+        }).join('') +
+        '</tr>';
+
+      const rows = [
+        ['Kota', item => escapeHtml(item.kota || '-')],
+        ['Kecamatan', item => escapeHtml(item.kecamatan || '-')],
+        ['Alamat Lengkap', item => escapeHtml(item.alamat_lengkap || '-')],
+        ['No. Telepon', item => escapeHtml(item.no_telepon || '-')],
+        ['Email Lembaga', item => escapeHtml(item.email_lembaga || '-')],
+        ['Deskripsi', item => escapeHtml(item.deskripsi || '-')],
+        ['Status Verifikasi', item => {
+          if (item.status_verifikasi === 'verified') return '<span class="badge verified">Terverifikasi</span>';
+          if (item.status_verifikasi === 'rejected') return '<span class="badge" style="background:#FEE2E2;color:#991B1B;">Ditolak</span>';
+          return '<span class="badge pending">Menunggu Verifikasi</span>';
+        }]
+      ];
+
+      tbody.innerHTML = rows.map(([label, fn]) =>
+        `<tr><td><strong>${label}</strong></td>${DB_PERBANDINGAN.map(item => `<td>${fn(item)}</td>`).join('')}</tr>`
+      ).join('');
+    }
+
+    // === INTEGRASI API FAVORIT (DARI MYSQL) ===
+    async function loadFavoritFromAPI() {
+      const userId = getCurrentUserId();
+      if (!userId) return;
+
+      try {
+        const res = await fetch(`${API_FAVORIT}/${userId}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        DB_FAVORIT = json.data || [];
+        renderFavoritUI();
+      } catch (err) {
+        console.error('Gagal memuat data favorit:', err);
+      }
+    }
+
+    function renderFavoritUI() {
+      const count = DB_FAVORIT.length;
+      const favCountEl = document.getElementById('favCount');
+      if (favCountEl) favCountEl.textContent = count;
+
+      // 1. Render list ringkas di Beranda
+      const berandaList = document.getElementById('berandaFavoritList');
+      const berandaEmpty = document.getElementById('favoriteEmptyNote');
+      if (berandaList) {
+        berandaList.innerHTML = DB_FAVORIT.slice(0, 4).map(item => `
+          <div class="bimbel-item">
+            <div class="bimbel-thumb">🏫</div>
+            <div>
+              <div class="bimbel-name">${escapeHtml(item.nama_lembaga)}</div>
+              <div class="bimbel-meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+              <div class="bimbel-rating">${getStatusText(item.status_verifikasi)}</div>
+            </div>
+            <div class="bimbel-actions">
+              <button class="btn-xs outline" onclick="removeFavorite(${item.lembaga_id}, '${escapeHtml(item.nama_lembaga).replace(/'/g, "\\'")}')" title="Hapus dari favorit">❤️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (berandaEmpty) {
+        berandaEmpty.style.display = count === 0 ? '' : 'none';
+      }
+
+      // 2. Render grid lengkap di tab Favorit
+      const grid = document.getElementById('favoritGrid');
+      const empty = document.getElementById('favoritEmpty');
+      if (grid) {
+        grid.innerHTML = DB_FAVORIT.map(item => {
+          const comp = isCompared(item.lembaga_id);
+          const safeName = escapeHtml(item.nama_lembaga).replace(/'/g, "\\'");
+          return `
+          <div class="bimbel-card-full">
+            <div class="bimbel-card-top">
+              🏫
+              ${getStatusBadge(item.status_verifikasi)}
+            </div>
+            <div class="bimbel-card-body">
+              <div class="name">${escapeHtml(item.nama_lembaga)}</div>
+              <div class="meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+              <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
+            </div>
+            <div class="bimbel-card-footer">
+              <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
+              <button class="btn-compare ${comp ? 'active' : ''}" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">${comp ? '✓ Dibandingkan' : '+ Bandingkan'}</button>
+              <button class="btn-fav active" style="color:var(--error);" onclick="removeFavorite(${item.lembaga_id}, '${safeName}')" title="Hapus dari favorit">🗑️</button>
+            </div>
+          </div>
+        `}).join('');
+      }
+      if (empty) {
+        empty.style.display = count === 0 ? '' : 'none';
+      }
+    }
+
+    async function toggleFavorit(lembagaId, namaLembaga) {
+      const userId = getCurrentUserId();
+      if (!userId) {
+        showToast('Sesi login tidak valid. Silakan login ulang.', 'error');
+        return;
+      }
+
+      try {
+        if (isFavorited(lembagaId)) {
+          const res = await fetch(`${API_FAVORIT}/${userId}/${lembagaId}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Gagal menghapus favorit');
+          showToast(`"${namaLembaga}" dihapus dari favorit`, 'info');
+        } else {
+          const res = await fetch(API_FAVORIT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId, lembaga_id: lembagaId })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Gagal menambahkan favorit');
+          showToast(`"${namaLembaga}" ditambahkan ke favorit!`);
+        }
+
+        await loadFavoritFromAPI();
+        renderPopulerLembaga(DB_LEMBAGA.slice(0, 3));
+        renderBimbelGrid(DB_LEMBAGA);
+      } catch (err) {
+        console.error('Error toggle favorit:', err);
+        showToast(err.message, 'error');
+      }
+    }
+
+    function removeFavorite(lembagaId, name) {
+      openDialog({
+        title: '💔 Hapus dari Favorit',
+        message: `Hapus "${name}" dari daftar bimbel favoritmu?`,
+        confirmText: 'Ya, Hapus',
+        confirmClass: 'danger',
+        async onConfirm() {
+          const userId = getCurrentUserId();
+          if (!userId) return;
+          try {
+            const res = await fetch(`${API_FAVORIT}/${userId}/${lembagaId}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Gagal menghapus favorit');
+            await loadFavoritFromAPI();
+            renderPopulerLembaga(DB_LEMBAGA.slice(0, 3));
+            renderBimbelGrid(DB_LEMBAGA);
+            showToast(`"${name}" dihapus dari favorit`);
+          } catch (err) {
+            console.error('Error hapus favorit:', err);
+            showToast(err.message, 'error');
+          }
+        }
+      });
+    }
+
+    // === INTEGRASI API LEMBAGA (DARI MYSQL) ===
     async function loadLembagaFromAPI() {
       try {
         const res = await fetch(API_LEMBAGA);
         const json = await res.json();
         DB_LEMBAGA = json.data || [];
 
-        // 1. Update angka Total Bimbel Tersedia di Beranda
         const statTotal = document.querySelector('#section-beranda .stat-number');
         if (statTotal) statTotal.textContent = json.total ?? DB_LEMBAGA.length;
 
-        // 2. Render 3 Bimbel Terpopuler di Beranda
         renderPopulerLembaga(DB_LEMBAGA.slice(0, 3));
-
-        // 3. Render semua kartu bimbel di halaman Cari Bimbel
         renderBimbelGrid(DB_LEMBAGA);
       } catch (err) {
         console.error('Gagal memuat data lembaga dari API:', err);
@@ -930,6 +966,9 @@
       if (header) container.appendChild(header);
 
       list.forEach(item => {
+        const fav = isFavorited(item.lembaga_id);
+        const comp = isCompared(item.lembaga_id);
+        const safeName = escapeHtml(item.nama_lembaga).replace(/'/g, "\\'");
         const div = document.createElement('div');
         div.className = 'bimbel-item';
         div.innerHTML = `
@@ -940,6 +979,8 @@
             <div class="bimbel-rating">${getStatusText(item.status_verifikasi)}</div>
           </div>
           <div class="bimbel-actions">
+            <button class="btn-xs outline" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')" title="${comp ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}">${comp ? '✓' : '⚖️'}</button>
+            <button class="btn-xs outline" onclick="toggleFavorit(${item.lembaga_id}, '${safeName}')" title="${fav ? 'Hapus dari favorit' : 'Simpan ke favorit'}">${fav ? '❤️' : '🤍'}</button>
             <button class="btn-xs primary" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
           </div>
         `;
@@ -961,26 +1002,35 @@
         return;
       }
 
-      grid.innerHTML = list.map(item => `
-        <div class="bimbel-card-full" data-name="${escapeHtml(item.nama_lembaga)}" data-city="${escapeHtml(item.kota || '')}">
-          <div class="bimbel-card-top">
-            🏫
-            ${getStatusBadge(item.status_verifikasi)}
+      grid.innerHTML = list.map(item => {
+        const fav = isFavorited(item.lembaga_id);
+        const comp = isCompared(item.lembaga_id);
+        const safeName = escapeHtml(item.nama_lembaga).replace(/'/g, "\\'");
+        return `
+          <div class="bimbel-card-full" data-name="${escapeHtml(item.nama_lembaga)}" data-city="${escapeHtml(item.kota || '')}">
+            <div class="bimbel-card-top">
+              🏫
+              ${getStatusBadge(item.status_verifikasi)}
+            </div>
+            <div class="bimbel-card-body">
+              <div class="name">${escapeHtml(item.nama_lembaga)}</div>
+              <div class="meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
+              <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
+            </div>
+            <div class="bimbel-card-footer">
+              <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
+              <button class="btn-compare ${comp ? 'active' : ''}" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')">${comp ? '✓ Dibandingkan' : '+ Bandingkan'}</button>
+              <button class="btn-fav ${fav ? 'active' : ''}" onclick="toggleFavorit(${item.lembaga_id}, '${safeName}')" title="${fav ? 'Hapus dari favorit' : 'Simpan ke favorit'}">${fav ? '❤️' : '🤍'}</button>
+            </div>
           </div>
-          <div class="bimbel-card-body">
-            <div class="name">${escapeHtml(item.nama_lembaga)}</div>
-            <div class="meta">📍 ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
-            <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
-          </div>
-          <div class="bimbel-card-footer">
-            <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Lihat Detail</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function showLembagaDetail(id) {
-      const b = DB_LEMBAGA.find(item => item.lembaga_id === id);
+      const b = DB_LEMBAGA.find(item => item.lembaga_id === id)
+        || DB_FAVORIT.find(item => item.lembaga_id === id)
+        || DB_PERBANDINGAN.find(item => item.lembaga_id === id);
       if (!b) return;
       const rows = [
         ['Kota', b.kota || '-'],
@@ -1006,9 +1056,6 @@
       });
     }
 
-    // Panggil saat halaman selesai dimuat
-    document.addEventListener('DOMContentLoaded', loadLembagaFromAPI);
-    
     function showSection(id, el) {
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1039,99 +1086,6 @@
       });
     }
 
-    function showBimbelDetail(name) {
-      const b = BIMBEL_DATA[name];
-      if (!b) return;
-      const rows = [
-        ['Kota', b.city],
-        ['Alamat', b.address],
-        ['Harga / Bulan', formatRupiah(b.price)],
-        ['Rating', `⭐ ${b.rating} (${b.reviews} ulasan)`],
-        ['Jenjang', b.level],
-        ['Mata Pelajaran', b.subjects],
-        ['Metode Belajar', b.method],
-        ['Fasilitas', b.facilities],
-        ['Status', b.status]
-      ];
-      const details = rows.map(([label, value]) =>
-        `<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #F3F4F6;">
-          <span style="color:#6B7280;">${escapeHtml(label)}</span>
-          <span style="font-weight:600;color:#1F2937;text-align:right;">${escapeHtml(value)}</span>
-        </div>`
-      ).join('');
-      openDialog({
-        title: `${b.icon} ${name}`,
-        body: `
-          <p>${escapeHtml(b.description)}</p>
-          <div style="margin-top:10px;">${details}</div>`,
-        confirmText: 'Tutup',
-        hideCancel: true
-      });
-    }
-
-    function syncCompareButtons() {
-      document.querySelectorAll('#bimbelGrid .btn-compare').forEach(btn => {
-        const match = btn.getAttribute('onclick').match(/'([^']+)'/);
-        const name = match ? match[1] : '';
-        const active = compared.includes(name);
-        btn.textContent = active ? '✓ Dibandingkan' : '+ Bandingkan';
-        btn.style.color = active ? 'var(--primary)' : '';
-        btn.style.backgroundColor = active ? 'var(--primary-lighter)' : '';
-      });
-    }
-
-    function toggleCompare(btn, name) {
-      if (compared.includes(name)) {
-        compared = compared.filter(n => n !== name);
-        showToast(`${name} dihapus dari perbandingan`, 'info');
-      } else {
-        if (compared.length >= 5) {
-          showToast('Maksimal 5 bimbel dapat dibandingkan', 'error');
-          return;
-        }
-        compared.push(name);
-        showToast(`${name} ditambahkan ke perbandingan`);
-      }
-      document.getElementById('compareCount').textContent = compared.length;
-      syncCompareButtons();
-      renderCompareTable();
-    }
-
-    function renderCompareTable() {
-      const table = document.getElementById('compareTable');
-      if (!table) return;
-      const thead = table.querySelector('thead');
-      const tbody = table.querySelector('tbody');
-      const names = compared.filter(n => BIMBEL_DATA[n]);
-      thead.innerHTML = '<tr><th>Kriteria</th>' +
-        (names.length
-          ? names.map(n => `<th>${BIMBEL_DATA[n].icon} ${escapeHtml(n)}</th>`).join('')
-          : '<th>Belum ada bimbel dipilih</th>') +
-        '</tr>';
-      if (!names.length) {
-        tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:var(--gray-500);padding:24px;">Pilih tombol "+ Bandingkan" pada bimbel untuk memulai perbandingan.</td></tr>';
-        return;
-      }
-      const rows = [
-        ['Kota', n => escapeHtml(BIMBEL_DATA[n].city)],
-        ['Harga / Bulan', n => formatRupiah(BIMBEL_DATA[n].price)],
-        ['Rating', n => `⭐ ${BIMBEL_DATA[n].rating}`],
-        ['Jumlah Ulasan', n => BIMBEL_DATA[n].reviews],
-        ['Jenjang', n => escapeHtml(BIMBEL_DATA[n].level)],
-        ['Metode Belajar', n => escapeHtml(BIMBEL_DATA[n].method)],
-        ['Fasilitas', n => escapeHtml(BIMBEL_DATA[n].facilities)],
-        ['Status', n => {
-          const ok = BIMBEL_DATA[n].status === 'Terverifikasi';
-          const cls = ok ? 'verified' : 'pending';
-          const label = ok ? 'Terverifikasi' : 'Proses';
-          return `<span class="badge ${cls}">${label}</span>`;
-        }]
-      ];
-      tbody.innerHTML = rows.map(([label, fn]) =>
-        `<tr><td><strong>${label}</strong></td>${names.map(n => `<td>${fn(n)}</td>`).join('')}</tr>`
-      ).join('');
-    }
-
     function quickSearch() {
       const q = document.getElementById('quickSearch').value.trim();
       const city = document.getElementById('quickCity').value;
@@ -1147,8 +1101,6 @@
     function searchBimbel() {
       const keyword = document.getElementById('mainSearch').value.trim().toLowerCase();
       const city = document.getElementById('mainCity').value.toLowerCase();
-      const level = document.getElementById('mainLevel').value;
-      const priceRange = document.getElementById('mainPrice').value;
 
       const cards = document.querySelectorAll('#bimbelGrid .bimbel-card-full');
       let visible = 0;
@@ -1157,17 +1109,10 @@
         const text = card.textContent.toLowerCase();
         const name = (card.dataset.name || '').toLowerCase();
         const cardCity = (card.dataset.city || '').toLowerCase();
-        const levels = (card.dataset.level || '').split(' ');
-        const price = Number(card.dataset.price || 0);
 
         let show = true;
         if (keyword && !name.includes(keyword) && !text.includes(keyword)) show = false;
         if (city && !cardCity.includes(city)) show = false;
-        if (level && !levels.includes(level)) show = false;
-        if (priceRange) {
-          const [min, max] = priceRange.split('-').map(Number);
-          if (price < min || price > max) show = false;
-        }
         card.style.display = show ? '' : 'none';
         if (show) visible++;
       });
@@ -1182,34 +1127,6 @@
       }
       empty.style.display = visible === 0 ? '' : 'none';
       document.getElementById('searchResultCount').innerHTML = `Menampilkan <strong>${visible}</strong> lembaga bimbel`;
-    }
-
-    function updateFavoriteState() {
-      const cards = document.querySelectorAll('#section-favorit .bimbel-card-full');
-      const count = cards.length;
-      document.getElementById('favCount').textContent = count;
-      const empty = document.getElementById('favoritEmpty');
-      if (empty) empty.style.display = count === 0 ? '' : 'none';
-      const note = document.getElementById('favoriteEmptyNote');
-      if (note) note.style.display = count === 0 ? '' : 'none';
-    }
-
-    function removeFavorite(name) {
-      if (!document.querySelector(`[data-favorite-name="${name}"]`)) {
-        showToast('Bimbel ini sudah tidak ada di favorit', 'info');
-        return;
-      }
-      openDialog({
-        title: '💔 Hapus dari Favorit',
-        message: `Hapus "${name}" dari daftar bimbel favoritmu?`,
-        confirmText: 'Ya, Hapus',
-        confirmClass: 'danger',
-        onConfirm() {
-          document.querySelectorAll(`[data-favorite-name="${name}"]`).forEach(el => el.remove());
-          updateFavoriteState();
-          showToast(`"${name}" dihapus dari favorit`);
-        }
-      });
     }
 
     async function changeProfilePhoto(input) {
@@ -1249,11 +1166,9 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Gagal mengunggah foto');
 
-        // Simpan URL foto baru ke pilar_session agar tetap muncul saat refresh
         session.foto_url = data.foto_url;
         localStorage.setItem('pilar_session', JSON.stringify(session));
 
-        // Tampilkan foto baru di halaman Profil & Sidebar
         const fullUrl = `http://localhost:3000${data.foto_url}`;
         const imgHtml = `<img src="${fullUrl}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
         document.querySelector('.profile-avatar-big').innerHTML = imgHtml;
@@ -1269,30 +1184,82 @@
       }
     }
 
-    function saveProfile() {
+    // === INTEGRASI API PROFIL SISWA (MYSQL) ===
+    async function loadProfilFromAPI() {
+      const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
+      const userId = session.user_id || session.id;
+      if (!userId) return;
+
+      try {
+        const res = await fetch(`${API_PROFIL_SISWA}/${userId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const fullName = data.nama || session.name || 'Nama Siswa';
+        const parts = fullName.trim().split(' ');
+        document.getElementById('profFirstName').value = parts[0] || '';
+        document.getElementById('profLastName').value = parts.slice(1).join(' ') || '';
+        document.getElementById('profEmail').value = data.email || session.email || '';
+        if (document.getElementById('profPhone')) {
+          document.getElementById('profPhone').value = data.no_telepon || '';
+        }
+        if (document.getElementById('profCity')) {
+          document.getElementById('profCity').value = data.kota || '';
+        }
+        if (document.getElementById('profLevel')) {
+          document.getElementById('profLevel').value = data.jenjang || '';
+        }
+
+        document.getElementById('sidebarUserName').textContent = fullName;
+        document.getElementById('greetingText').textContent = `Halo, ${parts[0] || 'Siswa'}! 👋`;
+        document.getElementById('profileName').textContent = fullName;
+      } catch (err) {
+        console.error('Gagal memuat profil siswa dari API:', err);
+      }
+    }
+
+    async function saveProfile() {
       const first = document.getElementById('profFirstName').value.trim();
       const last = document.getElementById('profLastName').value.trim();
-      const email = document.getElementById('profEmail').value.trim();
+      const no_telepon = document.getElementById('profPhone')?.value.trim() || '';
+      const kota = document.getElementById('profCity')?.value || '';
+      const jenjang = document.getElementById('profLevel')?.value || '';
+
       if (!first) {
         showToast('Nama depan tidak boleh kosong', 'error');
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast('Format email tidak valid', 'error');
-        return;
-      }
+
       const fullName = [first, last].filter(Boolean).join(' ');
       const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
-      session.name = fullName;
-      session.email = email;
-      localStorage.setItem('pilar_session', JSON.stringify(session));
+      const userId = session.user_id || session.id;
 
-      document.getElementById('sidebarUserName').textContent = fullName;
-      document.getElementById('sidebarUserEmail').textContent = email;
-      document.getElementById('greetingText').textContent = `Halo, ${first}! 👋`;
-      document.getElementById('profileName').textContent = fullName;
-      document.getElementById('profileEmail').textContent = email;
-      showToast('Profil berhasil disimpan!');
+      if (!userId) {
+        showToast('Sesi tidak valid (user_id tidak ditemukan). Silakan login ulang.', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_PROFIL_SISWA}/${userId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nama: fullName, no_telepon, kota, jenjang })
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Gagal memperbarui profil');
+
+        session.name = fullName;
+        localStorage.setItem('pilar_session', JSON.stringify(session));
+
+        document.getElementById('sidebarUserName').textContent = fullName;
+        document.getElementById('greetingText').textContent = `Halo, ${first}! 👋`;
+        document.getElementById('profileName').textContent = fullName;
+
+        showToast('Profil berhasil disimpan ke database!');
+      } catch (err) {
+        console.error('Error simpan profil:', err);
+        showToast(err.message, 'error');
+      }
     }
 
     function saveSettings() {

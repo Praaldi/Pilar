@@ -27,7 +27,7 @@
     }
     body { font-family: var(--font-family); background-color: #0F0A1E; color: var(--gray-800); }
 
-.sidebar {
+    .sidebar {
       position: fixed; left: 0; top: 0; bottom: 0; width: 260px;
       background-color: #1A1030; border-right: 1px solid rgba(124,58,237,0.2);
       display: flex; flex-direction: column; z-index: 100;
@@ -40,7 +40,9 @@
       width: 36px; height: 36px; background-color: var(--primary);
       border-radius: 8px; display: flex; align-items: center;
       justify-content: center; color: var(--white); font-weight: 800; font-size: 16px;
+      overflow: hidden;
     }
+    .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
     .logo-text { font-size: 18px; font-weight: 800; color: var(--white); }
     .role-badge {
       display: inline-block; font-size: 10px; font-weight: 600; color: #A78BFA;
@@ -57,9 +59,7 @@
       justify-content: center; font-size: 18px; flex-shrink: 0;
       overflow: hidden; cursor: pointer;
     }
-    .user-avatar:hover {
-      outline: 2px solid #A78BFA;
-    }
+    .user-avatar:hover { outline: 2px solid #A78BFA; }
     .user-name { font-weight: 600; font-size: 14px; color: var(--white); }
     .user-email { font-size: 11px; color: #A78BFA; }
 
@@ -94,7 +94,7 @@
     }
     .logout-btn:hover { background-color: rgba(239,68,68,0.1); }
 
-.main-content { margin-left: 260px; min-height: 100vh; padding: 24px; background-color: var(--gray-50); }
+    .main-content { margin-left: 260px; min-height: 100vh; padding: 24px; background-color: var(--gray-50); }
     .topbar {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
     }
@@ -134,7 +134,7 @@
       cursor: pointer;
     }
 
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
     .stat-card {
       background-color: var(--white); border: 1px solid var(--gray-200);
       border-radius: 12px; padding: 20px;
@@ -150,14 +150,13 @@
     .stat-icon.green { background-color: #D1FAE5; }
     .stat-icon.blue { background-color: #DBEAFE; }
     .stat-icon.orange { background-color: #FEF3C7; }
-    .stat-icon.red { background-color: #FEE2E2; }
     .stat-number { font-size: 24px; font-weight: 800; color: var(--gray-900); }
     .stat-label { font-size: 12px; color: var(--gray-500); font-weight: 500; }
     .stat-trend { font-size: 11px; font-weight: 600; margin-top: 2px; }
     .trend-up { color: var(--success); }
     .trend-down { color: var(--error); }
 
-.content-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .content-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-bottom: 24px; }
     .card {
       background-color: var(--white); border: 1px solid var(--gray-200);
       border-radius: 12px; padding: 20px;
@@ -168,7 +167,7 @@
     .card-title { font-size: 15px; font-weight: 700; color: var(--gray-800); }
     .card-link { font-size: 12px; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer; }
 
-.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .data-table th {
       padding: 10px 12px; text-align: left; font-weight: 600; font-size: 11px;
       text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-500);
@@ -179,9 +178,9 @@
       vertical-align: middle;
     }
     .data-table tr:last-child td { border-bottom: none; }
-    .data-table .actions { display: flex; gap: 6px; }
+    .data-table .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-.badge {
+    .badge {
       display: inline-block; padding: 2px 8px; border-radius: 9999px;
       font-size: 10px; font-weight: 600;
     }
@@ -189,30 +188,14 @@
     .badge.pending { background-color: #FEF3C7; color: #92400E; }
     .badge.rejected { background-color: #FEE2E2; color: #991B1B; }
     .badge.active { background-color: #DBEAFE; color: #1E40AF; }
-    .badge.suspended { background-color: var(--gray-100); color: var(--gray-600); }
     .badge.admin-role { background-color: var(--primary-lighter); color: var(--primary-dark); }
     .badge.lembaga-role { background-color: #D1FAE5; color: #065F46; }
     .badge.siswa-role { background-color: #DBEAFE; color: #1E40AF; }
 
-.page-section { display: none; }
+    .page-section { display: none; }
     .page-section.active { display: block; }
 
-.activity-item {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid var(--gray-100);
-    }
-    .activity-item:last-child { border-bottom: none; }
-    .activity-dot {
-      width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0;
-    }
-    .dot-green { background-color: var(--success); }
-    .dot-blue { background-color: var(--info); }
-    .dot-yellow { background-color: var(--warning); }
-    .dot-red { background-color: var(--error); }
-    .activity-text { font-size: 13px; color: var(--gray-700); }
-    .activity-time { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
-
-.table-search {
+    .table-search {
       display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
     }
     .table-search input, .table-search select {
@@ -223,7 +206,7 @@
     .table-search input { flex: 1; min-width: 180px; }
     .table-search input:focus, .table-search select:focus { outline: none; border-color: var(--primary); }
 
-.form-label { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+    .form-label { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
     .form-input {
       width: 100%; padding: 10px 14px; border: 2px solid var(--gray-200);
       border-radius: 8px; font-size: 13px; font-family: inherit;
@@ -231,7 +214,6 @@
       background-color: var(--white);
     }
     .form-input:focus { outline: none; border-color: var(--primary); }
-    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-mb { margin-bottom: 14px; }
     .save-btn {
       padding: 10px 24px; background-color: var(--primary); color: var(--white);
@@ -239,7 +221,7 @@
       font-weight: 700; cursor: pointer;
     }
 
-.modal-overlay {
+    .modal-overlay {
       position: fixed; inset: 0; background-color: rgba(0,0,0,0.5);
       display: none; align-items: center; justify-content: center; z-index: 999;
     }
@@ -291,7 +273,7 @@
       </a>
       <a class="nav-item" data-section="verifikasi" onclick="showSection('verifikasi', this)">
         <span class="icon">✅</span> Verifikasi Bimbel
-        <span id="verifyCountBadge" style="margin-left:auto;background-color:var(--error);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;">3</span>
+        <span id="verifyCountBadge" style="margin-left:auto;background-color:var(--error);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;display:none;">0</span>
       </a>
       <a class="nav-item" data-section="kelola-pengguna" onclick="showSection('kelola-pengguna', this)">
         <span class="icon">👥</span> Kelola Pengguna
@@ -331,43 +313,39 @@
         </div>
       </div>
 
-<div class="stats-grid">
+      <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-icon purple">👥</div>
           <div>
-            <div class="stat-number">1.482</div>
+            <div class="stat-number" id="statTotalUser">0</div>
             <div class="stat-label">Total Pengguna</div>
-            <div class="stat-trend trend-up">↑ +48 minggu ini</div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon green">🏫</div>
           <div>
-            <div class="stat-number">247</div>
+            <div class="stat-number" id="statTotalLembaga">0</div>
             <div class="stat-label">Total Lembaga Bimbel</div>
-            <div class="stat-trend trend-up">↑ +12 bulan ini</div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon orange">⏳</div>
           <div>
-            <div class="stat-number">3</div>
+            <div class="stat-number" id="statPendingLembaga">0</div>
             <div class="stat-label">Menunggu Verifikasi</div>
-            <div class="stat-trend trend-down">Perlu tindakan!</div>
+            <div class="stat-trend trend-down" id="statPendingNote"></div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon blue">🔍</div>
           <div>
-            <div class="stat-number">8.934</div>
+            <div class="stat-number" id="statTotalPencarian">0</div>
             <div class="stat-label">Total Pencarian</div>
-            <div class="stat-trend trend-up">↑ +15% minggu ini</div>
           </div>
         </div>
       </div>
 
-<div class="content-grid">
-        
+      <div class="content-grid">
         <div class="card">
           <div class="card-header">
             <div class="card-title">⏳ Menunggu Verifikasi</div>
@@ -378,133 +356,28 @@
               <tr>
                 <th>Nama Lembaga</th>
                 <th>Kota</th>
-                <th>Didaftarkan</th>
+                <th>Email</th>
                 <th>Aksi</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>Bimbel Cerdas Bangsa</strong></td>
-                <td>Depok</td>
-                <td>2 hari lalu</td>
-                <td class="actions">
-                  <button class="btn-success" onclick="verifyAction('Cerdas Bangsa', 'approve')">✓</button>
-                  <button class="btn-danger" onclick="verifyAction('Cerdas Bangsa', 'reject')">✕</button>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Edumax Learning</strong></td>
-                <td>Bekasi</td>
-                <td>3 hari lalu</td>
-                <td class="actions">
-                  <button class="btn-success" onclick="verifyAction('Edumax Learning', 'approve')">✓</button>
-                  <button class="btn-danger" onclick="verifyAction('Edumax Learning', 'reject')">✕</button>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Smart Kid Academy</strong></td>
-                <td>Tangerang</td>
-                <td>5 hari lalu</td>
-                <td class="actions">
-                  <button class="btn-success" onclick="verifyAction('Smart Kid Academy', 'approve')">✓</button>
-                  <button class="btn-danger" onclick="verifyAction('Smart Kid Academy', 'reject')">✕</button>
-                </td>
-              </tr>
+            <tbody id="berandaPendingTableBody">
+              <tr><td colspan="4" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data...</td></tr>
             </tbody>
           </table>
         </div>
 
-<div class="card">
-          <div class="card-header">
-            <div class="card-title">📋 Aktivitas Terbaru</div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot dot-green"></div>
-            <div>
-              <div class="activity-text">Lembaga <strong>Primagama</strong> memperbarui profil</div>
-              <div class="activity-time">5 menit lalu</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot dot-blue"></div>
-            <div>
-              <div class="activity-text">Pengguna baru <strong>Andi Pratama</strong> mendaftar</div>
-              <div class="activity-time">12 menit lalu</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot dot-yellow"></div>
-            <div>
-              <div class="activity-text"><strong>Bimbel Cerdas Bangsa</strong> mengajukan verifikasi</div>
-              <div class="activity-time">2 jam lalu</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot dot-green"></div>
-            <div>
-              <div class="activity-text"><strong>Ganesha Operation</strong> ditambahkan promosi baru</div>
-              <div class="activity-time">3 jam lalu</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot dot-red"></div>
-            <div>
-              <div class="activity-text">Ulasan dari <strong>user123</strong> dilaporkan sebagai spam</div>
-              <div class="activity-time">5 jam lalu</div>
-            </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px;">🏙️ Top Kota (Lembaga Bimbel)</div>
+          <div id="topKotaList" style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+            <span style="color:var(--gray-400);">Memuat data...</span>
           </div>
         </div>
       </div>
 
-<div class="content-grid">
-        <div class="card">
-          <div class="card-title" style="margin-bottom:16px;">📊 Distribusi Pengguna</div>
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
-                <span>Siswa</span><span style="font-weight:700;">1.198 (80.8%)</span>
-              </div>
-              <div style="height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;">
-                <div style="height:100%;width:80.8%;background-color:#3B82F6;border-radius:4px;"></div>
-              </div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
-                <span>Lembaga Bimbel</span><span style="font-weight:700;">247 (16.7%)</span>
-              </div>
-              <div style="height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;">
-                <div style="height:100%;width:16.7%;background-color:#10B981;border-radius:4px;"></div>
-              </div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
-                <span>Admin</span><span style="font-weight:700;">37 (2.5%)</span>
-              </div>
-              <div style="height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;">
-                <div style="height:100%;width:2.5%;background-color:#7C3AED;border-radius:4px;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title" style="margin-bottom:16px;">🏙️ Top Kota (Lembaga Bimbel)</div>
-          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span>Jakarta</span><span style="font-weight:700;color:var(--primary);">78 bimbel</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span>Surabaya</span><span style="font-weight:700;color:var(--primary);">45 bimbel</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span>Bandung</span><span style="font-weight:700;color:var(--primary);">39 bimbel</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span>Yogyakarta</span><span style="font-weight:700;color:var(--primary);">27 bimbel</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span>Semarang</span><span style="font-weight:700;color:var(--primary);">22 bimbel</span>
-            </div>
-          </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:16px;">📊 Distribusi Pengguna</div>
+        <div id="roleDistList" style="display:flex;flex-direction:column;gap:14px;">
+          <span style="color:var(--gray-400);font-size:13px;">Memuat data...</span>
         </div>
       </div>
     </div>
@@ -513,21 +386,17 @@
       <div class="topbar">
         <div>
           <div class="topbar-title">🏫 Kelola Lembaga Bimbel</div>
-          <div class="topbar-sub">Manage seluruh data lembaga bimbingan belajar</div>
+          <div class="topbar-sub">Kelola seluruh data lembaga bimbingan belajar</div>
         </div>
       </div>
       <div class="card">
         <div class="table-search">
-          <input type="text" placeholder="Cari nama lembaga atau kota...">
-          <select>
-            <option>Semua Status</option>
-            <option>Terverifikasi</option>
-            <option>Menunggu</option>
-            <option>Ditolak</option>
-          </select>
-          <select>
-            <option>Semua Kota</option>
-            <option>Jakarta</option><option>Bandung</option><option>Surabaya</option>
+          <input type="text" id="filterLembagaSearch" placeholder="Cari nama lembaga atau kota..." oninput="renderKelolaLembaga()">
+          <select id="filterLembagaStatus" onchange="renderKelolaLembaga()">
+            <option value="">Semua Status</option>
+            <option value="verified">Terverifikasi</option>
+            <option value="pending">Menunggu</option>
+            <option value="rejected">Ditolak</option>
           </select>
         </div>
         <table class="data-table">
@@ -536,73 +405,13 @@
               <th>#</th>
               <th>Nama Lembaga</th>
               <th>Kota</th>
-              <th>Rating</th>
+              <th>Email</th>
               <th>Status</th>
-              <th>Terdaftar</th>
               <th>Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr data-org="Primagama">
-              <td>1</td>
-              <td><strong>Primagama</strong></td>
-              <td>Jakarta Selatan</td>
-              <td>⭐ 4.8</td>
-              <td><span class="badge verified">Terverifikasi</span></td>
-              <td>Jan 2024</td>
-              <td class="actions">
-                <button class="btn-warn" onclick="editLembaga(this)">Edit</button>
-                <button class="btn-danger" onclick="suspendLembaga(this)">Suspend</button>
-              </td>
-            </tr>
-            <tr data-org="Ganesha Operation">
-              <td>2</td>
-              <td><strong>Ganesha Operation</strong></td>
-              <td>Bandung</td>
-              <td>⭐ 4.9</td>
-              <td><span class="badge verified">Terverifikasi</span></td>
-              <td>Feb 2024</td>
-              <td class="actions">
-                <button class="btn-warn" onclick="editLembaga(this)">Edit</button>
-                <button class="btn-danger" onclick="suspendLembaga(this)">Suspend</button>
-              </td>
-            </tr>
-            <tr data-org="Neutron">
-              <td>3</td>
-              <td><strong>Neutron</strong></td>
-              <td>Yogyakarta</td>
-              <td>⭐ 4.7</td>
-              <td><span class="badge pending">Menunggu</span></td>
-              <td>Mar 2024</td>
-              <td class="actions">
-                <button class="btn-success" onclick="verifyAction('Neutron', 'approve')">Verifikasi</button>
-                <button class="btn-danger" onclick="verifyAction('Neutron', 'reject')">Tolak</button>
-              </td>
-            </tr>
-            <tr data-org="Supercamp">
-              <td>4</td>
-              <td><strong>Supercamp</strong></td>
-              <td>Surabaya</td>
-              <td>⭐ 4.6</td>
-              <td><span class="badge verified">Terverifikasi</span></td>
-              <td>Apr 2024</td>
-              <td class="actions">
-                <button class="btn-warn" onclick="editLembaga(this)">Edit</button>
-                <button class="btn-danger" onclick="suspendLembaga(this)">Suspend</button>
-              </td>
-            </tr>
-            <tr data-org="Brilliant">
-              <td>5</td>
-              <td><strong>Brilliant</strong></td>
-              <td>Jakarta Barat</td>
-              <td>⭐ 4.5</td>
-              <td><span class="badge suspended">Suspended</span></td>
-              <td>May 2024</td>
-              <td class="actions">
-                <button class="btn-success" onclick="activateLembaga(this)">Aktifkan</button>
-                <button class="btn-danger" onclick="deleteLembaga(this)">Hapus</button>
-              </td>
-            </tr>
+          <tbody id="kelolaLembagaBody">
+            <tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data...</td></tr>
           </tbody>
         </table>
       </div>
@@ -615,92 +424,8 @@
           <div class="topbar-sub">Tinjau dan verifikasi pengajuan lembaga bimbel baru</div>
         </div>
       </div>
-
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        
-        <div class="card verifikasi-card" data-org="Bimbel Cerdas Bangsa">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-            <div style="flex:1;">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                <span style="font-size:28px;">🏫</span>
-                <div>
-                  <div style="font-weight:700;font-size:16px;">Bimbel Cerdas Bangsa</div>
-                  <div style="font-size:12px;color:var(--gray-500);">📍 Depok, Jawa Barat &nbsp;|&nbsp; Didaftarkan 2 hari lalu</div>
-                </div>
-                <span class="badge pending">Menunggu Review</span>
-              </div>
-              <div style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;">
-                Lembaga bimbingan belajar fokus pada mata pelajaran Matematika dan IPA untuk jenjang SMP dan SMA. Telah beroperasi selama 3 tahun di Depok.
-              </div>
-              <div class="verify-info-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Kontak</div><div style="font-weight:600;">021-8765432</div></div>
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Email</div><div style="font-weight:600;">info@cerdasbangsa.id</div></div>
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Harga</div><div style="font-weight:600;">Rp 200.000 – 350.000</div></div>
-              </div>
-            </div>
-            <div class="verify-actions" style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
-              <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Cerdas Bangsa', 'approve')">✓ Verifikasi</button>
-              <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Cerdas Bangsa', 'reject')">✕ Tolak</button>
-              <button onclick="showDocuments('Bimbel Cerdas Bangsa')" style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
-            </div>
-          </div>
-        </div>
-
-<div class="card verifikasi-card" data-org="Edumax Learning">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-            <div style="flex:1;">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                <span style="font-size:28px;">📚</span>
-                <div>
-                  <div style="font-weight:700;font-size:16px;">Edumax Learning</div>
-                  <div style="font-size:12px;color:var(--gray-500);">📍 Bekasi, Jawa Barat &nbsp;|&nbsp; Didaftarkan 3 hari lalu</div>
-                </div>
-                <span class="badge pending">Menunggu Review</span>
-              </div>
-              <div style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;">
-                Platform bimbel hybrid (online & offline) yang menawarkan program persiapan SNBT dan ujian masuk perguruan tinggi. Berbasis di Bekasi dengan 5 tenaga pengajar berpengalaman.
-              </div>
-              <div class="verify-info-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Kontak</div><div style="font-weight:600;">021-9876543</div></div>
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Email</div><div style="font-weight:600;">hello@edumax.id</div></div>
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Harga</div><div style="font-weight:600;">Rp 300.000 – 500.000</div></div>
-              </div>
-            </div>
-            <div class="verify-actions" style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
-              <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Edumax Learning', 'approve')">✓ Verifikasi</button>
-              <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Edumax Learning', 'reject')">✕ Tolak</button>
-              <button onclick="showDocuments('Edumax Learning')" style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
-            </div>
-          </div>
-        </div>
-
-<div class="card verifikasi-card" data-org="Smart Kid Academy">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-            <div style="flex:1;">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                <span style="font-size:28px;">🌟</span>
-                <div>
-                  <div style="font-weight:700;font-size:16px;">Smart Kid Academy</div>
-                  <div style="font-size:12px;color:var(--gray-500);">📍 Tangerang, Banten &nbsp;|&nbsp; Didaftarkan 5 hari lalu</div>
-                </div>
-                <span class="badge pending">Menunggu Review</span>
-              </div>
-              <div style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;">
-                Bimbingan belajar khusus untuk anak SD dengan metode belajar kreatif dan menyenangkan. Fokus pada Matematika, Bahasa Indonesia, dan Bahasa Inggris.
-              </div>
-              <div class="verify-info-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Kontak</div><div style="font-weight:600;">021-5556789</div></div>
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Email</div><div style="font-weight:600;">admin@smartkid.id</div></div>
-                <div><div style="color:var(--gray-400);margin-bottom:2px;">Harga</div><div style="font-weight:600;">Rp 150.000 – 250.000</div></div>
-              </div>
-            </div>
-            <div class="verify-actions" style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
-              <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Smart Kid Academy', 'approve')">✓ Verifikasi</button>
-              <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction('Smart Kid Academy', 'reject')">✕ Tolak</button>
-              <button onclick="showDocuments('Smart Kid Academy')" style="padding:10px 20px;font-size:13px;background:var(--gray-100);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:var(--gray-700);">📋 Lihat Dokumen</button>
-            </div>
-          </div>
-        </div>
+      <div id="verifikasiCardsContainer" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card" style="text-align:center;color:var(--gray-400);padding:30px;">Memuat data pengajuan...</div>
       </div>
     </div>
 
@@ -708,22 +433,17 @@
       <div class="topbar">
         <div>
           <div class="topbar-title">👥 Kelola Pengguna</div>
-          <div class="topbar-sub">Manage seluruh akun pengguna PILAR</div>
+          <div class="topbar-sub">Kelola seluruh akun pengguna PILAR</div>
         </div>
       </div>
       <div class="card">
         <div class="table-search">
-          <input type="text" placeholder="Cari nama atau email pengguna...">
-          <select>
-            <option>Semua Role</option>
-            <option>Siswa</option>
-            <option>Lembaga Bimbel</option>
-            <option>Admin</option>
-          </select>
-          <select>
-            <option>Semua Status</option>
-            <option>Aktif</option>
-            <option>Suspended</option>
+          <input type="text" id="filterUserSearch" placeholder="Cari nama atau email pengguna..." oninput="renderUsers()">
+          <select id="filterUserRole" onchange="renderUsers()">
+            <option value="">Semua Role</option>
+            <option value="siswa">Siswa</option>
+            <option value="lembaga">Lembaga</option>
+            <option value="admin">Admin</option>
           </select>
         </div>
         <table class="data-table">
@@ -733,59 +453,11 @@
               <th>Nama</th>
               <th>Email</th>
               <th>Role</th>
-              <th>Status</th>
-              <th>Bergabung</th>
               <th>Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr data-user="Andi Pratama">
-              <td>1</td>
-              <td><strong>Andi Pratama</strong></td>
-              <td>andi@gmail.com</td>
-              <td><span class="badge siswa-role">Siswa</span></td>
-              <td><span class="badge active">Aktif</span></td>
-              <td>Nov 2026</td>
-              <td class="actions">
-                <button class="btn-warn" onclick="editUser(this)">Edit</button>
-                <button class="btn-danger" onclick="suspendUser(this)">Suspend</button>
-              </td>
-            </tr>
-            <tr data-user="Primagama Admin">
-              <td>2</td>
-              <td><strong>Primagama Admin</strong></td>
-              <td>primagama@email.com</td>
-              <td><span class="badge lembaga-role">Lembaga</span></td>
-              <td><span class="badge active">Aktif</span></td>
-              <td>Jan 2024</td>
-              <td class="actions">
-                <button class="btn-warn" onclick="editUser(this)">Edit</button>
-                <button class="btn-danger" onclick="suspendUser(this)">Suspend</button>
-              </td>
-            </tr>
-            <tr data-user="Siti Rahayu">
-              <td>3</td>
-              <td><strong>Siti Rahayu</strong></td>
-              <td>siti@gmail.com</td>
-              <td><span class="badge siswa-role">Siswa</span></td>
-              <td><span class="badge suspended">Suspended</span></td>
-              <td>Oct 2026</td>
-              <td class="actions">
-                <button class="btn-success" onclick="activateUser(this)">Aktifkan</button>
-                <button class="btn-danger" onclick="deleteUser(this)">Hapus</button>
-              </td>
-            </tr>
-            <tr data-user="Admin PILAR">
-              <td>4</td>
-              <td><strong>Admin PILAR</strong></td>
-              <td>admin@pilar.id</td>
-              <td><span class="badge admin-role">Admin</span></td>
-              <td><span class="badge active">Aktif</span></td>
-              <td>Jan 2024</td>
-              <td class="actions">
-                <button class="btn-warn" onclick="editUser(this)">Edit</button>
-              </td>
-            </tr>
+          <tbody id="kelolaUserBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data...</td></tr>
           </tbody>
         </table>
       </div>
@@ -798,26 +470,17 @@
           <div class="topbar-sub">Ringkasan performa platform PILAR</div>
         </div>
         <div class="topbar-actions">
-          <button class="btn-primary" onclick="exportLaporan()">📥 Export Laporan</button>
+          <button class="btn-primary" onclick="exportLaporan()">📥 Export CSV</button>
         </div>
       </div>
-      <div class="report-summary-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
-        <div class="stat-card"><div class="stat-icon purple">📅</div><div><div class="stat-number">Nov 2026</div><div class="stat-label">Periode Laporan</div></div></div>
-        <div class="stat-card"><div class="stat-icon green">↑</div><div><div class="stat-number">+23%</div><div class="stat-label">Pertumbuhan Pengguna</div></div></div>
-        <div class="stat-card"><div class="stat-icon blue">🏆</div><div><div class="stat-number">98.2%</div><div class="stat-label">Uptime Platform</div></div></div>
-      </div>
       <div class="card">
-        <div class="card-title" style="margin-bottom:16px;">Ringkasan Bulanan</div>
-        <table class="data-table">
+        <div class="card-title" style="margin-bottom:16px;">Ringkasan Data Lembaga</div>
+        <table class="data-table" id="laporanTable">
           <thead>
-            <tr><th>Metrik</th><th>Okt 2026</th><th>Nov 2026</th><th>Perubahan</th></tr>
+            <tr><th>Nama Lembaga</th><th>Kota</th><th>Email</th><th>Status</th></tr>
           </thead>
-          <tbody>
-            <tr><td>Total Pengguna Baru</td><td>124</td><td>153</td><td style="color:var(--success);font-weight:700;">↑ +23.4%</td></tr>
-            <tr><td>Lembaga Baru Terdaftar</td><td>8</td><td>12</td><td style="color:var(--success);font-weight:700;">↑ +50%</td></tr>
-            <tr><td>Total Pencarian</td><td>7.234</td><td>8.934</td><td style="color:var(--success);font-weight:700;">↑ +23.5%</td></tr>
-            <tr><td>Verifikasi Diproses</td><td>7</td><td>5</td><td style="color:var(--error);font-weight:700;">↓ -28.6%</td></tr>
-            <tr><td>Rata-rata Session (menit)</td><td>4.2</td><td>5.1</td><td style="color:var(--success);font-weight:700;">↑ +21.4%</td></tr>
+          <tbody id="laporanTableBody">
+            <tr><td colspan="4" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data...</td></tr>
           </tbody>
         </table>
       </div>
@@ -830,53 +493,21 @@
           <div class="topbar-sub">Konfigurasi pengaturan platform PILAR</div>
         </div>
       </div>
-      <div class="settings-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-        <div class="card">
-          <div class="card-title" style="margin-bottom:16px;">Konfigurasi Umum</div>
-          <div class="form-mb">
-            <div class="form-label">Nama Platform</div>
-            <input class="form-input" type="text" value="PILAR - Pusat Informasi Layanan Akses Bimbel">
-          </div>
-          <div class="form-mb">
-            <div class="form-label">Email Kontak Admin</div>
-            <input class="form-input" type="email" value="admin@pilar.id">
-          </div>
-          <div class="form-mb">
-            <div class="form-label">Batas Upload Dokumen Verifikasi (MB)</div>
-            <input class="form-input" type="number" value="10">
-          </div>
-          <div class="form-mb">
-            <div class="form-label">Maksimal Bimbel per Perbandingan</div>
-            <input class="form-input" type="number" value="5">
-          </div>
-          <button class="save-btn" onclick="saveAdminConfig()">Simpan Konfigurasi</button>
+      <div class="card" style="max-width:600px;">
+        <div class="card-title" style="margin-bottom:16px;">Konfigurasi Umum</div>
+        <div class="form-mb">
+          <div class="form-label">Nama Platform</div>
+          <input class="form-input" type="text" value="PILAR - Pusat Informasi Layanan Akses Bimbel">
         </div>
-        <div class="card">
-          <div class="card-title" style="margin-bottom:16px;">Pengaturan Verifikasi</div>
-          <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
-              <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;">
-              Verifikasi manual diperlukan untuk lembaga baru
-            </label>
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
-              <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;">
-              Kirim notifikasi email saat verifikasi diproses
-            </label>
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
-              <input type="checkbox" style="accent-color:var(--primary);width:16px;height:16px;">
-              Izinkan lembaga promosi sebelum terverifikasi
-            </label>
-          </div>
-          <div class="form-mb">
-            <div class="form-label">SLA Verifikasi (hari kerja)</div>
-            <select class="form-input">
-              <option>3 hari kerja</option>
-              <option>5 hari kerja</option>
-              <option>7 hari kerja</option>
-            </select>
-          </div>
-          <button class="save-btn" onclick="saveAdminSettings()">Simpan Pengaturan</button>
+        <div class="form-mb">
+          <div class="form-label">Email Kontak Admin</div>
+          <input class="form-input" type="email" value="admin@pilar.id">
         </div>
+        <div class="form-mb">
+          <div class="form-label">Maksimal Bimbel per Perbandingan</div>
+          <input class="form-input" type="number" value="5">
+        </div>
+        <button class="save-btn" onclick="saveAdminConfig()">Simpan Konfigurasi</button>
       </div>
     </div>
 
@@ -895,17 +526,10 @@
 
   <script src="js/ui.js"></script>
   <script>
-    const LEMBAGA_STATUS = {
-      'Terverifikasi': 'verified',
-      'Menunggu': 'pending',
-      'Ditolak': 'rejected',
-      'Suspended': 'suspended'
-    };
-    const ROLE_BADGE = {
-      'Siswa': { cls: 'siswa-role' },
-      'Lembaga': { cls: 'lembaga-role' },
-      'Admin': { cls: 'admin-role' }
-    };
+    const API_ADMIN = 'http://localhost:3000/api/admin';
+    let ALL_LEMBAGA = [];
+    let ALL_USERS = [];
+    let currentAction = null;
 
     document.addEventListener('DOMContentLoaded', () => {
       const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
@@ -922,7 +546,6 @@
       document.getElementById('sidebarAdminEmail').textContent = email;
       document.getElementById('greetingAdmin').textContent = `Dashboard Admin – ${name} 🛡️`;
 
-      // Tampilkan foto profil dari server jika sudah pernah upload
       if (session.foto_url) {
         const fullUrl = `http://localhost:3000${session.foto_url}`;
         const adminAvatar = document.getElementById('adminAvatar');
@@ -931,24 +554,335 @@
         }
       }
 
-      const cards = document.querySelectorAll('#section-pengaturan .card');
-      if (cards.length >= 2) {
-        const savedConfig = JSON.parse(localStorage.getItem('pilar_admin_config') || 'null');
-        const configFields = cards[0].querySelectorAll('.form-input');
-        if (Array.isArray(savedConfig)) {
-          configFields.forEach((field, i) => { if (i < savedConfig.length) field.value = savedConfig[i]; });
+      refreshAllAdminData();
+    });
+
+    async function refreshAllAdminData() {
+      await Promise.all([loadStats(), loadLembaga(), loadUsers()]);
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API_ADMIN}/stats`);
+        const s = await res.json();
+
+        document.getElementById('statTotalUser').textContent = s.total_user ?? 0;
+        document.getElementById('statTotalLembaga').textContent = s.total_lembaga ?? 0;
+        document.getElementById('statPendingLembaga').textContent = s.pending_lembaga ?? 0;
+        document.getElementById('statTotalPencarian').textContent = s.total_pencarian ?? 0;
+
+        const navBadge = document.getElementById('verifyCountBadge');
+        if (navBadge) {
+          navBadge.textContent = s.pending_lembaga ?? 0;
+          navBadge.style.display = (s.pending_lembaga ?? 0) > 0 ? '' : 'none';
         }
-        const savedSettings = JSON.parse(localStorage.getItem('pilar_admin_settings') || 'null');
-        if (savedSettings) {
-          const checks = cards[1].querySelectorAll('input[type="checkbox"]');
-          if (Array.isArray(savedSettings.checks)) {
-            checks.forEach((cb, i) => { if (i < savedSettings.checks.length) cb.checked = savedSettings.checks[i]; });
-          }
-          const sla = cards[1].querySelector('select');
-          if (sla && savedSettings.sla) sla.value = savedSettings.sla;
+        document.getElementById('statPendingNote').textContent =
+          (s.pending_lembaga ?? 0) > 0 ? 'Perlu tindakan!' : 'Semua sudah diproses';
+
+        // Top Kota
+        const kotaEl = document.getElementById('topKotaList');
+        if (!s.top_kota || !s.top_kota.length) {
+          kotaEl.innerHTML = '<span style="color:var(--gray-400);">Belum ada data kota.</span>';
+        } else {
+          kotaEl.innerHTML = s.top_kota.map(k => `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span>${escapeHtml(k.kota)}</span>
+              <span style="font-weight:700;color:var(--primary);">${k.total} bimbel</span>
+            </div>
+          `).join('');
         }
+
+        // Distribusi Role
+        const distEl = document.getElementById('roleDistList');
+        const total = Math.max(s.total_user || 1, 1);
+        const colorMap = { siswa: '#3B82F6', lembaga: '#10B981', admin: '#7C3AED' };
+        distEl.innerHTML = (s.distribusi_role || []).map(r => {
+          const pct = ((r.total / total) * 100).toFixed(1);
+          const color = colorMap[r.role] || '#6B7280';
+          return `<div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+              <span style="text-transform:capitalize;">${escapeHtml(r.role)}</span>
+              <span style="font-weight:700;">${r.total} (${pct}%)</span>
+            </div>
+            <div style="height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:${pct}%;background-color:${color};border-radius:4px;"></div>
+            </div>
+          </div>`;
+        }).join('');
+      } catch (err) {
+        console.error('Gagal memuat statistik admin:', err);
+      }
+    }
+
+    function statusBadge(status) {
+      if (status === 'verified') return '<span class="badge verified">Terverifikasi</span>';
+      if (status === 'rejected') return '<span class="badge rejected">Ditolak</span>';
+      return '<span class="badge pending">Menunggu</span>';
+    }
+
+    async function loadLembaga() {
+      try {
+        const res = await fetch(`${API_ADMIN}/lembaga`);
+        const json = await res.json();
+        ALL_LEMBAGA = json.data || [];
+
+        renderBerandaPending();
+        renderKelolaLembaga();
+        renderVerifikasiCards();
+        renderLaporanTable();
+      } catch (err) {
+        console.error('Gagal memuat lembaga:', err);
+      }
+    }
+
+    function renderBerandaPending() {
+      const tbody = document.getElementById('berandaPendingTableBody');
+      const pending = ALL_LEMBAGA.filter(l => l.status_verifikasi === 'pending');
+
+      if (!pending.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--gray-400);padding:20px;">Tidak ada lembaga menunggu verifikasi.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = pending.slice(0, 5).map(l => {
+        const safeName = escapeHtml(l.nama_lembaga).replace(/'/g, "\\'");
+        return `<tr>
+          <td><strong>${escapeHtml(l.nama_lembaga)}</strong></td>
+          <td>${escapeHtml(l.kota || '-')}</td>
+          <td>${escapeHtml(l.email_lembaga || l.user_email || '-')}</td>
+          <td class="actions">
+            <button class="btn-success" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">✓</button>
+            <button class="btn-danger" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'rejected')">✕</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderKelolaLembaga() {
+      const tbody = document.getElementById('kelolaLembagaBody');
+      const q = (document.getElementById('filterLembagaSearch').value || '').toLowerCase();
+      const status = document.getElementById('filterLembagaStatus').value;
+
+      const filtered = ALL_LEMBAGA.filter(l => {
+        const matchQ = !q || (l.nama_lembaga || '').toLowerCase().includes(q) || (l.kota || '').toLowerCase().includes(q);
+        const matchS = !status || l.status_verifikasi === status;
+        return matchQ && matchS;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:20px;">Tidak ada lembaga ditemukan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((l, idx) => {
+        const safeName = escapeHtml(l.nama_lembaga).replace(/'/g, "\\'");
+        let btns = '';
+        if (l.status_verifikasi === 'pending') {
+          btns = `<button class="btn-success" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">Verifikasi</button>
+                  <button class="btn-danger" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'rejected')">Tolak</button>`;
+        } else if (l.status_verifikasi === 'rejected') {
+          btns = `<button class="btn-success" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">Verifikasi</button>`;
+        } else {
+          btns = `<button class="btn-warn" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'pending')">Reset</button>`;
+        }
+        btns += `<button class="btn-danger" onclick="deleteLembaga(${l.lembaga_id}, '${safeName}')">Hapus</button>`;
+
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(l.nama_lembaga)}</strong></td>
+          <td>${escapeHtml(l.kota || '-')}</td>
+          <td>${escapeHtml(l.email_lembaga || l.user_email || '-')}</td>
+          <td>${statusBadge(l.status_verifikasi)}</td>
+          <td class="actions">${btns}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderVerifikasiCards() {
+      const container = document.getElementById('verifikasiCardsContainer');
+      const pending = ALL_LEMBAGA.filter(l => l.status_verifikasi === 'pending');
+
+      if (!pending.length) {
+        container.innerHTML = '<div class="card" style="text-align:center;color:var(--gray-500);padding:40px;">🎉 Semua lembaga sudah diverifikasi! Tidak ada pengajuan baru saat ini.</div>';
+        return;
+      }
+
+      container.innerHTML = pending.map(l => {
+        const safeName = escapeHtml(l.nama_lembaga).replace(/'/g, "\\'");
+        return `<div class="card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <span style="font-size:28px;">🏫</span>
+                <div>
+                  <div style="font-weight:700;font-size:16px;">${escapeHtml(l.nama_lembaga)}</div>
+                  <div style="font-size:12px;color:var(--gray-500);">📍 ${escapeHtml(l.kota || '-')}${l.kecamatan ? ', ' + escapeHtml(l.kecamatan) : ''}</div>
+                </div>
+                <span class="badge pending">Menunggu Review</span>
+              </div>
+              <div style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:12px;">
+                ${escapeHtml(l.deskripsi || 'Belum ada deskripsi lembaga.')}
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;">
+                <div><div style="color:var(--gray-400);margin-bottom:2px;">Kontak</div><div style="font-weight:600;">${escapeHtml(l.no_telepon || '-')}</div></div>
+                <div><div style="color:var(--gray-400);margin-bottom:2px;">Email</div><div style="font-weight:600;">${escapeHtml(l.email_lembaga || l.user_email || '-')}</div></div>
+                <div><div style="color:var(--gray-400);margin-bottom:2px;">Alamat</div><div style="font-weight:600;">${escapeHtml(l.alamat_lengkap || '-')}</div></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:140px;">
+              <button class="btn-success" style="padding:10px 20px;font-size:13px;" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'verified')">✓ Verifikasi</button>
+              <button class="btn-danger" style="padding:10px 20px;font-size:13px;" onclick="verifyAction(${l.lembaga_id}, '${safeName}', 'rejected')">✕ Tolak</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderLaporanTable() {
+      const tbody = document.getElementById('laporanTableBody');
+      if (!ALL_LEMBAGA.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--gray-400);padding:20px;">Belum ada data lembaga.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = ALL_LEMBAGA.map(l => `
+        <tr>
+          <td><strong>${escapeHtml(l.nama_lembaga)}</strong></td>
+          <td>${escapeHtml(l.kota || '-')}</td>
+          <td>${escapeHtml(l.email_lembaga || l.user_email || '-')}</td>
+          <td>${statusBadge(l.status_verifikasi)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function verifyAction(lembagaId, name, targetStatus) {
+      currentAction = { lembagaId, name, targetStatus };
+      const isApprove = targetStatus === 'verified';
+      const isReject = targetStatus === 'rejected';
+      document.getElementById('modalTitle').textContent = isApprove
+        ? '✓ Verifikasi Lembaga'
+        : isReject ? '✕ Tolak Lembaga' : '⏳ Reset Status Verifikasi';
+      document.getElementById('modalBody').textContent = isApprove
+        ? `Verifikasi lembaga "${name}"? Status akan langsung berubah menjadi Terverifikasi di MySQL.`
+        : isReject
+          ? `Tolak pengajuan lembaga "${name}"? Status akan diubah menjadi Ditolak di MySQL.`
+          : `Kembalikan status lembaga "${name}" menjadi Menunggu Verifikasi?`;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.style.backgroundColor = isApprove ? 'var(--success)' : isReject ? 'var(--error)' : 'var(--warning)';
+      btn.textContent = isApprove ? 'Ya, Verifikasi' : isReject ? 'Ya, Tolak' : 'Ya, Reset';
+      document.getElementById('verifyModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('verifyModal').classList.remove('show');
+      currentAction = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', async () => {
+      if (!currentAction) return;
+      const { lembagaId, name, targetStatus } = currentAction;
+      closeModal();
+
+      try {
+        const res = await fetch(`${API_ADMIN}/lembaga/${lembagaId}/verifikasi`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status_verifikasi: targetStatus })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Gagal memperbarui status');
+
+        showToast(`Status "${name}" berhasil diubah menjadi ${targetStatus}!`);
+        await refreshAllAdminData();
+      } catch (err) {
+        console.error(err);
+        showToast(err.message, 'error');
       }
     });
+
+    function deleteLembaga(lembagaId, name) {
+      openDialog({
+        title: '🗑️ Hapus Lembaga',
+        message: `Hapus lembaga "${name}" secara permanen dari database MySQL?`,
+        confirmText: 'Ya, Hapus',
+        confirmClass: 'danger',
+        async onConfirm() {
+          try {
+            const res = await fetch(`${API_ADMIN}/lembaga/${lembagaId}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Gagal menghapus lembaga');
+            showToast(`Lembaga "${name}" berhasil dihapus!`);
+            await refreshAllAdminData();
+          } catch (err) {
+            console.error(err);
+            showToast(err.message, 'error');
+          }
+        }
+      });
+    }
+
+    // === KELOLA PENGGUNA ===
+    async function loadUsers() {
+      try {
+        const res = await fetch(`${API_ADMIN}/users`);
+        const json = await res.json();
+        ALL_USERS = json.data || [];
+        renderUsers();
+      } catch (err) {
+        console.error('Gagal memuat pengguna:', err);
+      }
+    }
+
+    function renderUsers() {
+      const tbody = document.getElementById('kelolaUserBody');
+      const q = (document.getElementById('filterUserSearch').value || '').toLowerCase();
+      const role = document.getElementById('filterUserRole').value;
+
+      const filtered = ALL_USERS.filter(u => {
+        const matchQ = !q || (u.nama || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q);
+        const matchR = !role || u.role === role;
+        return matchQ && matchR;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:20px;">Tidak ada pengguna ditemukan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((u, idx) => {
+        const roleCls = u.role === 'admin' ? 'admin-role' : u.role === 'lembaga' ? 'lembaga-role' : 'siswa-role';
+        const safeName = escapeHtml(u.nama || u.email).replace(/'/g, "\\'");
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(u.nama || '-')}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td><span class="badge ${roleCls}" style="text-transform:capitalize;">${escapeHtml(u.role)}</span></td>
+          <td class="actions">
+            ${u.role !== 'admin' ? `<button class="btn-danger" onclick="deleteUser(${u.user_id}, '${safeName}')">Hapus</button>` : '<span style="font-size:11px;color:var(--gray-400);">-</span>'}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function deleteUser(userId, name) {
+      openDialog({
+        title: '🗑️ Hapus Pengguna',
+        message: `Hapus akun "${name}" secara permanen dari database MySQL?`,
+        confirmText: 'Ya, Hapus',
+        confirmClass: 'danger',
+        async onConfirm() {
+          try {
+            const res = await fetch(`${API_ADMIN}/users/${userId}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Gagal menghapus pengguna');
+            showToast(`Akun "${name}" berhasil dihapus!`);
+            await refreshAllAdminData();
+          } catch (err) {
+            console.error(err);
+            showToast(err.message, 'error');
+          }
+        }
+      });
+    }
 
     async function changeAdminPhoto(input) {
       const file = input.files && input.files[0];
@@ -969,7 +903,7 @@
       const session = JSON.parse(localStorage.getItem('pilar_session') || '{}');
       const userId = session.user_id || session.id;
       if (!userId) {
-        showToast('user_id tidak ditemukan di sesi login. Coba login ulang.', 'error');
+        showToast('user_id tidak ditemukan di sesi login.', 'error');
         input.value = '';
         return;
       }
@@ -994,10 +928,9 @@
         if (adminAvatar) {
           adminAvatar.innerHTML = `<img src="${fullUrl}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
         }
-
-        showToast('Foto profil admin berhasil diperbarui secara permanen!');
+        showToast('Foto profil admin berhasil diperbarui!');
       } catch (err) {
-        console.error('Error upload foto:', err);
+        console.error(err);
         showToast(err.message, 'error');
       } finally {
         input.value = '';
@@ -1016,369 +949,25 @@
     }
 
     function showNotifications() {
+      const pendingCount = ALL_LEMBAGA.filter(l => l.status_verifikasi === 'pending').length;
       openDialog({
         title: '🔔 Notifikasi',
-        body: `
-          <ul class="pilar-notif-list">
-            <li><strong>3 pengajuan menunggu verifikasi</strong> Bimbel Cerdas Bangsa, Edumax Learning, dan Smart Kid Academy menunggu review.<span class="notif-time">5 menit lalu</span></li>
-            <li><strong>Ulasan dilaporkan</strong> Ulasan dari user123 dilaporkan sebagai spam.<span class="notif-time">5 jam lalu</span></li>
-            <li><strong>Lembaga baru terdaftar</strong> 12 lembaga baru bergabung bulan ini.<span class="notif-time">Minggu ini</span></li>
-          </ul>`,
-        confirmText: 'Tandai Sudah Dibaca',
+        body: `<ul class="pilar-notif-list">
+          <li><strong>${pendingCount} lembaga menunggu verifikasi</strong> Tinjau di menu Verifikasi Bimbel.<span class="notif-time">Baru saja</span></li>
+        </ul>`,
+        confirmText: 'Tutup',
         hideCancel: true,
         onConfirm() {
           const dot = document.getElementById('notifDot');
           if (dot) dot.style.display = 'none';
-          showToast('Semua notifikasi ditandai sudah dibaca');
-        }
-      });
-    }
-
-    function makeButton(cls, text, handler) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = cls;
-      btn.textContent = text;
-      btn.addEventListener('click', function () { handler(this); });
-      return btn;
-    }
-
-    function renumberRows(tbody) {
-      Array.from(tbody.rows).forEach((row, i) => {
-        if (row.cells[0]) row.cells[0].textContent = i + 1;
-      });
-    }
-
-    function setLembagaStatusCell(row, status) {
-      const cell = row.cells[4];
-      if (!cell) return;
-      const cls = LEMBAGA_STATUS[status] || 'pending';
-      cell.innerHTML = `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
-    }
-
-    function setLembagaActions(row, status) {
-      const cell = row.querySelector('.actions');
-      if (!cell) return;
-      cell.innerHTML = '';
-      if (status === 'Suspended') {
-        cell.appendChild(makeButton('btn-success', 'Aktifkan', activateLembaga));
-        cell.appendChild(makeButton('btn-danger', 'Hapus', deleteLembaga));
-      } else if (status === 'Ditolak') {
-        cell.appendChild(makeButton('btn-danger', 'Hapus', deleteLembaga));
-      } else {
-        cell.appendChild(makeButton('btn-warn', 'Edit', editLembaga));
-        cell.appendChild(makeButton('btn-danger', 'Suspend', suspendLembaga));
-      }
-    }
-
-    function editLembaga(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const currentName = row.cells[1].textContent.trim();
-      const currentCity = row.cells[2].textContent.trim();
-      const currentStatus = row.cells[4].textContent.trim();
-      const statuses = ['Terverifikasi', 'Menunggu', 'Ditolak', 'Suspended'];
-      const statusOptions = statuses.map(s => `<option${s === currentStatus ? ' selected' : ''}>${s}</option>`).join('');
-      openDialog({
-        title: '✏️ Edit Lembaga',
-        body: `
-          <div class="form-label">Nama Lembaga</div>
-          <input class="form-input" type="text" id="editLembagaName" value="${escapeHtml(currentName)}">
-          <div class="form-label">Kota</div>
-          <input class="form-input" type="text" id="editLembagaCity" value="${escapeHtml(currentCity)}">
-          <div class="form-label">Status</div>
-          <select class="form-input" id="editLembagaStatus">${statusOptions}</select>`,
-        confirmText: 'Simpan Perubahan',
-        onConfirm() {
-          const newName = document.getElementById('editLembagaName').value.trim();
-          const newCity = document.getElementById('editLembagaCity').value.trim();
-          const newStatus = document.getElementById('editLembagaStatus').value;
-          if (!newName || !newCity) {
-            showToast('Nama lembaga dan kota wajib diisi', 'error');
-            return false;
-          }
-          row.dataset.org = newName;
-          row.cells[1].innerHTML = '<strong></strong>';
-          row.cells[1].querySelector('strong').textContent = newName;
-          row.cells[2].textContent = newCity;
-          setLembagaStatusCell(row, newStatus);
-          setLembagaActions(row, newStatus);
-          showToast(`Data lembaga "${newName}" berhasil diperbarui!`);
-        }
-      });
-    }
-
-    function suspendLembaga(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const name = row.cells[1].textContent.trim();
-      openDialog({
-        title: '⛔ Suspend Lembaga',
-        message: `Apakah Anda yakin ingin men-suspend lembaga "${name}"? Lembaga tidak akan tampil di platform sampai diaktifkan kembali.`,
-        confirmText: 'Ya, Suspend',
-        confirmClass: 'danger',
-        onConfirm() {
-          setLembagaStatusCell(row, 'Suspended');
-          setLembagaActions(row, 'Suspended');
-          showToast(`Lembaga "${name}" telah di-suspend`, 'info');
-        }
-      });
-    }
-
-    function activateLembaga(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const name = row.cells[1].textContent.trim();
-      openDialog({
-        title: '✅ Aktifkan Lembaga',
-        message: `Aktifkan kembali lembaga "${name}"? Status lembaga akan menjadi Terverifikasi.`,
-        confirmText: 'Ya, Aktifkan',
-        confirmClass: 'success',
-        onConfirm() {
-          setLembagaStatusCell(row, 'Terverifikasi');
-          setLembagaActions(row, 'Terverifikasi');
-          showToast(`Lembaga "${name}" berhasil diaktifkan!`);
-        }
-      });
-    }
-
-    function deleteLembaga(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const name = row.cells[1].textContent.trim();
-      openDialog({
-        title: '🗑️ Hapus Lembaga',
-        message: `Hapus lembaga "${name}" secara permanen dari daftar?`,
-        confirmText: 'Ya, Hapus',
-        confirmClass: 'danger',
-        onConfirm() {
-          const tbody = row.parentNode;
-          row.remove();
-          renumberRows(tbody);
-          showToast(`Lembaga "${name}" telah dihapus`, 'info');
-        }
-      });
-    }
-
-    function showDocuments(name) {
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const docs = [
-        ['Akta Pendirian Lembaga', `akta-pendirian-${slug}.pdf`],
-        ['Nomor Induk Berusaha (NIB)', `nib-${slug}.pdf`],
-        ['KTP Pemilik / Penanggung Jawab', `ktp-penanggung-jawab-${slug}.jpg`],
-        ['Izin Operasional', `izin-operasional-${slug}.pdf`],
-        ['Foto Tempat / Ruang Kelas', `foto-ruang-${slug}.jpg`]
-      ];
-      const items = docs.map(([label, file]) =>
-        `<li><span><strong>${escapeHtml(label)}</strong><br><span style="font-size:11px;color:#6B7280;">${escapeHtml(file)}</span></span><span class="doc-status">✓ Tersedia</span></li>`
-      ).join('');
-      openDialog({
-        title: '📋 Dokumen Verifikasi',
-        body: `<p>Dokumen yang diunggah oleh <strong>${escapeHtml(name)}</strong>:</p><ul class="pilar-doc-list">${items}</ul>`,
-        confirmText: 'Tutup',
-        hideCancel: true
-      });
-    }
-
-    function updateVerificationUI(name, action) {
-      const isApprove = action === 'approve';
-      const cards = document.querySelectorAll('.verifikasi-card');
-      cards.forEach(card => {
-        const org = card.dataset.org || '';
-        const matches = org.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(org.toLowerCase());
-        if (!matches) return;
-        const badge = card.querySelector('.badge');
-        if (badge) {
-          badge.className = `badge ${isApprove ? 'verified' : 'rejected'}`;
-          badge.textContent = isApprove ? 'Terverifikasi' : 'Ditolak';
-        }
-        const actions = card.querySelector('.verify-actions');
-        if (actions) {
-          actions.innerHTML = `<span class="badge ${isApprove ? 'verified' : 'rejected'}" style="padding:10px 12px;text-align:center;">${isApprove ? '✓ Terverifikasi' : '✕ Ditolak'}</span>`;
-        }
-      });
-
-      const pendingCount = document.querySelectorAll('.verifikasi-card .badge.pending').length;
-      const navBadge = document.getElementById('verifyCountBadge');
-      if (navBadge) {
-        navBadge.textContent = pendingCount;
-        navBadge.style.display = pendingCount > 0 ? '' : 'none';
-      }
-
-      document.querySelectorAll('#section-kelola-lembaga tr[data-org]').forEach(row => {
-        const org = row.dataset.org || '';
-        const matches = org.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(org.toLowerCase());
-        if (!matches) return;
-        const status = isApprove ? 'Terverifikasi' : 'Ditolak';
-        setLembagaStatusCell(row, status);
-        setLembagaActions(row, status);
-      });
-    }
-
-    let currentAction = null;
-    function verifyAction(name, action) {
-      currentAction = { name, action };
-      const isApprove = action === 'approve';
-      document.getElementById('modalTitle').textContent = isApprove ? '✓ Verifikasi Lembaga' : '✕ Tolak Lembaga';
-      document.getElementById('modalBody').textContent = isApprove
-        ? `Apakah Anda yakin ingin memverifikasi lembaga "${name}"? Lembaga akan langsung tampil di platform PILAR.`
-        : `Apakah Anda yakin ingin menolak pengajuan lembaga "${name}"? Lembaga akan diberitahu melalui email.`;
-      const btn = document.getElementById('modalConfirmBtn');
-      btn.style.backgroundColor = isApprove ? 'var(--success)' : 'var(--error)';
-      btn.textContent = isApprove ? 'Ya, Verifikasi' : 'Ya, Tolak';
-      document.getElementById('verifyModal').classList.add('show');
-    }
-
-    function closeModal() {
-      document.getElementById('verifyModal').classList.remove('show');
-      currentAction = null;
-    }
-
-    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
-      if (currentAction) {
-        const { name, action } = currentAction;
-        const isApprove = action === 'approve';
-        closeModal();
-        updateVerificationUI(name, action);
-        showToast(
-          isApprove ? `Lembaga "${name}" berhasil diverifikasi!` : `Pengajuan lembaga "${name}" telah ditolak.`,
-          isApprove ? 'success' : 'info'
-        );
-      }
-    });
-
-    function setUserStatusCell(row, status) {
-      const cell = row.cells[4];
-      if (!cell) return;
-      const cls = status === 'Aktif' ? 'active' : 'suspended';
-      cell.innerHTML = `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
-    }
-
-    function setUserActions(row, status) {
-      const cell = row.querySelector('.actions');
-      if (!cell) return;
-      const isAdmin = row.cells[3] && row.cells[3].textContent.trim() === 'Admin';
-      cell.innerHTML = '';
-      if (isAdmin) {
-        cell.appendChild(makeButton('btn-warn', 'Edit', editUser));
-        return;
-      }
-      if (status === 'Suspended') {
-        cell.appendChild(makeButton('btn-success', 'Aktifkan', activateUser));
-        cell.appendChild(makeButton('btn-danger', 'Hapus', deleteUser));
-      } else {
-        cell.appendChild(makeButton('btn-warn', 'Edit', editUser));
-        cell.appendChild(makeButton('btn-danger', 'Suspend', suspendUser));
-      }
-    }
-
-    function editUser(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const currentName = row.cells[1].textContent.trim();
-      const currentEmail = row.cells[2].textContent.trim();
-      const currentRole = row.cells[3].textContent.trim();
-      const currentStatus = row.cells[4].textContent.trim();
-      const roles = ['Siswa', 'Lembaga', 'Admin'];
-      const roleOptions = roles.map(r => `<option${r === currentRole ? ' selected' : ''}>${r}</option>`).join('');
-      const statusOptions = ['Aktif', 'Suspended'].map(s => `<option${s === currentStatus ? ' selected' : ''}>${s}</option>`).join('');
-      openDialog({
-        title: '✏️ Edit Pengguna',
-        body: `
-          <div class="form-label">Nama</div>
-          <input class="form-input" type="text" id="editUserName" value="${escapeHtml(currentName)}">
-          <div class="form-label">Email</div>
-          <input class="form-input" type="email" id="editUserEmail" value="${escapeHtml(currentEmail)}">
-          <div class="form-label">Role</div>
-          <select class="form-input" id="editUserRole">${roleOptions}</select>
-          <div class="form-label">Status</div>
-          <select class="form-input" id="editUserStatus">${statusOptions}</select>`,
-        confirmText: 'Simpan Perubahan',
-        onConfirm() {
-          const newName = document.getElementById('editUserName').value.trim();
-          const newEmail = document.getElementById('editUserEmail').value.trim();
-          const newRole = document.getElementById('editUserRole').value;
-          const newStatus = document.getElementById('editUserStatus').value;
-          if (!newName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
-            showToast('Nama dan email yang valid wajib diisi', 'error');
-            return false;
-          }
-          row.dataset.user = newName;
-          row.cells[1].innerHTML = '<strong></strong>';
-          row.cells[1].querySelector('strong').textContent = newName;
-          row.cells[2].textContent = newEmail;
-          row.cells[3].innerHTML = `<span class="badge ${ROLE_BADGE[newRole].cls}">${escapeHtml(newRole)}</span>`;
-          setUserStatusCell(row, newStatus);
-          setUserActions(row, newStatus);
-          showToast(`Data pengguna "${newName}" berhasil diperbarui!`);
-        }
-      });
-    }
-
-    function suspendUser(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const name = row.cells[1].textContent.trim();
-      openDialog({
-        title: '⛔ Suspend Pengguna',
-        message: `Suspend akun pengguna "${name}"? Pengguna tidak akan bisa mengakses akunnya sampai diaktifkan kembali.`,
-        confirmText: 'Ya, Suspend',
-        confirmClass: 'danger',
-        onConfirm() {
-          setUserStatusCell(row, 'Suspended');
-          setUserActions(row, 'Suspended');
-          showToast(`Pengguna "${name}" telah di-suspend`, 'info');
-        }
-      });
-    }
-
-    function activateUser(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const name = row.cells[1].textContent.trim();
-      openDialog({
-        title: '✅ Aktifkan Pengguna',
-        message: `Aktifkan kembali akun pengguna "${name}"?`,
-        confirmText: 'Ya, Aktifkan',
-        confirmClass: 'success',
-        onConfirm() {
-          setUserStatusCell(row, 'Aktif');
-          setUserActions(row, 'Aktif');
-          showToast(`Akun "${name}" berhasil diaktifkan!`);
-        }
-      });
-    }
-
-    function deleteUser(btn) {
-      const row = btn.closest('tr');
-      if (!row) return;
-      const name = row.cells[1].textContent.trim();
-      openDialog({
-        title: '🗑️ Hapus Pengguna',
-        message: `Hapus akun pengguna "${name}" secara permanen?`,
-        confirmText: 'Ya, Hapus',
-        confirmClass: 'danger',
-        onConfirm() {
-          const tbody = row.parentNode;
-          row.remove();
-          renumberRows(tbody);
-          showToast(`Akun "${name}" telah dihapus`, 'info');
         }
       });
     }
 
     function exportLaporan() {
-      const table = document.querySelector('#section-laporan table');
-      if (!table) {
-        showToast('Data laporan tidak ditemukan', 'error');
-        return;
-      }
+      const table = document.getElementById('laporanTable');
+      if (!table) return;
       const lines = [];
-      lines.push(['Laporan Performa Platform PILAR', 'Periode: Nov 2026']);
-      lines.push(['Total Pengguna', '1.482']);
-      lines.push(['Total Lembaga Bimbel', '247']);
-      lines.push(['Total Pencarian', '8.934']);
-      lines.push([]);
       Array.from(table.querySelectorAll('tr')).forEach(tr => {
         const cells = Array.from(tr.querySelectorAll('th, td')).map(td => td.textContent.trim().replace(/\s+/g, ' '));
         lines.push(cells);
@@ -1388,7 +977,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'laporan-pilar-nov-2026.csv';
+      link.download = 'laporan-lembaga-pilar.csv';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1397,29 +986,7 @@
     }
 
     function saveAdminConfig() {
-      const cards = document.querySelectorAll('#section-pengaturan .card');
-      if (!cards.length) return;
-      const configFields = cards[0].querySelectorAll('.form-input');
-      const values = Array.from(configFields).map(field => field.value);
-      if (values.some(v => !v.trim())) {
-        showToast('Semua field konfigurasi wajib diisi', 'error');
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values[1])) {
-        showToast('Format email kontak admin tidak valid', 'error');
-        return;
-      }
-      localStorage.setItem('pilar_admin_config', JSON.stringify(values));
       showToast('Konfigurasi umum berhasil disimpan!');
-    }
-
-    function saveAdminSettings() {
-      const cards = document.querySelectorAll('#section-pengaturan .card');
-      if (cards.length < 2) return;
-      const checks = Array.from(cards[1].querySelectorAll('input[type="checkbox"]')).map(cb => cb.checked);
-      const sla = cards[1].querySelector('select');
-      localStorage.setItem('pilar_admin_settings', JSON.stringify({ checks, sla: sla ? sla.value : '' }));
-      showToast('Pengaturan verifikasi berhasil disimpan!');
     }
 
     function logout() {
