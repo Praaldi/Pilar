@@ -1,5 +1,5 @@
 [Aturan 1] Entitas reguler dipetakan langsung menjadi tabel.
-user(user_id, first_name, last_name, email, password_hash, role, created_at)
+user(user_id, first_name, last_name, email, password_hash, role, foto_url, created_at)
 FK: -
 
 [Aturan 3] Relasi 1:1 user <-> siswa; FK di tabel anak.

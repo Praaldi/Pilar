@@ -1,3 +1,5 @@
+require('dotenv').config({ quiet: true });
+
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -7,7 +9,7 @@ const profilRoutes = require('./routes/profil');
 const favoritRoutes = require('./routes/favorit');
 const perbandinganRoutes = require('./routes/perbandingan');
 const lembagaDashboardRoutes = require('./routes/lembagaDashboard');
-const adminRoutes = require('./routes/admin'); // <--- TAMBAHAN BARU
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 app.use(cors());
@@ -24,9 +26,21 @@ app.use('/api/profil', profilRoutes);
 app.use('/api/favorit', favoritRoutes);
 app.use('/api/perbandingan', perbandinganRoutes);
 app.use('/api/lembaga-dashboard', lembagaDashboardRoutes);
-app.use('/api/admin', adminRoutes); // <--- TAMBAHAN BARU
+app.use('/api/admin', adminRoutes);
 
-const PORT = 3000;
+// Error handler (termasuk error upload dari multer) agar selalu mengembalikan JSON
+app.use((err, req, res, next) => {
+  if (err && err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).json({ message: 'Ukuran file maksimal 2MB' });
+  }
+  if (err) {
+    console.error('Unhandled error:', err);
+    return res.status(400).json({ message: err.message || 'Terjadi kesalahan pada server' });
+  }
+  next();
+});
+
+const PORT = Number(process.env.PORT || 3000);
 app.listen(PORT, () => {
   console.log(`Server Pilar berjalan di http://localhost:${PORT}`);
 });

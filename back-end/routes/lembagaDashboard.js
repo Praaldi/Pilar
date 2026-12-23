@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { requireAuth, requireRole, requireSelf } = require('../middleware/auth');
+
+router.use(requireAuth, requireRole('lembaga'));
 
 // Helper: ambil lembaga_id dari user_id
 async function getLembagaByUserId(userId) {
@@ -8,12 +11,17 @@ async function getLembagaByUserId(userId) {
   return rows[0] || null;
 }
 
+// Pastikan user_id di body (jika dikirim) sama dengan pemilik token
+function bodyUserMatches(req) {
+  return !req.body.user_id || Number(req.body.user_id) === Number(req.user.user_id);
+}
+
 // ==========================================
 // 1. PROFIL LEMBAGA
 // ==========================================
 
 // GET /api/lembaga-dashboard/profil/:user_id
-router.get('/profil/:user_id', async (req, res) => {
+router.get('/profil/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const { user_id } = req.params;
     const lembaga = await getLembagaByUserId(user_id);
@@ -42,10 +50,15 @@ router.get('/profil/:user_id', async (req, res) => {
 });
 
 // PUT /api/lembaga-dashboard/profil/:user_id
-router.put('/profil/:user_id', async (req, res) => {
+router.put('/profil/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const { user_id } = req.params;
     const { nama_lembaga, kota, kecamatan, alamat_lengkap, no_telepon, email_lembaga, deskripsi } = req.body;
+
+    if (!nama_lembaga || !nama_lembaga.trim()) {
+      return res.status(400).json({ message: 'Nama lembaga tidak boleh kosong' });
+    }
+    const kotaFinal = (kota || '').trim() || 'Belum diisi';
 
     const existing = await getLembagaByUserId(user_id);
     if (existing) {
@@ -54,13 +67,13 @@ router.put('/profil/:user_id', async (req, res) => {
          SET nama_lembaga = ?, kota = ?, kecamatan = ?, alamat_lengkap = ?, 
              no_telepon = ?, email_lembaga = ?, deskripsi = ?
          WHERE user_id = ?`,
-        [nama_lembaga, kota, kecamatan || null, alamat_lengkap || null, no_telepon || null, email_lembaga || null, deskripsi || null, user_id]
+        [nama_lembaga, kotaFinal, kecamatan || null, alamat_lengkap || null, no_telepon || null, email_lembaga || null, deskripsi || null, user_id]
       );
     } else {
       await db.query(
         `INSERT INTO lembaga (user_id, nama_lembaga, kota, kecamatan, alamat_lengkap, no_telepon, email_lembaga, deskripsi)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-        [user_id, nama_lembaga, kota, kecamatan || null, alamat_lengkap || null, no_telepon || null, email_lembaga || null, deskripsi || null]
+        [user_id, nama_lembaga, kotaFinal, kecamatan || null, alamat_lengkap || null, no_telepon || null, email_lembaga || null, deskripsi || null]
       );
     }
 
@@ -87,7 +100,7 @@ router.get('/mapel-master', async (req, res) => {
 });
 
 // GET /api/lembaga-dashboard/mapel/:user_id
-router.get('/mapel/:user_id', async (req, res) => {
+router.get('/mapel/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const lembaga = await getLembagaByUserId(req.params.user_id);
     if (!lembaga) return res.json({ data: [] });
@@ -110,8 +123,15 @@ router.get('/mapel/:user_id', async (req, res) => {
 // POST /api/lembaga-dashboard/mapel
 router.post('/mapel', async (req, res) => {
   try {
-    const { user_id, mapel_id, harga_per_bulan } = req.body;
-    const lembaga = await getLembagaByUserId(user_id);
+    if (!bodyUserMatches(req)) {
+      return res.status(403).json({ message: 'Akses ditolak. Anda tidak boleh mengubah data lembaga lain.' });
+    }
+    const { mapel_id, harga_per_bulan } = req.body;
+    if (!mapel_id) {
+      return res.status(400).json({ message: 'mapel_id wajib dikirim' });
+    }
+
+    const lembaga = await getLembagaByUserId(req.user.user_id);
     if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
 
     await db.query(
@@ -128,7 +148,7 @@ router.post('/mapel', async (req, res) => {
 });
 
 // DELETE /api/lembaga-dashboard/mapel/:user_id/:mapel_id
-router.delete('/mapel/:user_id/:mapel_id', async (req, res) => {
+router.delete('/mapel/:user_id/:mapel_id', requireSelf('user_id'), async (req, res) => {
   try {
     const lembaga = await getLembagaByUserId(req.params.user_id);
     if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
@@ -149,7 +169,7 @@ router.delete('/mapel/:user_id/:mapel_id', async (req, res) => {
 // ==========================================
 
 // GET /api/lembaga-dashboard/promosi/:user_id
-router.get('/promosi/:user_id', async (req, res) => {
+router.get('/promosi/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const lembaga = await getLembagaByUserId(req.params.user_id);
     if (!lembaga) return res.json({ data: [] });
@@ -168,8 +188,15 @@ router.get('/promosi/:user_id', async (req, res) => {
 // POST /api/lembaga-dashboard/promosi
 router.post('/promosi', async (req, res) => {
   try {
-    const { user_id, judul, deskripsi, tanggal_mulai, tanggal_akhir, status } = req.body;
-    const lembaga = await getLembagaByUserId(user_id);
+    if (!bodyUserMatches(req)) {
+      return res.status(403).json({ message: 'Akses ditolak. Anda tidak boleh mengubah data lembaga lain.' });
+    }
+    const { judul, deskripsi, tanggal_mulai, tanggal_akhir, status } = req.body;
+    if (!judul || !tanggal_mulai || !tanggal_akhir) {
+      return res.status(400).json({ message: 'Judul, tanggal mulai, dan tanggal akhir wajib diisi' });
+    }
+
+    const lembaga = await getLembagaByUserId(req.user.user_id);
     if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
 
     await db.query(
@@ -185,7 +212,7 @@ router.post('/promosi', async (req, res) => {
 });
 
 // DELETE /api/lembaga-dashboard/promosi/:user_id/:promosi_id
-router.delete('/promosi/:user_id/:promosi_id', async (req, res) => {
+router.delete('/promosi/:user_id/:promosi_id', requireSelf('user_id'), async (req, res) => {
   try {
     const lembaga = await getLembagaByUserId(req.params.user_id);
     if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });

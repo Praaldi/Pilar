@@ -700,6 +700,7 @@
 
   </main>
 
+  <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script>
     const API_DASHBOARD = 'http://localhost:3000/api/lembaga-dashboard';
@@ -776,7 +777,7 @@
       if (!userId) return;
 
       try {
-        const res = await fetch(`${API_DASHBOARD}/profil/${userId}`);
+        const res = await authFetch(`${API_DASHBOARD}/profil/${userId}`);
         if (!res.ok) return;
         const json = await res.json();
         const data = json.data;
@@ -831,7 +832,7 @@
       }
 
       try {
-        const res = await fetch(`${API_DASHBOARD}/profil/${userId}`, {
+        const res = await authFetch(`${API_DASHBOARD}/profil/${userId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -868,8 +869,8 @@
 
       try {
         const [masterRes, myRes] = await Promise.all([
-          fetch(`${API_DASHBOARD}/mapel-master`),
-          fetch(`${API_DASHBOARD}/mapel/${userId}`)
+          authFetch(`${API_DASHBOARD}/mapel-master`),
+          authFetch(`${API_DASHBOARD}/mapel/${userId}`)
         ]);
         const masterJson = await masterRes.json();
         const myJson = await myRes.json();
@@ -900,7 +901,7 @@
 
       try {
         if (isChecked) {
-          const res = await fetch(`${API_DASHBOARD}/mapel`, {
+          const res = await authFetch(`${API_DASHBOARD}/mapel`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ user_id: userId, mapel_id: mapelId, harga_per_bulan: 0 })
@@ -909,7 +910,7 @@
           LEMBAGA_MAPEL_IDS.add(Number(mapelId));
           showToast('Mata pelajaran ditambahkan ke database');
         } else {
-          const res = await fetch(`${API_DASHBOARD}/mapel/${userId}/${mapelId}`, { method: 'DELETE' });
+          const res = await authFetch(`${API_DASHBOARD}/mapel/${userId}/${mapelId}`, { method: 'DELETE' });
           if (!res.ok) throw new Error('Gagal menghapus mata pelajaran');
           LEMBAGA_MAPEL_IDS.delete(Number(mapelId));
           showToast('Mata pelajaran dihapus dari database', 'info');
@@ -943,7 +944,7 @@
       if (!userId) return;
 
       try {
-        const res = await fetch(`${API_DASHBOARD}/promosi/${userId}`);
+        const res = await authFetch(`${API_DASHBOARD}/promosi/${userId}`);
         const json = await res.json();
         const list = json.data || [];
 
@@ -1011,7 +1012,7 @@
       }
 
       try {
-        const res = await fetch(`${API_DASHBOARD}/promosi`, {
+        const res = await authFetch(`${API_DASHBOARD}/promosi`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ user_id: userId, judul, deskripsi, tanggal_mulai, tanggal_akhir, status })
@@ -1041,7 +1042,7 @@
         async onConfirm() {
           const userId = getCurrentUserId();
           try {
-            const res = await fetch(`${API_DASHBOARD}/promosi/${userId}/${promosiId}`, { method: 'DELETE' });
+            const res = await authFetch(`${API_DASHBOARD}/promosi/${userId}/${promosiId}`, { method: 'DELETE' });
             const result = await res.json();
             if (!res.ok) throw new Error(result.message || 'Gagal menghapus promosi');
             await loadPromosi();
@@ -1145,7 +1146,7 @@
       formData.append('user_id', userId);
 
       try {
-        const res = await fetch('http://localhost:3000/api/profil/foto', {
+        const res = await authFetch('http://localhost:3000/api/profil/foto', {
           method: 'POST',
           body: formData
         });

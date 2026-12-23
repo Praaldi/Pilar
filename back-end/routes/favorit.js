@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { requireAuth, requireSelf } = require('../middleware/auth');
+
+router.use(requireAuth);
 
 // Helper: ambil siswa_id dari user_id (auto-buat baris siswa jika belum ada)
 async function getOrCreateSiswaId(userId) {
@@ -12,7 +15,7 @@ async function getOrCreateSiswaId(userId) {
 }
 
 // GET /api/favorit/:user_id - Ambil daftar bimbel favorit milik siswa
-router.get('/:user_id', async (req, res) => {
+router.get('/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const { user_id } = req.params;
     const siswaId = await getOrCreateSiswaId(user_id);
@@ -38,12 +41,17 @@ router.get('/:user_id', async (req, res) => {
 // POST /api/favorit - Tambah bimbel ke favorit
 router.post('/', async (req, res) => {
   try {
-    const { user_id, lembaga_id } = req.body;
-    if (!user_id || !lembaga_id) {
-      return res.status(400).json({ message: 'user_id dan lembaga_id wajib dikirim' });
+    const { lembaga_id } = req.body;
+    if (!lembaga_id) {
+      return res.status(400).json({ message: 'lembaga_id wajib dikirim' });
     }
 
-    const siswaId = await getOrCreateSiswaId(user_id);
+    // user_id selalu dari token; body user_id (jika ada) harus sama
+    if (req.body.user_id && Number(req.body.user_id) !== Number(req.user.user_id)) {
+      return res.status(403).json({ message: 'Akses ditolak. Anda tidak boleh mengubah data pengguna lain.' });
+    }
+    const userId = req.user.user_id;
+    const siswaId = await getOrCreateSiswaId(userId);
 
     // INSERT IGNORE agar tidak error jika sudah ada (uq_favorit)
     await db.query(
@@ -59,7 +67,7 @@ router.post('/', async (req, res) => {
 });
 
 // DELETE /api/favorit/:user_id/:lembaga_id - Hapus bimbel dari favorit
-router.delete('/:user_id/:lembaga_id', async (req, res) => {
+router.delete('/:user_id/:lembaga_id', requireSelf('user_id'), async (req, res) => {
   try {
     const { user_id, lembaga_id } = req.params;
     const siswaId = await getOrCreateSiswaId(user_id);

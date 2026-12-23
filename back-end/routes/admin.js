@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { requireAuth, requireRole } = require('../middleware/auth');
+
+router.use(requireAuth, requireRole('admin'));
 
 // GET /api/admin/stats - Ringkasan statistik untuk Dashboard Admin
 router.get('/stats', async (req, res) => {
@@ -74,10 +77,13 @@ router.put('/lembaga/:lembaga_id/verifikasi', async (req, res) => {
 
     const verifiedAt = status_verifikasi === 'verified' ? new Date() : null;
 
-    await db.query(
+    const [result] = await db.query(
       'UPDATE lembaga SET status_verifikasi = ?, verified_at = ? WHERE lembaga_id = ?',
       [status_verifikasi, verifiedAt, lembaga_id]
     );
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
+    }
 
     res.json({
       message: `Status lembaga berhasil diubah menjadi ${status_verifikasi}`,
@@ -89,15 +95,33 @@ router.put('/lembaga/:lembaga_id/verifikasi', async (req, res) => {
   }
 });
 
-// DELETE /api/admin/lembaga/:lembaga_id - Hapus lembaga
+// DELETE /api/admin/lembaga/:lembaga_id - Hapus lembaga beserta akun login pemiliknya
 router.delete('/lembaga/:lembaga_id', async (req, res) => {
+  let conn;
   try {
     const { lembaga_id } = req.params;
-    await db.query('DELETE FROM lembaga WHERE lembaga_id = ?', [lembaga_id]);
-    res.json({ message: 'Lembaga berhasil dihapus' });
+
+    const [rows] = await db.query('SELECT user_id FROM lembaga WHERE lembaga_id = ?', [lembaga_id]);
+    if (rows.length === 0) {
+      return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
+    }
+
+    // Menghapus user akan meng-cascade lembaga beserta data turunannya,
+    // sehingga akun login pemilik lembaga tidak tertinggal sebagai akun yatim.
+    conn = await db.getConnection();
+    await conn.beginTransaction();
+    await conn.query('DELETE FROM user WHERE user_id = ?', [rows[0].user_id]);
+    await conn.commit();
+
+    res.json({ message: 'Lembaga dan akun pemiliknya berhasil dihapus' });
   } catch (err) {
+    if (conn) {
+      try { await conn.rollback(); } catch (_) { /* ignore */ }
+    }
     console.error(err);
     res.status(500).json({ message: 'Gagal menghapus lembaga' });
+  } finally {
+    if (conn) conn.release();
   }
 });
 
@@ -105,7 +129,9 @@ router.delete('/lembaga/:lembaga_id', async (req, res) => {
 router.get('/users', async (req, res) => {
   try {
     const [rows] = await db.query(
-      'SELECT user_id, nama, email, role, created_at FROM user ORDER BY user_id DESC'
+      `SELECT user_id, CONCAT(first_name, ' ', last_name) AS nama, email, role, created_at
+       FROM user
+       ORDER BY user_id DESC`
     );
     res.json({ data: rows, total: rows.length });
   } catch (err) {
@@ -118,6 +144,15 @@ router.get('/users', async (req, res) => {
 router.delete('/users/:user_id', async (req, res) => {
   try {
     const { user_id } = req.params;
+
+    const [rows] = await db.query('SELECT role FROM user WHERE user_id = ?', [user_id]);
+    if (rows.length === 0) {
+      return res.status(404).json({ message: 'Pengguna tidak ditemukan' });
+    }
+    if (rows[0].role === 'admin') {
+      return res.status(400).json({ message: 'Akun admin tidak dapat dihapus' });
+    }
+
     await db.query('DELETE FROM user WHERE user_id = ?', [user_id]);
     res.json({ message: 'Pengguna berhasil dihapus' });
   } catch (err) {

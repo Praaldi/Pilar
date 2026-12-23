@@ -3,7 +3,10 @@ const router = express.Router();
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const db = require('../config/db'); 
+const db = require('../config/db');
+const { requireAuth, requireSelf } = require('../middleware/auth');
+
+router.use(requireAuth);
 
 const uploadDir = path.join(__dirname, '..', 'uploads');
 if (!fs.existsSync(uploadDir)) {
@@ -33,18 +36,18 @@ const upload = multer({
 // POST /api/profil/foto
 router.post('/foto', upload.single('foto'), async (req, res) => {
   try {
-    const { user_id } = req.body;
     if (!req.file) {
       return res.status(400).json({ message: 'File foto wajib diunggah' });
     }
-    if (!user_id) {
-      return res.status(400).json({ message: 'user_id wajib dikirim' });
-    }
 
+    // user_id selalu diambil dari token login, bukan dari body
+    const userId = req.user.user_id;
     const fotoUrl = `/uploads/${req.file.filename}`;
 
-    // Update foto_url di tabel user
-    await db.query('UPDATE user SET foto_url = ? WHERE user_id = ?', [fotoUrl, user_id]);
+    const [result] = await db.query('UPDATE user SET foto_url = ? WHERE user_id = ?', [fotoUrl, userId]);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Pengguna tidak ditemukan' });
+    }
 
     res.json({
       message: 'Foto profil berhasil diperbarui',
@@ -52,12 +55,15 @@ router.post('/foto', upload.single('foto'), async (req, res) => {
     });
   } catch (err) {
     console.error(err);
+    if (err.code === 'ER_BAD_FIELD_ERROR') {
+      return res.status(500).json({ message: 'Kolom foto_url belum ada di database. Jalankan migrasi terlebih dahulu.' });
+    }
     res.status(500).json({ message: 'Gagal menyimpan foto profil' });
   }
 });
 
 // GET /api/profil/siswa/:user_id - Ambil data profil siswa
-router.get('/siswa/:user_id', async (req, res) => {
+router.get('/siswa/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const { user_id } = req.params;
     const [rows] = await db.query(
@@ -80,15 +86,27 @@ router.get('/siswa/:user_id', async (req, res) => {
     });
   } catch (err) {
     console.error(err);
+    if (err.code === 'ER_BAD_FIELD_ERROR') {
+      return res.status(500).json({ message: 'Kolom foto_url belum ada di database. Jalankan migrasi terlebih dahulu.' });
+    }
     res.status(500).json({ message: 'Gagal mengambil data profil siswa' });
   }
 });
 
 // PUT /api/profil/siswa/:user_id - Update data profil siswa
-router.put('/siswa/:user_id', async (req, res) => {
+router.put('/siswa/:user_id', requireSelf('user_id'), async (req, res) => {
+  let conn;
   try {
     const { user_id } = req.params;
     const { nama, no_telepon, kota, jenjang } = req.body;
+
+    const [users] = await db.query('SELECT user_id FROM user WHERE user_id = ?', [user_id]);
+    if (users.length === 0) {
+      return res.status(404).json({ message: 'Pengguna tidak ditemukan' });
+    }
+
+    conn = await db.getConnection();
+    await conn.beginTransaction();
 
     // 1. Pisahkan nama menjadi first_name & last_name lalu update tabel user
     if (nama) {
@@ -96,36 +114,41 @@ router.put('/siswa/:user_id', async (req, res) => {
       const firstName = parts[0] || '';
       const lastName = parts.slice(1).join(' ') || '';
 
-      await db.query(
+      await conn.query(
         'UPDATE user SET first_name = ?, last_name = ? WHERE user_id = ?',
         [firstName, lastName, user_id]
       );
     }
 
     // 2. Cek apakah baris siswa sudah ada untuk user_id ini
-    const [existing] = await db.query('SELECT siswa_id FROM siswa WHERE user_id = ?', [user_id]);
+    const [existing] = await conn.query('SELECT siswa_id FROM siswa WHERE user_id = ?', [user_id]);
 
     if (existing.length > 0) {
-      // Update data yang sudah ada
-      await db.query(
+      await conn.query(
         'UPDATE siswa SET no_telepon = ?, kota = ?, jenjang = ? WHERE user_id = ?',
         [no_telepon || null, kota || null, jenjang || null, user_id]
       );
     } else {
-      // Insert baru jika belum ada baris di tabel siswa
-      await db.query(
+      await conn.query(
         'INSERT INTO siswa (user_id, no_telepon, kota, jenjang) VALUES (?, ?, ?, ?)',
         [user_id, no_telepon || null, kota || null, jenjang || null]
       );
     }
+
+    await conn.commit();
 
     res.json({
       message: 'Profil siswa berhasil diperbarui',
       data: { user_id, nama, no_telepon, kota, jenjang }
     });
   } catch (err) {
+    if (conn) {
+      try { await conn.rollback(); } catch (_) { /* ignore */ }
+    }
     console.error(err);
     res.status(500).json({ message: 'Gagal memperbarui profil siswa' });
+  } finally {
+    if (conn) conn.release();
   }
 });
 

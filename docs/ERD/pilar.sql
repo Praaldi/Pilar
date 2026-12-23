@@ -31,6 +31,7 @@ CREATE TABLE user (
     email        VARCHAR(100)    NOT NULL,
     password_hash VARCHAR(255)   NOT NULL,
     role         ENUM('siswa','lembaga','admin') NOT NULL,
+    foto_url     VARCHAR(255),
     created_at   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT pk_user   PRIMARY KEY (user_id),
     CONSTRAINT uq_user_email UNIQUE (email)

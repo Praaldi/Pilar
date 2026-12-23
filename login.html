@@ -305,28 +305,31 @@
         });
         const data = await res.json();
 
-        if (!res.ok) throw new Error(data.message || 'Login demo gagal');
+        if (!res.ok || !data.token) throw new Error(data.message || 'Login demo gagal');
 
-        const user = data.user || data;
+        const user = data.user || {};
+        localStorage.setItem('pilar_token', data.token);
         localStorage.setItem('pilar_session', JSON.stringify({
           user_id:  user.user_id || user.id,
+          id:       user.user_id || user.id,
           email:    user.email || t.email,
-          name:     user.name || user.nama || t.name,
+          name:     [user.first_name, user.last_name].filter(Boolean).join(' ') || t.name,
           role:     user.role || role,
           foto_url: user.foto_url || null,
           loggedIn: true
         }));
+        window.location.href = t.dest;
       } catch (err) {
-        console.warn('Login API gagal, pakai sesi demo lokal:', err.message);
-        localStorage.setItem('pilar_session', JSON.stringify({
-          email: t.email,
-          name:  t.name,
-          role:  role,
-          loggedIn: true
-        }));
+        console.warn('Login API gagal:', err.message);
+        document.querySelectorAll('.demo-quick-btn').forEach(function(b) {
+          b.classList.remove('is-loading', 'is-active');
+        });
+        showAlert(
+          'loginAlert',
+          'Login demo gagal. Pastikan back-end menyala dan akun demo sudah dibuat (npm run seed:demo).',
+          'error'
+        );
       }
-
-      window.location.href = t.dest;
     }
   </script>
 </body>

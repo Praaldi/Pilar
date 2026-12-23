@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { requireAuth, requireSelf } = require('../middleware/auth');
+
+router.use(requireAuth);
 
 // Helper: ambil siswa_id dari user_id (auto-buat baris siswa jika belum ada)
 async function getOrCreateSiswaId(userId) {
@@ -24,7 +27,7 @@ async function getOrCreatePerbandinganId(siswaId) {
 }
 
 // GET /api/perbandingan/:user_id - Ambil daftar bimbel yang sedang dibandingkan
-router.get('/:user_id', async (req, res) => {
+router.get('/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const { user_id } = req.params;
     const siswaId = await getOrCreateSiswaId(user_id);
@@ -51,12 +54,16 @@ router.get('/:user_id', async (req, res) => {
 // POST /api/perbandingan - Tambah bimbel ke daftar perbandingan (maks 5)
 router.post('/', async (req, res) => {
   try {
-    const { user_id, lembaga_id } = req.body;
-    if (!user_id || !lembaga_id) {
-      return res.status(400).json({ message: 'user_id dan lembaga_id wajib dikirim' });
+    const { lembaga_id } = req.body;
+    if (!lembaga_id) {
+      return res.status(400).json({ message: 'lembaga_id wajib dikirim' });
     }
 
-    const siswaId = await getOrCreateSiswaId(user_id);
+    if (req.body.user_id && Number(req.body.user_id) !== Number(req.user.user_id)) {
+      return res.status(403).json({ message: 'Akses ditolak. Anda tidak boleh mengubah data pengguna lain.' });
+    }
+    const userId = req.user.user_id;
+    const siswaId = await getOrCreateSiswaId(userId);
     const perbandinganId = await getOrCreatePerbandinganId(siswaId);
 
     // Cek jumlah maksimal 5 bimbel
@@ -69,7 +76,7 @@ router.post('/', async (req, res) => {
       [perbandinganId, lembaga_id]
     );
 
-    if (existsRows.length === 0 && countRows[0].total >= 5) {
+    if (existsRows.length === 0 && Number(countRows[0].total) >= 5) {
       return res.status(400).json({ message: 'Maksimal 5 bimbel dapat dibandingkan' });
     }
 
@@ -86,7 +93,7 @@ router.post('/', async (req, res) => {
 });
 
 // DELETE /api/perbandingan/:user_id/:lembaga_id - Hapus bimbel dari perbandingan
-router.delete('/:user_id/:lembaga_id', async (req, res) => {
+router.delete('/:user_id/:lembaga_id', requireSelf('user_id'), async (req, res) => {
   try {
     const { user_id, lembaga_id } = req.params;
     const siswaId = await getOrCreateSiswaId(user_id);
