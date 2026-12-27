@@ -1,0 +1,8 @@
+{
+  "name": "pilar",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm ci --prefix back-end",
+    "start": "node back-end/server.js"
+  }
+}

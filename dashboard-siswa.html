@@ -643,10 +643,10 @@
   <script src="js/ui.js"></script>
   <script>
     // === API ENDPOINTS ===
-    const API_LEMBAGA = 'http://localhost:3000/api/lembaga';
-    const API_PROFIL_SISWA = 'http://localhost:3000/api/profil/siswa';
-    const API_FAVORIT = 'http://localhost:3000/api/favorit';
-    const API_PERBANDINGAN = 'http://localhost:3000/api/perbandingan';
+    const API_LEMBAGA = '/api/lembaga';
+    const API_PROFIL_SISWA = '/api/profil/siswa';
+    const API_FAVORIT = '/api/favorit';
+    const API_PERBANDINGAN = '/api/perbandingan';
 
     let DB_LEMBAGA = [];
     let DB_FAVORIT = [];
@@ -688,7 +688,7 @@
 
       // Tampilkan foto profil dari server jika user sudah pernah upload
       if (session.foto_url) {
-        const fullUrl = `http://localhost:3000${session.foto_url}`;
+        const fullUrl = `${session.foto_url}`;
         const imgHtml = `<img src="${fullUrl}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
         const bigAvatar = document.querySelector('.profile-avatar-big');
         const sidebarAvatar = document.querySelector('.sidebar-user .user-avatar');
@@ -1162,7 +1162,7 @@
       formData.append('user_id', userId);
 
       try {
-        const res = await authFetch('http://localhost:3000/api/profil/foto', {
+        const res = await authFetch('/api/profil/foto', {
           method: 'POST',
           body: formData
         });
@@ -1172,7 +1172,7 @@
         session.foto_url = data.foto_url;
         localStorage.setItem('pilar_session', JSON.stringify(session));
 
-        const fullUrl = `http://localhost:3000${data.foto_url}`;
+        const fullUrl = `${data.foto_url}`;
         const imgHtml = `<img src="${fullUrl}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
         document.querySelector('.profile-avatar-big').innerHTML = imgHtml;
         const sidebarAvatar = document.querySelector('.sidebar-user .user-avatar');

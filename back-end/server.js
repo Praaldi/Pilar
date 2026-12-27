@@ -16,6 +16,17 @@ app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// Sajikan front-end (hanya folder/file publik, bukan back-end atau docs)
+const root = path.join(__dirname, '..');
+for (const dir of ['css', 'js', 'media']) {
+  app.use(`/${dir}`, express.static(path.join(root, dir)));
+}
+const pages = ['index', 'login', 'register', 'demo', 'dashboard-siswa', 'dashboard-lembaga', 'dashboard-admin'];
+app.get('/', (req, res) => res.sendFile(path.join(root, 'index.html')));
+for (const page of pages) {
+  app.get(`/${page}.html`, (req, res) => res.sendFile(path.join(root, `${page}.html`)));
+}
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Back-end Pilar aktif!' });
 });
