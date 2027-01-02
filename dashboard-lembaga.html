@@ -220,6 +220,18 @@
     .badge.active-b { background-color: var(--primary-lighter); color: var(--primary-dark); }
     .badge.expired { background-color: #FEE2E2; color: #991B1B; }
     .badge.draft { background-color: var(--gray-100); color: var(--gray-600); }
+    .badge.pay-paid { background-color: #D1FAE5; color: #065F46; }
+    .badge.pay-pending { background-color: #FEF3C7; color: #92400E; }
+    .badge.pay-unpaid { background-color: #E5E7EB; color: #374151; }
+    .badge.pay-rejected { background-color: #FEE2E2; color: #991B1B; }
+    .promo-biaya-box {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 14px; margin-bottom: 16px;
+      background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px;
+      font-size: 13px; color: #78350F; line-height: 1.5;
+    }
+    .promo-biaya-box strong { color: #92400E; }
+    .promo-pay-note { font-size: 12px; color: var(--gray-500); margin-top: 10px; line-height: 1.5; }
 
     .chart-placeholder {
       height: 160px; background-color: var(--gray-50);
@@ -546,13 +558,20 @@
       </div>
 
       <div class="card" id="promoForm" style="display:none;margin-bottom:20px;">
-        <div class="card-title" style="margin-bottom:16px;"><span class="icon" data-icon="notebook-pen"></span> Buat Promosi Baru</div>
+        <div class="card-title" id="promoFormTitle" style="margin-bottom:16px;"><span class="icon" data-icon="notebook-pen"></span> Buat Promosi Baru</div>
+        <div class="promo-biaya-box">
+          <span class="icon" data-icon="tag" style="font-size:18px;flex-shrink:0;"></span>
+          <div>
+            <strong>Biaya pembuatan promosi: Rp 100.000</strong> per promosi baru.<br>
+            Setelah disimpan, lakukan transfer Rp 100.000 lalu unggah bukti pembayaran. Promosi baru tampil ke siswa setelah admin mengonfirmasi pembayaran.
+          </div>
+        </div>
         <div class="form-grid-2 form-mb">
           <div>
             <div class="form-label">Judul Promosi <span style="color:var(--error);">*</span></div>
             <input class="form-input" type="text" id="promoTitle" placeholder="Contoh: Diskon 20% untuk Siswa Baru">
           </div>
-          <div>
+          <div id="promoStatusWrap">
             <div class="form-label">Status</div>
             <select class="form-input" id="promoStatus">
               <option value="aktif">Aktif</option>
@@ -560,23 +579,29 @@
               <option value="berakhir">Berakhir</option>
             </select>
           </div>
+          <div id="promoStatusLocked" style="display:none;">
+            <div class="form-label">Status</div>
+            <div class="form-input" style="background:var(--gray-50);color:var(--gray-500);">Draft (menunggu pembayaran)</div>
+          </div>
         </div>
+        <div class="promo-pay-note" id="promoPayNote" style="display:none;margin-top:-8px;margin-bottom:14px;"></div>
         <div class="form-grid-2 form-mb">
           <div>
             <div class="form-label">Tanggal Mulai <span style="color:var(--error);">*</span></div>
-            <input class="form-input" type="date" id="promoStart">
+            <input class="form-input" type="date" id="promoStart" onchange="onPromoStartChange()">
           </div>
           <div>
             <div class="form-label">Tanggal Berakhir <span style="color:var(--error);">*</span></div>
             <input class="form-input" type="date" id="promoEnd">
           </div>
         </div>
+        <div class="promo-pay-note" style="margin-top:-8px;margin-bottom:14px;">Masa berlaku promosi maksimal 7 hari (tanggal berakhir paling lambat 6 hari setelah tanggal mulai).</div>
         <div class="form-mb">
           <div class="form-label">Deskripsi Promosi</div>
           <textarea class="form-input" rows="3" id="promoDesc" placeholder="Jelaskan detail promosi Anda..."></textarea>
         </div>
         <div style="display:flex;gap:10px;">
-          <button class="save-btn" onclick="submitPromo()">Simpan Promosi</button>
+          <button class="save-btn" id="promoSubmitBtn" onclick="submitPromo()">Simpan Promosi</button>
           <button onclick="hidePromoForm()" style="padding:10px 20px;background-color:var(--gray-100);color:var(--gray-700);border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Batal</button>
         </div>
       </div>
@@ -590,11 +615,12 @@
               <th>Deskripsi</th>
               <th>Periode</th>
               <th>Status</th>
+              <th>Pembayaran</th>
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="promoTableBody">
-            <tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data promosi...</td></tr>
+            <tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data promosi...</td></tr>
           </tbody>
         </table>
       </div>
@@ -674,6 +700,21 @@
     </div>
 
   </main>
+
+  <div class="pilar-modal-overlay" id="promoPaymentModal">
+    <div class="pilar-modal" role="dialog" aria-modal="true" aria-labelledby="promoPaymentTitle">
+      <div class="pilar-modal-title" id="promoPaymentTitle">Pembayaran Promosi</div>
+      <div class="pilar-modal-body" id="promoPaymentBody"></div>
+      <div style="margin-bottom:16px;">
+        <div class="form-label">Unggah Bukti Pembayaran (JPG/PNG/WEBP, maks 5MB)</div>
+        <input class="form-input" type="file" id="promoBuktiInput" accept="image/jpeg,image/png,image/webp">
+      </div>
+      <div class="pilar-modal-actions">
+        <button type="button" class="pilar-modal-btn cancel" onclick="tutupModalPembayaran()">Batal</button>
+        <button type="button" class="pilar-modal-btn primary" id="promoBuktiSubmitBtn" onclick="uploadBuktiBayar()">Unggah Bukti</button>
+      </div>
+    </div>
+  </div>
 
   <script src="js/icons.js"></script>
   <script src="js/api.js"></script>
@@ -902,7 +943,14 @@
       }
     }
 
-    // === 3. PROMOSI (tabel promosi) ===
+    // === 3. PROMOSI (tabel promosi + pembayaran) ===
+    let PROMOSI_LIST = [];
+    let PROMO_EDIT_ID = null;
+    let PROMO_SUBMITTING = false;
+    let PROMO_INFO_PEMBAYARAN = null;
+    let PROMO_PAY_ID = null;
+    let PROMO_UPLOADING = false;
+
     function formatTanggal(value) {
       if (!value) return '-';
       const dateStr = String(value).slice(0, 10);
@@ -911,26 +959,111 @@
       return `${Number(parts[2])} ${BULAN[Number(parts[1]) - 1] || parts[1]} ${parts[0]}`;
     }
 
-    function promoBadge(status) {
+    function todayDateString() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    const PROMO_MAKS_HARI = 7;
+
+    function addDaysDateString(dateStr, days) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || '')) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + days));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function promoDateDiffDays(start, end) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(start || '') || !/^\d{4}-\d{2}-\d{2}$/.test(end || '')) return null;
+      return Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86400000);
+    }
+
+    function syncPromoEndConstraint(options) {
+      const opts = options || {};
+      const startEl = document.getElementById('promoStart');
+      const endEl = document.getElementById('promoEnd');
+      if (!startEl || !endEl) return;
+
+      const start = startEl.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(start || '')) {
+        endEl.removeAttribute('min');
+        endEl.removeAttribute('max');
+        return;
+      }
+
+      const maxEnd = addDaysDateString(start, PROMO_MAKS_HARI - 1);
+      endEl.min = start;
+      endEl.max = maxEnd;
+
+      if (opts.autoFill && !endEl.value) {
+        endEl.value = maxEnd;
+      }
+      if (opts.clamp && endEl.value) {
+        if (endEl.value < start) endEl.value = start;
+        else if (endEl.value > maxEnd) endEl.value = maxEnd;
+      }
+    }
+
+    function onPromoStartChange() {
+      syncPromoEndConstraint({ autoFill: true, clamp: true });
+    }
+
+    function promoEffectiveStatus(promo) {
+      const status = promo && promo.status;
+      if (status === 'aktif' && promo.tanggal_akhir && String(promo.tanggal_akhir).slice(0, 10) < todayDateString()) {
+        return 'berakhir';
+      }
+      return status;
+    }
+
+    function promoBadge(promo) {
+      const status = typeof promo === 'string' ? promo : promoEffectiveStatus(promo);
       if (status === 'aktif') return '<span class="badge active-b">Aktif</span>';
       if (status === 'berakhir') return '<span class="badge expired">Berakhir</span>';
       return '<span class="badge draft">Draft</span>';
+    }
+
+    function formatRupiah(nilai) {
+      const n = Number(nilai) || 0;
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function paymentBadge(promo) {
+      const status = promo && promo.pembayaran_status;
+      if (status === 'lunas') return '<span class="badge pay-paid">Lunas</span>';
+      if (status === 'ditolak') return '<span class="badge pay-rejected">Ditolak</span>';
+      if (promo && promo.bukti_url) return '<span class="badge pay-pending">Menunggu Konfirmasi</span>';
+      return '<span class="badge pay-unpaid">Belum Bayar</span>';
+    }
+
+    async function parsePromoJson(res) {
+      const text = await res.text();
+      try {
+        return text ? JSON.parse(text) : {};
+      } catch (_) {
+        throw new Error(`Respons server tidak valid (HTTP ${res.status}). Pastikan server back-end sudah di-restart.`);
+      }
     }
 
     async function loadPromosi() {
       const userId = getCurrentUserId();
       if (!userId) return;
 
+      const berandaList = document.getElementById('berandaPromoList');
+      const tbody = document.getElementById('promoTableBody');
+
       try {
         const res = await authFetch(`${API_DASHBOARD}/promosi/${userId}`);
-        const json = await res.json();
-        const list = json.data || [];
+        const json = await parsePromoJson(res);
+        if (!res.ok) throw new Error(json.message || 'Gagal memuat daftar promosi');
+        const list = Array.isArray(json.data) ? json.data : [];
+        PROMOSI_LIST = list;
+        PROMO_INFO_PEMBAYARAN = json.info_pembayaran || null;
 
         document.getElementById('statPromosi').textContent = list.length;
         document.getElementById('statPromosi2').textContent = list.length;
 
         // 1. Render di Beranda
-        const berandaList = document.getElementById('berandaPromoList');
         if (!list.length) {
           berandaList.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Belum ada promosi. Klik <strong>Kelola</strong> untuk membuat promosi baru.</div>';
         } else {
@@ -941,42 +1074,127 @@
                 <div class="promo-title">${escapeHtml(p.judul)}</div>
                 <div class="promo-meta">Berlaku: ${formatTanggal(p.tanggal_mulai)} – ${formatTanggal(p.tanggal_akhir)}</div>
               </div>
-              <div class="promo-status">${promoBadge(p.status)}</div>
+              <div class="promo-status">${promoBadge(p)}</div>
             </div>
           `).join('');
         }
 
         // 2. Render di Tabel Kelola Promosi
-        const tbody = document.getElementById('promoTableBody');
         if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:20px;">Belum ada promosi di database.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:20px;">Belum ada promosi di database.</td></tr>';
         } else {
           tbody.innerHTML = list.map(p => {
-            const safeTitle = escapeHtml(p.judul).replace(/'/g, "\\'");
+            const isLunas = p.pembayaran_status === 'lunas';
+            const proofLink = p.bukti_url
+              ? `<a href="${escapeHtml(p.bukti_url)}" target="_blank" rel="noopener" style="font-size:11px;color:var(--primary);font-weight:600;text-decoration:underline;display:inline-block;margin-top:4px;">Lihat Bukti</a>`
+              : '';
+            const rejectNote = p.pembayaran_status === 'ditolak' && p.catatan_admin
+              ? `<div style="font-size:11px;color:#991B1B;margin-top:4px;max-width:220px;">Alasan: ${escapeHtml(p.catatan_admin)}</div>`
+              : '';
+            const payAction = isLunas
+              ? ''
+              : `<button type="button" onclick="bukaModalPembayaran(${Number(p.promosi_id)})" style="font-size:12px;color:#92400E;cursor:pointer;border:none;background:none;font-weight:600;margin-right:8px;">${icon('arrow-up')} ${p.bukti_url ? 'Ganti Bukti' : 'Upload Bukti'}</button>`;
             return `<tr>
               <td><strong>${escapeHtml(p.judul)}</strong></td>
               <td>${escapeHtml(p.deskripsi || '-')}</td>
               <td>${formatTanggal(p.tanggal_mulai)} – ${formatTanggal(p.tanggal_akhir)}</td>
-              <td>${promoBadge(p.status)}</td>
-              <td><button onclick="deletePromo(${p.promosi_id}, '${safeTitle}')" style="font-size:12px;color:var(--error);cursor:pointer;border:none;background:none;font-weight:600;">${icon('trash')} Hapus</button></td>
+              <td>${promoBadge(p)}</td>
+              <td>${paymentBadge(p)}${proofLink}${rejectNote}</td>
+              <td style="white-space:nowrap;">
+                ${payAction}
+                <button type="button" onclick="editPromo(${Number(p.promosi_id)})" style="font-size:12px;color:var(--primary);cursor:pointer;border:none;background:none;font-weight:600;margin-right:8px;">${icon('pencil')} Edit</button>
+                <button type="button" onclick="deletePromo(${Number(p.promosi_id)})" style="font-size:12px;color:var(--error);cursor:pointer;border:none;background:none;font-weight:600;">${icon('trash')} Hapus</button>
+              </td>
             </tr>`;
           }).join('');
         }
       } catch (err) {
         console.error('Gagal memuat promosi:', err);
+        const errMsg = escapeHtml(err.message || 'Gagal memuat promosi');
+        if (berandaList) berandaList.innerHTML = `<div style="text-align:center;padding:20px;color:var(--error);font-size:13px;">${errMsg}</div>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--error);padding:20px;">${errMsg}</td></tr>`;
       }
     }
 
+    function setPromoStatusMode(unlocked, note) {
+      document.getElementById('promoStatusWrap').style.display = unlocked ? '' : 'none';
+      document.getElementById('promoStatusLocked').style.display = unlocked ? 'none' : '';
+      document.getElementById('promoStatus').disabled = !unlocked;
+      const noteEl = document.getElementById('promoPayNote');
+      if (note) {
+        noteEl.innerHTML = note;
+        noteEl.style.display = '';
+      } else {
+        noteEl.style.display = 'none';
+        noteEl.innerHTML = '';
+      }
+    }
+
+    function resetPromoForm() {
+      PROMO_EDIT_ID = null;
+      document.getElementById('promoTitle').value = '';
+      document.getElementById('promoStart').value = '';
+      document.getElementById('promoEnd').value = '';
+      syncPromoEndConstraint({ autoFill: false, clamp: false });
+      document.getElementById('promoDesc').value = '';
+      document.getElementById('promoStatus').value = 'draft';
+      document.getElementById('promoFormTitle').innerHTML = `<span class="icon" data-icon="notebook-pen"></span> Buat Promosi Baru`;
+      document.getElementById('promoSubmitBtn').textContent = 'Simpan & Lanjut Bayar';
+      setPromoStatusMode(false, 'Promosi baru disimpan sebagai <strong>Draft</strong> dan baru aktif setelah pembayaran Rp 100.000 dikonfirmasi admin.');
+    }
+
     function showPromoForm() {
+      resetPromoForm();
       const form = document.getElementById('promoForm');
       form.style.display = 'block';
       form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       document.getElementById('promoTitle').focus();
     }
 
-    function hidePromoForm() { document.getElementById('promoForm').style.display = 'none'; }
+    function editPromo(promosiId) {
+      const promo = PROMOSI_LIST.find(p => Number(p.promosi_id) === Number(promosiId));
+      if (!promo) {
+        showToast('Promosi tidak ditemukan. Muat ulang halaman.', 'error');
+        return;
+      }
+      PROMO_EDIT_ID = Number(promo.promosi_id);
+      document.getElementById('promoTitle').value = promo.judul || '';
+      document.getElementById('promoDesc').value = promo.deskripsi || '';
+      document.getElementById('promoStart').value = String(promo.tanggal_mulai || '').slice(0, 10);
+      document.getElementById('promoEnd').value = String(promo.tanggal_akhir || '').slice(0, 10);
+      syncPromoEndConstraint({ autoFill: false, clamp: false });
+      const lunas = promo.pembayaran_status === 'lunas';
+
+      if (lunas) {
+        document.getElementById('promoStatus').value = promo.status || 'draft';
+        setPromoStatusMode(true, null);
+      } else {
+        document.getElementById('promoStatus').value = 'draft';
+        let note = 'Status terkunci sebagai <strong>Draft</strong> karena pembayaran belum dikonfirmasi admin.';
+        if (promo.pembayaran_status === 'ditolak') {
+          note = 'Pembayaran ditolak' + (promo.catatan_admin ? `: <em>${escapeHtml(promo.catatan_admin)}</em>` : '') + '. Unggah ulang bukti pembayaran agar dapat dikonfirmasi.';
+        } else if (promo.bukti_url) {
+          note = 'Bukti pembayaran sedang menunggu konfirmasi admin.';
+        }
+        setPromoStatusMode(false, note);
+      }
+
+      document.getElementById('promoFormTitle').innerHTML = `<span class="icon" data-icon="notebook-pen"></span> Edit Promosi`;
+      document.getElementById('promoSubmitBtn').textContent = 'Perbarui Promosi';
+
+      const form = document.getElementById('promoForm');
+      form.style.display = 'block';
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('promoTitle').focus();
+    }
+
+    function hidePromoForm() {
+      document.getElementById('promoForm').style.display = 'none';
+      resetPromoForm();
+    }
 
     async function submitPromo() {
+      if (PROMO_SUBMITTING) return;
       const userId = getCurrentUserId();
       const judul = document.getElementById('promoTitle').value.trim();
       const deskripsi = document.getElementById('promoDesc').value.trim();
@@ -988,49 +1206,198 @@
         showToast('Judul, tanggal mulai, dan tanggal berakhir wajib diisi', 'error');
         return;
       }
+      if (tanggal_akhir < tanggal_mulai) {
+        showToast('Tanggal berakhir tidak boleh lebih awal dari tanggal mulai', 'error');
+        document.getElementById('promoEnd').focus();
+        return;
+      }
+      const selisihHari = promoDateDiffDays(tanggal_mulai, tanggal_akhir);
+      if (selisihHari !== null && selisihHari > PROMO_MAKS_HARI - 1) {
+        showToast(`Masa berlaku promosi maksimal ${PROMO_MAKS_HARI} hari`, 'error');
+        document.getElementById('promoEnd').focus();
+        return;
+      }
+
+      const btn = document.getElementById('promoSubmitBtn');
+      const originalText = btn.textContent;
+      PROMO_SUBMITTING = true;
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const isEdit = PROMO_EDIT_ID !== null;
+      const url = isEdit
+        ? `${API_DASHBOARD}/promosi/${userId}/${PROMO_EDIT_ID}`
+        : `${API_DASHBOARD}/promosi`;
 
       try {
-        const res = await authFetch(`${API_DASHBOARD}/promosi`, {
-          method: 'POST',
+        const res = await authFetch(url, {
+          method: isEdit ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ user_id: userId, judul, deskripsi, tanggal_mulai, tanggal_akhir, status })
         });
-        const result = await res.json();
-        if (!res.ok) throw new Error(result.message || 'Gagal menambahkan promosi');
+        const result = await parsePromoJson(res);
+        if (!res.ok) throw new Error(result.message || (isEdit ? 'Gagal memperbarui promosi' : 'Gagal menambahkan promosi'));
 
-        document.getElementById('promoTitle').value = '';
-        document.getElementById('promoStart').value = '';
-        document.getElementById('promoEnd').value = '';
-        document.getElementById('promoDesc').value = '';
+        const createdId = !isEdit && result.data ? result.data.promosi_id : null;
         hidePromoForm();
         await loadPromosi();
-        showToast('Promosi berhasil disimpan ke database!');
+        if (isEdit) {
+          showToast('Promosi berhasil diperbarui!');
+        } else {
+          showToast(result.message || 'Promosi berhasil dibuat. Silakan lakukan pembayaran.');
+          if (createdId) bukaModalPembayaran(createdId);
+        }
       } catch (err) {
         console.error('Error simpan promosi:', err);
         showToast(err.message, 'error');
+      } finally {
+        PROMO_SUBMITTING = false;
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
     }
 
-    function deletePromo(promosiId, title) {
+    function deletePromo(promosiId) {
+      const promo = PROMOSI_LIST.find(p => Number(p.promosi_id) === Number(promosiId));
+      const title = promo ? promo.judul : 'ini';
       openDialog({
         title: 'Hapus Promosi',
         message: `Hapus promosi "${title}" secara permanen dari database?`,
         confirmText: 'Ya, Hapus',
         confirmClass: 'danger',
-        async onConfirm() {
-          const userId = getCurrentUserId();
-          try {
-            const res = await authFetch(`${API_DASHBOARD}/promosi/${userId}/${promosiId}`, { method: 'DELETE' });
-            const result = await res.json();
-            if (!res.ok) throw new Error(result.message || 'Gagal menghapus promosi');
-            await loadPromosi();
-            showToast(`Promosi "${title}" berhasil dihapus!`);
-          } catch (err) {
-            console.error('Error hapus promosi:', err);
-            showToast(err.message, 'error');
-          }
+        onConfirm({ close }) {
+          (async () => {
+            const userId = getCurrentUserId();
+            if (!userId) {
+              showToast('Sesi tidak valid. Silakan login ulang.', 'error');
+              return;
+            }
+            try {
+              const res = await authFetch(`${API_DASHBOARD}/promosi/${userId}/${promosiId}`, { method: 'DELETE' });
+              const result = await parsePromoJson(res);
+              if (!res.ok) throw new Error(result.message || 'Gagal menghapus promosi');
+              close();
+              if (PROMO_EDIT_ID === Number(promosiId)) hidePromoForm();
+              await loadPromosi();
+              showToast(`Promosi "${title}" berhasil dihapus!`);
+            } catch (err) {
+              console.error('Error hapus promosi:', err);
+              showToast(err.message, 'error');
+            }
+          })();
+          return false;
         }
       });
+    }
+
+    function bukaModalPembayaran(promosiId) {
+      const promo = PROMOSI_LIST.find(p => Number(p.promosi_id) === Number(promosiId));
+      if (!promo) {
+        showToast('Promosi tidak ditemukan. Muat ulang halaman.', 'error');
+        return;
+      }
+      if (promo.pembayaran_status === 'lunas') {
+        showToast('Pembayaran promosi ini sudah lunas.', 'info');
+        return;
+      }
+      PROMO_PAY_ID = Number(promosiId);
+      const info = PROMO_INFO_PEMBAYARAN || {
+        biaya: 100000,
+        bank: 'BCA',
+        nomor_rekening: '1234567890',
+        atas_nama: 'PILAR',
+        catatan: 'Transfer tepat Rp 100.000, lalu unggah bukti pembayaran.'
+      };
+
+      const ditolakNote = promo.pembayaran_status === 'ditolak'
+        ? `<div style="padding:10px 12px;background:#FEE2E2;border:1px solid #FECACA;border-radius:8px;color:#991B1B;margin-bottom:12px;">
+             <strong>Pembayaran sebelumnya ditolak.</strong>${promo.catatan_admin ? `<br>Alasan: ${escapeHtml(promo.catatan_admin)}` : ''}
+             <br>Silakan unggah ulang bukti pembayaran yang benar.
+           </div>`
+        : '';
+      const currentProof = promo.bukti_url
+        ? `<div style="margin-bottom:12px;">
+             <div class="form-label">Bukti yang sudah diunggah</div>
+             <a href="${escapeHtml(promo.bukti_url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--primary);font-weight:600;text-decoration:underline;">Lihat bukti pembayaran</a>
+             <div style="margin-top:8px;"><img src="${escapeHtml(promo.bukti_url)}" alt="Bukti pembayaran" style="max-width:100%;max-height:180px;border-radius:8px;border:1px solid var(--gray-200);"></div>
+           </div>`
+        : '';
+
+      document.getElementById('promoPaymentBody').innerHTML = `
+        ${ditolakNote}
+        <p>Promosi: <strong>${escapeHtml(promo.judul)}</strong></p>
+        <p>Jumlah yang harus dibayar: <strong style="color:#92400E;font-size:15px;">${formatRupiah(info.biaya)}</strong></p>
+        <div style="padding:12px 14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;margin:10px 0 12px;color:#78350F;">
+          <div>Transfer ke rekening:</div>
+          <div style="font-weight:700;font-size:14px;margin-top:4px;">${escapeHtml(info.bank)} ${escapeHtml(info.nomor_rekening)}</div>
+          <div>a.n. ${escapeHtml(info.atas_nama)}</div>
+          ${info.catatan ? `<div style="font-size:12px;margin-top:6px;line-height:1.5;">${escapeHtml(info.catatan)}</div>` : ''}
+        </div>
+        ${currentProof}
+      `;
+      document.getElementById('promoBuktiInput').value = '';
+      document.getElementById('promoPaymentModal').classList.add('show');
+    }
+
+    function tutupModalPembayaran() {
+      const modal = document.getElementById('promoPaymentModal');
+      if (modal) modal.classList.remove('show');
+      const input = document.getElementById('promoBuktiInput');
+      if (input) input.value = '';
+      PROMO_PAY_ID = null;
+    }
+
+    async function uploadBuktiBayar() {
+      if (PROMO_UPLOADING) return;
+      const userId = getCurrentUserId();
+      if (!userId || !PROMO_PAY_ID) {
+        showToast('Sesi atau data promosi tidak valid. Muat ulang halaman.', 'error');
+        return;
+      }
+      const input = document.getElementById('promoBuktiInput');
+      const file = input.files && input.files[0];
+      if (!file) {
+        showToast('Pilih file bukti pembayaran terlebih dahulu', 'error');
+        return;
+      }
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        showToast('Format bukti pembayaran harus JPG, PNG, atau WEBP', 'error');
+        input.value = '';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Ukuran bukti pembayaran maksimal 5MB', 'error');
+        input.value = '';
+        return;
+      }
+
+      const btn = document.getElementById('promoBuktiSubmitBtn');
+      const promosiId = PROMO_PAY_ID;
+      PROMO_UPLOADING = true;
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah...';
+
+      try {
+        const formData = new FormData();
+        formData.append('bukti', file);
+        const res = await authFetch(`${API_DASHBOARD}/promosi/${userId}/${promosiId}/bukti-bayar`, {
+          method: 'POST',
+          body: formData
+        });
+        const result = await parsePromoJson(res);
+        if (!res.ok) throw new Error(result.message || 'Gagal mengunggah bukti pembayaran');
+
+        tutupModalPembayaran();
+        await loadPromosi();
+        showToast(result.message || 'Bukti pembayaran berhasil diunggah. Menunggu konfirmasi admin.');
+      } catch (err) {
+        console.error('Error unggah bukti pembayaran:', err);
+        showToast(err.message || 'Gagal mengunggah bukti pembayaran', 'error');
+      } finally {
+        PROMO_UPLOADING = false;
+        btn.disabled = false;
+        btn.textContent = 'Unggah Bukti';
+      }
     }
 
     function showSection(id, el) {

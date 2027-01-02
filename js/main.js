@@ -209,3 +209,54 @@ if (heroSection) {
 }
 
 console.log('PILAR - Landing Page loaded successfully');
+
+// Promo aktif dari database (halaman publik)
+function escapeHtmlPromo(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatTanggalPromoPublik(value) {
+  if (!value) return '-';
+  const parts = String(value).slice(0, 10).split('-');
+  if (parts.length !== 3) return String(value);
+  const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  return `${Number(parts[2])} ${bulan[Number(parts[1]) - 1] || parts[1]} ${parts[0]}`;
+}
+
+async function loadPromoPublik() {
+  const section = document.getElementById('promo');
+  const grid = document.getElementById('promoGrid');
+  if (!section || !grid) return;
+
+  try {
+    const res = await fetch('/api/lembaga/promosi-aktif');
+    if (!res.ok) throw new Error('Gagal memuat promo');
+    const json = await res.json();
+    const list = Array.isArray(json.data) ? json.data : [];
+    if (!list.length) {
+      section.style.display = 'none';
+      return;
+    }
+
+    grid.innerHTML = list.map(p => `
+      <div class="promo-card">
+        <div class="promo-card-badge">${icon('tag')} Promo Aktif</div>
+        <div class="promo-card-title">${escapeHtmlPromo(p.judul)}</div>
+        ${p.deskripsi ? `<div class="promo-card-desc">${escapeHtmlPromo(p.deskripsi)}</div>` : ''}
+        <div class="promo-card-meta">${escapeHtmlPromo(p.nama_lembaga)}${p.kota ? ' · ' + escapeHtmlPromo(p.kota) : ''}</div>
+        <div class="promo-card-period">Berlaku ${escapeHtmlPromo(formatTanggalPromoPublik(p.tanggal_mulai))} – ${escapeHtmlPromo(formatTanggalPromoPublik(p.tanggal_akhir))}</div>
+      </div>
+    `).join('');
+    section.style.display = '';
+  } catch (err) {
+    console.warn('Promo publik tidak dapat dimuat:', err);
+    section.style.display = 'none';
+  }
+}
+
+loadPromoPublik();

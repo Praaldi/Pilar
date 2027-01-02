@@ -1218,3 +1218,28 @@ input, select, textarea {
     text-align: center;
   }
 }
+
+/* Promo publik (index) */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.promo-card {
+  padding: 20px;
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.promo-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); }
+.promo-card-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background-color: #FEF3C7; color: #92400E;
+  font-size: 11px; font-weight: 700; margin-bottom: 10px;
+}
+.promo-card-title { font-size: 16px; font-weight: 700; color: #1F2937; margin-bottom: 6px; }
+.promo-card-desc { font-size: 13px; color: #4B5563; line-height: 1.55; white-space: pre-line; margin-bottom: 10px; }
+.promo-card-meta { font-size: 12px; color: #6B7280; }
+.promo-card-period { margin-top: 8px; font-size: 12px; font-weight: 600; color: #92400E; }

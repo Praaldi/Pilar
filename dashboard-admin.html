@@ -276,6 +276,10 @@
         <span class="icon" data-icon="shield-check"></span> Verifikasi Bimbel
         <span id="verifyCountBadge" style="margin-left:auto;background-color:var(--error);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;display:none;">0</span>
       </a>
+      <a class="nav-item" data-section="pembayaran-promosi" onclick="showSection('pembayaran-promosi', this)">
+        <span class="icon" data-icon="tag"></span> Pembayaran Promosi
+        <span id="payCountBadge" style="margin-left:auto;background-color:var(--error);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;display:none;">0</span>
+      </a>
       <a class="nav-item" data-section="kelola-pengguna" onclick="showSection('kelola-pengguna', this)">
         <span class="icon" data-icon="users"></span> Kelola Pengguna
       </a>
@@ -430,6 +434,42 @@
       </div>
     </div>
 
+<div class="page-section" id="section-pembayaran-promosi">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title"><span class="icon" data-icon="tag"></span> Pembayaran Promosi</div>
+          <div class="topbar-sub">Konfirmasi pembayaran Rp 100.000 sebelum promosi lembaga ditayangkan</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-search">
+          <select id="filterPembayaranStatus" onchange="renderPembayaranPromosi()">
+            <option value="">Semua Status</option>
+            <option value="menunggu">Menunggu Konfirmasi</option>
+            <option value="lunas">Lunas</option>
+            <option value="ditolak">Ditolak</option>
+          </select>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Lembaga</th>
+              <th>Promo</th>
+              <th>Periode</th>
+              <th>Jumlah</th>
+              <th>Bukti</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="pembayaranPromosiBody">
+            <tr><td colspan="8" style="text-align:center;color:var(--gray-400);padding:20px;">Memuat data pembayaran...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
 <div class="page-section" id="section-kelola-pengguna">
       <div class="topbar">
         <div>
@@ -532,6 +572,7 @@
     const API_ADMIN = '/api/admin';
     let ALL_LEMBAGA = [];
     let ALL_USERS = [];
+    let ALL_PEMBAYARAN = [];
     let currentAction = null;
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -561,7 +602,16 @@
     });
 
     async function refreshAllAdminData() {
-      await Promise.all([loadStats(), loadLembaga(), loadUsers()]);
+      await Promise.all([loadStats(), loadLembaga(), loadUsers(), loadPembayaranPromosi()]);
+    }
+
+    async function parseAdminJson(res) {
+      const text = await res.text();
+      try {
+        return text ? JSON.parse(text) : {};
+      } catch (_) {
+        throw new Error(`Respons server tidak valid (HTTP ${res.status}). Pastikan server back-end sudah di-restart.`);
+      }
     }
 
     async function loadStats() {
@@ -578,6 +628,11 @@
         if (navBadge) {
           navBadge.textContent = s.pending_lembaga ?? 0;
           navBadge.style.display = (s.pending_lembaga ?? 0) > 0 ? '' : 'none';
+        }
+        const payBadge = document.getElementById('payCountBadge');
+        if (payBadge) {
+          payBadge.textContent = s.pending_pembayaran ?? 0;
+          payBadge.style.display = (s.pending_pembayaran ?? 0) > 0 ? '' : 'none';
         }
         document.getElementById('statPendingNote').textContent =
           (s.pending_lembaga ?? 0) > 0 ? 'Perlu tindakan!' : 'Semua sudah diproses';
@@ -823,6 +878,145 @@
       });
     }
 
+    // === PEMBAYARAN PROMOSI ===
+    function formatRupiahAdmin(nilai) {
+      return 'Rp ' + (Number(nilai) || 0).toLocaleString('id-ID');
+    }
+
+    function formatTanggalAdmin(value) {
+      if (!value) return '-';
+      const parts = String(value).slice(0, 10).split('-');
+      if (parts.length !== 3) return String(value);
+      const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${Number(parts[2])} ${bulan[Number(parts[1]) - 1] || parts[1]} ${parts[0]}`;
+    }
+
+    function statusPembayaranBadge(status) {
+      if (status === 'lunas') return '<span class="badge verified">Lunas</span>';
+      if (status === 'ditolak') return '<span class="badge rejected">Ditolak</span>';
+      return '<span class="badge pending">Menunggu</span>';
+    }
+
+    async function loadPembayaranPromosi() {
+      const tbody = document.getElementById('pembayaranPromosiBody');
+      if (!tbody) return;
+      try {
+        const res = await authFetch(`${API_ADMIN}/pembayaran-promosi`);
+        const json = await parseAdminJson(res);
+        if (!res.ok) throw new Error(json.message || 'Gagal memuat pembayaran promosi');
+        ALL_PEMBAYARAN = Array.isArray(json.data) ? json.data : [];
+        renderPembayaranPromosi();
+      } catch (err) {
+        console.error('Gagal memuat pembayaran promosi:', err);
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--error);padding:20px;">${escapeHtml(err.message || 'Gagal memuat pembayaran promosi')}</td></tr>`;
+      }
+    }
+
+    function renderPembayaranPromosi() {
+      const tbody = document.getElementById('pembayaranPromosiBody');
+      if (!tbody) return;
+      const filterEl = document.getElementById('filterPembayaranStatus');
+      const filter = filterEl ? filterEl.value : '';
+      const filtered = ALL_PEMBAYARAN.filter(p => !filter || p.status === filter);
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--gray-400);padding:20px;">Belum ada data pembayaran promosi.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p, idx) => {
+        const proof = p.bukti_url
+          ? `<a href="${escapeHtml(p.bukti_url)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:underline;font-size:12px;">${icon('eye')} Lihat Bukti</a>`
+          : '<span style="color:var(--gray-400);font-size:12px;">Belum ada</span>';
+        const note = p.catatan_admin
+          ? `<div style="font-size:11px;color:var(--gray-500);margin-top:4px;max-width:220px;">Catatan: ${escapeHtml(p.catatan_admin)}</div>`
+          : '';
+        const actions = p.status === 'menunggu'
+          ? `<button class="btn-success" onclick="konfirmasiPembayaran(${Number(p.pembayaran_id)})">${icon('check')} Lunas</button>
+             <button class="btn-danger" onclick="tolakPembayaran(${Number(p.pembayaran_id)})">${icon('x')} Tolak</button>`
+          : '<span style="font-size:11px;color:var(--gray-400);">-</span>';
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td>
+            <strong>${escapeHtml(p.nama_lembaga || '-')}</strong>
+            <div style="font-size:11px;color:var(--gray-500);">${escapeHtml(p.email_lembaga || '')}</div>
+          </td>
+          <td>
+            <strong>${escapeHtml(p.judul || '-')}</strong>
+            <div style="font-size:11px;color:var(--gray-500);text-transform:capitalize;">Promo: ${escapeHtml(p.promo_status || '-')}</div>
+          </td>
+          <td>${formatTanggalAdmin(p.tanggal_mulai)} – ${formatTanggalAdmin(p.tanggal_akhir)}</td>
+          <td><strong>${formatRupiahAdmin(p.jumlah)}</strong></td>
+          <td>${proof}</td>
+          <td>${statusPembayaranBadge(p.status)}${note}</td>
+          <td class="actions">${actions}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function konfirmasiPembayaran(pembayaranId) {
+      const p = ALL_PEMBAYARAN.find(item => Number(item.pembayaran_id) === Number(pembayaranId));
+      if (!p) return;
+      const nama = escapeHtml(p.nama_lembaga || '-');
+      const judul = escapeHtml(p.judul || '-');
+      openDialog({
+        title: 'Konfirmasi Pembayaran Promosi',
+        body: `<p>Konfirmasi pembayaran <strong>${formatRupiahAdmin(p.jumlah)}</strong> dari <strong>${nama}</strong> untuk promo <strong>"${judul}"</strong>?</p>
+               <p>Setelah dikonfirmasi, pembayaran berstatus <strong>Lunas</strong> dan promosi akan diaktifkan agar tampil ke siswa.</p>`,
+        confirmText: 'Ya, Konfirmasi Lunas',
+        confirmClass: 'success',
+        async onConfirm() {
+          try {
+            const res = await authFetch(`${API_ADMIN}/pembayaran-promosi/${pembayaranId}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ aksi: 'lunas' })
+            });
+            const data = await parseAdminJson(res);
+            if (!res.ok) throw new Error(data.message || 'Gagal mengonfirmasi pembayaran');
+            showToast(data.message || 'Pembayaran berhasil dikonfirmasi!');
+            await refreshAllAdminData();
+          } catch (err) {
+            console.error(err);
+            showToast(err.message, 'error');
+          }
+        }
+      });
+    }
+
+    function tolakPembayaran(pembayaranId) {
+      const p = ALL_PEMBAYARAN.find(item => Number(item.pembayaran_id) === Number(pembayaranId));
+      if (!p) return;
+      const nama = escapeHtml(p.nama_lembaga || '-');
+      const judul = escapeHtml(p.judul || '-');
+      openDialog({
+        title: 'Tolak Pembayaran Promosi',
+        body: `<p>Tolak pembayaran dari <strong>${nama}</strong> untuk promo <strong>"${judul}"</strong>?</p>
+               <div class="form-label">Alasan penolakan (opsional)</div>
+               <textarea id="tolakCatatan" class="form-input" rows="3" placeholder="Contoh: Nominal transfer tidak sesuai"></textarea>`,
+        confirmText: 'Ya, Tolak',
+        confirmClass: 'danger',
+        async onConfirm({ body }) {
+          const field = body.querySelector('#tolakCatatan');
+          const catatan = field ? field.value.trim() : '';
+          try {
+            const res = await authFetch(`${API_ADMIN}/pembayaran-promosi/${pembayaranId}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ aksi: 'tolak', catatan })
+            });
+            const data = await parseAdminJson(res);
+            if (!res.ok) throw new Error(data.message || 'Gagal menolak pembayaran');
+            showToast(data.message || 'Pembayaran promosi ditolak.');
+            await refreshAllAdminData();
+          } catch (err) {
+            console.error(err);
+            showToast(err.message, 'error');
+          }
+        }
+      });
+    }
+
     // === KELOLA PENGGUNA ===
     async function loadUsers() {
       try {
@@ -953,10 +1147,12 @@
 
     function showNotifications() {
       const pendingCount = ALL_LEMBAGA.filter(l => l.status_verifikasi === 'pending').length;
+      const pendingPay = ALL_PEMBAYARAN.filter(p => p.status === 'menunggu').length;
       openDialog({
         title: 'Notifikasi',
         body: `<ul class="pilar-notif-list">
           <li><strong>${pendingCount} lembaga menunggu verifikasi</strong> Tinjau di menu Verifikasi Bimbel.<span class="notif-time">Baru saja</span></li>
+          <li><strong>${pendingPay} pembayaran promosi menunggu konfirmasi</strong> Tinjau di menu Pembayaran Promosi.<span class="notif-time">Baru saja</span></li>
         </ul>`,
         confirmText: 'Tutup',
         hideCancel: true,

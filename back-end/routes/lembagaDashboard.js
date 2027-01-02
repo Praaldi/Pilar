@@ -169,62 +169,369 @@ router.delete('/mapel/:user_id/:mapel_id', requireSelf('user_id'), async (req, r
 });
 
 // ==========================================
-// 3. PROMOSI (tabel promosi)
+// 3. PROMOSI (tabel promosi + pembayaran_promosi)
 // ==========================================
+
+const PROMO_STATUSES = ['draft', 'aktif', 'berakhir'];
+const BIAYA_PROMOSI = 100000;
+const MAKS_HARI_PROMOSI = 7;
+const INFO_PEMBAYARAN = {
+  biaya: BIAYA_PROMOSI,
+  bank: 'BCA',
+  nomor_rekening: '1234567890',
+  atas_nama: 'PILAR',
+  catatan: 'Transfer tepat Rp 100.000, lalu unggah bukti pembayaran. Promosi tampil setelah admin mengonfirmasi pembayaran.'
+};
+
+const paymentDir = path.join(__dirname, '..', 'uploads', 'pembayaran');
+fs.mkdirSync(paymentDir, { recursive: true });
+
+const paymentExtensions = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp'
+};
+
+const paymentStorage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, paymentDir),
+  filename: (req, file, cb) => {
+    const suffix = crypto.randomBytes(6).toString('hex');
+    cb(null, `bayar-${req.user.user_id}-${Date.now()}-${suffix}${paymentExtensions[file.mimetype]}`);
+  }
+});
+
+const paymentUpload = multer({
+  storage: paymentStorage,
+  fileFilter: (req, file, cb) => {
+    if (paymentExtensions[file.mimetype]) cb(null, true);
+    else cb(new Error('Format bukti pembayaran harus JPG, PNG, atau WEBP'), false);
+  },
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 }
+});
+
+function uploadPaymentProof(req, res, next) {
+  paymentUpload.single('bukti')(req, res, (err) => {
+    if (!err) return next();
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({ message: 'Ukuran bukti pembayaran maksimal 5MB' });
+    }
+    if (err instanceof multer.MulterError) {
+      return res.status(400).json({ message: `Gagal mengunggah bukti pembayaran: ${err.message}` });
+    }
+    return res.status(400).json({ message: err.message || 'Gagal mengunggah bukti pembayaran' });
+  });
+}
+
+function removePaymentFile(fileUrl) {
+  if (!fileUrl) return;
+  fs.unlink(path.join(paymentDir, path.basename(fileUrl)), (err) => {
+    if (err && err.code !== 'ENOENT') console.warn('Gagal menghapus file bukti pembayaran:', err.message);
+  });
+}
+
+function isValidDateString(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [y, m, d] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+function parsePromoBody(body) {
+  const judul = typeof body.judul === 'string' ? body.judul.trim() : '';
+  const deskripsi = typeof body.deskripsi === 'string' ? body.deskripsi.trim() : '';
+  const tanggalMulai = typeof body.tanggal_mulai === 'string' ? body.tanggal_mulai.trim() : '';
+  const tanggalAkhir = typeof body.tanggal_akhir === 'string' ? body.tanggal_akhir.trim() : '';
+  const status = typeof body.status === 'string' && body.status.trim() ? body.status.trim() : 'draft';
+
+  if (!judul) return { error: 'Judul promosi wajib diisi' };
+  if (judul.length > 150) return { error: 'Judul promosi maksimal 150 karakter' };
+  if (!isValidDateString(tanggalMulai) || !isValidDateString(tanggalAkhir)) {
+    return { error: 'Tanggal mulai dan tanggal akhir harus berupa tanggal yang valid' };
+  }
+  if (tanggalAkhir < tanggalMulai) {
+    return { error: 'Tanggal akhir tidak boleh lebih awal dari tanggal mulai' };
+  }
+  const selisihHari = Math.round(
+    (Date.parse(`${tanggalAkhir}T00:00:00Z`) - Date.parse(`${tanggalMulai}T00:00:00Z`)) / 86400000
+  );
+  if (selisihHari > MAKS_HARI_PROMOSI - 1) {
+    return { error: `Masa berlaku promosi maksimal ${MAKS_HARI_PROMOSI} hari` };
+  }
+  if (!PROMO_STATUSES.includes(status)) {
+    return { error: 'Status promosi harus draft, aktif, atau berakhir' };
+  }
+
+  return {
+    data: {
+      judul,
+      deskripsi: deskripsi || null,
+      tanggal_mulai: tanggalMulai,
+      tanggal_akhir: tanggalAkhir,
+      status
+    }
+  };
+}
 
 // GET /api/lembaga-dashboard/promosi/:user_id
 router.get('/promosi/:user_id', requireSelf('user_id'), async (req, res) => {
   try {
     const lembaga = await getLembagaByUserId(req.params.user_id);
-    if (!lembaga) return res.json({ data: [] });
+    if (!lembaga) {
+      return res.json({ data: [], biaya_promosi: BIAYA_PROMOSI, info_pembayaran: INFO_PEMBAYARAN });
+    }
 
     const [rows] = await db.query(
-      'SELECT * FROM promosi WHERE lembaga_id = ? ORDER BY tanggal_mulai DESC',
+      `SELECT p.promosi_id, p.lembaga_id, p.judul, p.deskripsi,
+              DATE_FORMAT(p.tanggal_mulai, '%Y-%m-%d') AS tanggal_mulai,
+              DATE_FORMAT(p.tanggal_akhir, '%Y-%m-%d') AS tanggal_akhir,
+              p.status,
+              pp.pembayaran_id, pp.jumlah, pp.status AS pembayaran_status,
+              pp.bukti_url, pp.catatan_admin,
+              DATE_FORMAT(pp.created_at, '%Y-%m-%d %H:%i:%s') AS pembayaran_dibuat,
+              DATE_FORMAT(pp.confirmed_at, '%Y-%m-%d %H:%i:%s') AS pembayaran_dikonfirmasi
+       FROM promosi p
+       LEFT JOIN pembayaran_promosi pp ON pp.promosi_id = p.promosi_id
+       WHERE p.lembaga_id = ?
+       ORDER BY p.tanggal_mulai DESC, p.promosi_id DESC`,
       [lembaga.lembaga_id]
     );
-    res.json({ data: rows });
+    res.json({ data: rows, biaya_promosi: BIAYA_PROMOSI, info_pembayaran: INFO_PEMBAYARAN });
   } catch (err) {
     console.error(err);
+    if (err.code === 'ER_NO_SUCH_TABLE') {
+      return res.status(500).json({ message: 'Tabel pembayaran promosi belum ada. Jalankan migrasi terlebih dahulu.' });
+    }
     res.status(500).json({ message: 'Gagal mengambil daftar promosi' });
   }
 });
 
 // POST /api/lembaga-dashboard/promosi
 router.post('/promosi', async (req, res) => {
+  let conn;
   try {
     if (!bodyUserMatches(req)) {
       return res.status(403).json({ message: 'Akses ditolak. Anda tidak boleh mengubah data lembaga lain.' });
     }
-    const { judul, deskripsi, tanggal_mulai, tanggal_akhir, status } = req.body;
-    if (!judul || !tanggal_mulai || !tanggal_akhir) {
-      return res.status(400).json({ message: 'Judul, tanggal mulai, dan tanggal akhir wajib diisi' });
-    }
+    const parsed = parsePromoBody(req.body || {});
+    if (parsed.error) return res.status(400).json({ message: parsed.error });
 
     const lembaga = await getLembagaByUserId(req.user.user_id);
     if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
 
-    await db.query(
+    const p = parsed.data;
+    conn = await db.getConnection();
+    await conn.beginTransaction();
+
+    // Promosi baru selalu mulai sebagai draft; admin mengaktifkan setelah pembayaran lunas.
+    const [promoResult] = await conn.query(
       `INSERT INTO promosi (lembaga_id, judul, deskripsi, tanggal_mulai, tanggal_akhir, status)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [lembaga.lembaga_id, judul, deskripsi || null, tanggal_mulai, tanggal_akhir, status || 'draft']
+       VALUES (?, ?, ?, ?, ?, 'draft')`,
+      [lembaga.lembaga_id, p.judul, p.deskripsi, p.tanggal_mulai, p.tanggal_akhir]
     );
-    res.status(201).json({ message: 'Promosi berhasil ditambahkan' });
+    const promoId = promoResult.insertId;
+
+    const [payResult] = await conn.query(
+      `INSERT INTO pembayaran_promosi (promosi_id, lembaga_id, jumlah, status)
+       VALUES (?, ?, ?, 'menunggu')`,
+      [promoId, lembaga.lembaga_id, BIAYA_PROMOSI]
+    );
+
+    await conn.commit();
+
+    res.status(201).json({
+      message: 'Promosi berhasil dibuat. Silakan lakukan pembayaran Rp 100.000 dan unggah bukti pembayaran.',
+      data: {
+        promosi_id: promoId,
+        lembaga_id: lembaga.lembaga_id,
+        ...p,
+        status: 'draft',
+        pembayaran_id: payResult.insertId,
+        jumlah: BIAYA_PROMOSI,
+        pembayaran_status: 'menunggu',
+        bukti_url: null,
+        catatan_admin: null
+      },
+      info_pembayaran: INFO_PEMBAYARAN
+    });
+  } catch (err) {
+    if (conn) {
+      try { await conn.rollback(); } catch (_) { /* ignore */ }
+    }
+    console.error(err);
+    if (err.code === 'ER_NO_SUCH_TABLE') {
+      return res.status(500).json({ message: 'Tabel pembayaran promosi belum ada. Jalankan migrasi terlebih dahulu.' });
+    }
+    res.status(500).json({ message: 'Gagal menambahkan promosi' });
+  } finally {
+    if (conn) conn.release();
+  }
+});
+
+// PUT /api/lembaga-dashboard/promosi/:user_id/:promosi_id
+router.put('/promosi/:user_id/:promosi_id', requireSelf('user_id'), async (req, res) => {
+  try {
+    if (!bodyUserMatches(req)) {
+      return res.status(403).json({ message: 'Akses ditolak. Anda tidak boleh mengubah data lembaga lain.' });
+    }
+    const promoId = Number(req.params.promosi_id);
+    if (!Number.isInteger(promoId) || promoId <= 0) {
+      return res.status(400).json({ message: 'ID promosi tidak valid' });
+    }
+    const parsed = parsePromoBody(req.body || {});
+    if (parsed.error) return res.status(400).json({ message: parsed.error });
+
+    const lembaga = await getLembagaByUserId(req.params.user_id);
+    if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
+
+    const [existsRows] = await db.query(
+      `SELECT p.promosi_id, pp.status AS pembayaran_status
+       FROM promosi p
+       LEFT JOIN pembayaran_promosi pp ON pp.promosi_id = p.promosi_id
+       WHERE p.lembaga_id = ? AND p.promosi_id = ?`,
+      [lembaga.lembaga_id, promoId]
+    );
+    if (existsRows.length === 0) {
+      return res.status(404).json({ message: 'Promosi tidak ditemukan' });
+    }
+
+    const p = parsed.data;
+    const lunas = existsRows[0].pembayaran_status === 'lunas';
+    const statusFinal = lunas ? p.status : 'draft';
+
+    await db.query(
+      `UPDATE promosi
+       SET judul = ?, deskripsi = ?, tanggal_mulai = ?, tanggal_akhir = ?, status = ?
+       WHERE lembaga_id = ? AND promosi_id = ?`,
+      [p.judul, p.deskripsi, p.tanggal_mulai, p.tanggal_akhir, statusFinal, lembaga.lembaga_id, promoId]
+    );
+
+    res.json({
+      message: 'Promosi berhasil diperbarui',
+      data: {
+        promosi_id: promoId,
+        lembaga_id: lembaga.lembaga_id,
+        ...p,
+        status: statusFinal,
+        pembayaran_status: existsRows[0].pembayaran_status
+      }
+    });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Gagal menambahkan promosi' });
+    if (err.code === 'ER_NO_SUCH_TABLE') {
+      return res.status(500).json({ message: 'Tabel pembayaran promosi belum ada. Jalankan migrasi terlebih dahulu.' });
+    }
+    res.status(500).json({ message: 'Gagal memperbarui promosi' });
+  }
+});
+
+// POST /api/lembaga-dashboard/promosi/:user_id/:promosi_id/bukti-bayar
+router.post('/promosi/:user_id/:promosi_id/bukti-bayar', requireSelf('user_id'), uploadPaymentProof, async (req, res) => {
+  const cleanup = () => { if (req.file) removePaymentFile(`/uploads/pembayaran/${req.file.filename}`); };
+
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: 'File bukti pembayaran wajib dipilih' });
+    }
+    const promoId = Number(req.params.promosi_id);
+    if (!Number.isInteger(promoId) || promoId <= 0) {
+      cleanup();
+      return res.status(400).json({ message: 'ID promosi tidak valid' });
+    }
+
+    const lembaga = await getLembagaByUserId(req.params.user_id);
+    if (!lembaga) {
+      cleanup();
+      return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
+    }
+
+    const [rows] = await db.query(
+      `SELECT p.promosi_id, pp.pembayaran_id, pp.status AS pembayaran_status, pp.bukti_url
+       FROM promosi p
+       LEFT JOIN pembayaran_promosi pp ON pp.promosi_id = p.promosi_id
+       WHERE p.promosi_id = ? AND p.lembaga_id = ?`,
+      [promoId, lembaga.lembaga_id]
+    );
+    if (rows.length === 0) {
+      cleanup();
+      return res.status(404).json({ message: 'Promosi tidak ditemukan' });
+    }
+
+    const existing = rows[0];
+    if (existing.pembayaran_status === 'lunas') {
+      cleanup();
+      return res.status(400).json({ message: 'Pembayaran promosi ini sudah lunas dan tidak dapat diubah' });
+    }
+
+    let pembayaranId = existing.pembayaran_id;
+    if (!pembayaranId) {
+      const [ins] = await db.query(
+        `INSERT INTO pembayaran_promosi (promosi_id, lembaga_id, jumlah, status)
+         VALUES (?, ?, ?, 'menunggu')`,
+        [promoId, lembaga.lembaga_id, BIAYA_PROMOSI]
+      );
+      pembayaranId = ins.insertId;
+    }
+
+    const buktiUrl = `/uploads/pembayaran/${req.file.filename}`;
+    await db.query(
+      `UPDATE pembayaran_promosi
+       SET bukti_url = ?, status = 'menunggu', catatan_admin = NULL, confirmed_at = NULL, confirmed_by = NULL
+       WHERE pembayaran_id = ?`,
+      [buktiUrl, pembayaranId]
+    );
+
+    if (existing.bukti_url && existing.bukti_url !== buktiUrl) {
+      removePaymentFile(existing.bukti_url);
+    }
+
+    res.json({
+      message: 'Bukti pembayaran berhasil diunggah. Menunggu konfirmasi admin.',
+      data: {
+        promosi_id: promoId,
+        pembayaran_id: pembayaranId,
+        bukti_url: buktiUrl,
+        pembayaran_status: 'menunggu',
+        jumlah: BIAYA_PROMOSI
+      }
+    });
+  } catch (err) {
+    cleanup();
+    console.error(err);
+    if (err.code === 'ER_NO_SUCH_TABLE') {
+      return res.status(500).json({ message: 'Tabel pembayaran promosi belum ada. Jalankan migrasi terlebih dahulu.' });
+    }
+    res.status(500).json({ message: 'Gagal mengunggah bukti pembayaran' });
   }
 });
 
 // DELETE /api/lembaga-dashboard/promosi/:user_id/:promosi_id
 router.delete('/promosi/:user_id/:promosi_id', requireSelf('user_id'), async (req, res) => {
   try {
+    const promoId = Number(req.params.promosi_id);
+    if (!Number.isInteger(promoId) || promoId <= 0) {
+      return res.status(400).json({ message: 'ID promosi tidak valid' });
+    }
+
     const lembaga = await getLembagaByUserId(req.params.user_id);
     if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
 
+    const [rows] = await db.query(
+      `SELECT p.promosi_id, pp.bukti_url
+       FROM promosi p
+       LEFT JOIN pembayaran_promosi pp ON pp.promosi_id = p.promosi_id
+       WHERE p.lembaga_id = ? AND p.promosi_id = ?`,
+      [lembaga.lembaga_id, promoId]
+    );
+    if (rows.length === 0) {
+      return res.status(404).json({ message: 'Promosi tidak ditemukan' });
+    }
+
     await db.query(
       'DELETE FROM promosi WHERE lembaga_id = ? AND promosi_id = ?',
-      [lembaga.lembaga_id, req.params.promosi_id]
+      [lembaga.lembaga_id, promoId]
     );
+    removePaymentFile(rows[0].bukti_url);
+
     res.json({ message: 'Promosi berhasil dihapus' });
   } catch (err) {
     console.error(err);

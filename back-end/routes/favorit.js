@@ -23,7 +23,13 @@ router.get('/:user_id', requireSelf('user_id'), async (req, res) => {
     const [rows] = await db.query(
       `SELECT f.favorit_id, f.lembaga_id, f.ditambahkan_at,
               l.nama_lembaga, l.kota, l.kecamatan, l.alamat_lengkap,
-              l.no_telepon, l.email_lembaga, l.deskripsi, l.status_verifikasi
+              l.no_telepon, l.email_lembaga, l.deskripsi, l.status_verifikasi,
+              (SELECT COUNT(*) FROM promosi pr
+               INNER JOIN pembayaran_promosi pp
+                 ON pp.promosi_id = pr.promosi_id AND pp.status = 'lunas'
+               WHERE pr.lembaga_id = l.lembaga_id
+                 AND pr.status = 'aktif'
+                 AND CURDATE() BETWEEN pr.tanggal_mulai AND pr.tanggal_akhir) AS promo_aktif
        FROM favorit f
        INNER JOIN lembaga l ON f.lembaga_id = l.lembaga_id
        WHERE f.siswa_id = ?

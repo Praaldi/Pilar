@@ -318,6 +318,27 @@
       padding: 16px 12px; text-align: center; color: var(--gray-500); font-size: 12px;
       background-color: var(--gray-50); border: 1px dashed var(--gray-200); border-radius: 6px;
     }
+    .lembaga-promo { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--gray-200); }
+    .lembaga-promo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .lembaga-promo-title { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+    .lembaga-promo-count { font-size: 11px; color: var(--gray-500); }
+    .lembaga-promo-item {
+      padding: 10px 12px; margin-bottom: 8px; border: 1px solid #FDE68A;
+      background-color: #FFFBEB; border-radius: 10px;
+    }
+    .lembaga-promo-item:last-child { margin-bottom: 0; }
+    .lembaga-promo-item-title { font-size: 13px; font-weight: 700; color: #92400E; }
+    .lembaga-promo-item-desc { margin-top: 2px; font-size: 12px; color: var(--gray-600); line-height: 1.5; white-space: pre-line; }
+    .lembaga-promo-item-period { margin-top: 4px; font-size: 11px; color: #92400E; }
+    .lembaga-promo-empty {
+      padding: 12px; text-align: center; color: var(--gray-500); font-size: 12px;
+      background-color: var(--gray-50); border: 1px dashed var(--gray-200); border-radius: 6px;
+    }
+    .promo-flag {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      color: #92400E; background-color: #FEF3C7;
+    }
 
 .page-section { display: none; }
     .page-section.active { display: block; }
@@ -921,6 +942,7 @@
               <div class="bimbel-name">${escapeHtml(item.nama_lembaga)}</div>
               <div class="bimbel-meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
               <div class="bimbel-rating">${getStatusText(item.status_verifikasi)}</div>
+              ${getPromoFlag(item)}
             </div>
             <div class="bimbel-actions">
               <button class="btn-xs outline" onclick="removeFavorite(${item.lembaga_id}, '${escapeHtml(item.nama_lembaga).replace(/'/g, "\\'")}')" title="Hapus dari favorit">${icon('heart', 'icon-fill')}</button>
@@ -949,6 +971,7 @@
               <div class="name">${escapeHtml(item.nama_lembaga)}</div>
               <div class="meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
               <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
+              ${getPromoFlag(item)}
             </div>
             <div class="bimbel-card-footer">
               <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
@@ -1050,6 +1073,12 @@
       return 'Menunggu Verifikasi';
     }
 
+    function getPromoFlag(item) {
+      const count = Number(item && item.promo_aktif);
+      if (!Number.isFinite(count) || count <= 0) return '';
+      return `<div><span class="promo-flag">${icon('tag')} Ada Promo</span></div>`;
+    }
+
     function renderPopulerLembaga(list) {
       const container = document.querySelector('#section-beranda .content-grid .card:first-child');
       if (!container) return;
@@ -1069,6 +1098,7 @@
             <div class="bimbel-name">${escapeHtml(item.nama_lembaga)}</div>
             <div class="bimbel-meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
             <div class="bimbel-rating">${getStatusText(item.status_verifikasi)}</div>
+            ${getPromoFlag(item)}
           </div>
           <div class="bimbel-actions">
             <button class="btn-xs outline" onclick="togglePerbandingan(${item.lembaga_id}, '${safeName}')" title="${comp ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}">${comp ? icon('check') : icon('scale')}</button>
@@ -1108,6 +1138,7 @@
               <div class="name">${escapeHtml(item.nama_lembaga)}</div>
               <div class="meta">${icon('map-pin')} ${escapeHtml(item.kota || '-')}${item.kecamatan ? ', ' + escapeHtml(item.kecamatan) : ''}</div>
               <div class="meta">${escapeHtml(item.deskripsi || 'Belum ada deskripsi.')}</div>
+              ${getPromoFlag(item)}
             </div>
             <div class="bimbel-card-footer">
               <button class="btn-detail" onclick="showLembagaDetail(${item.lembaga_id})">Detail</button>
@@ -1146,6 +1177,63 @@
         console.error('Gagal memuat foto lembaga:', err);
         return [];
       }
+    }
+
+    async function ambilPromosiLembaga(lembagaId) {
+      try {
+        const res = await authFetch(`${API_LEMBAGA}/${lembagaId}/promosi`);
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          throw new Error('Respons server tidak valid. Pastikan server back-end sudah di-restart.');
+        }
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.message || 'Gagal memuat promosi');
+        return { data: Array.isArray(json.data) ? json.data : [], error: null };
+      } catch (err) {
+        console.error('Gagal memuat promosi lembaga:', err);
+        return {
+          data: [],
+          error: err.message || 'Gagal memuat promosi'
+        };
+      }
+    }
+
+    function formatTanggalPromo(value) {
+      if (!value) return '-';
+      const parts = String(value).slice(0, 10).split('-');
+      if (parts.length !== 3) return String(value);
+      const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${Number(parts[2])} ${bulan[Number(parts[1]) - 1] || parts[1]} ${parts[0]}`;
+    }
+
+    function renderPromosiSection(promosiResult) {
+      const data = Array.isArray(promosiResult)
+        ? promosiResult
+        : (promosiResult && Array.isArray(promosiResult.data) ? promosiResult.data : []);
+      const error = promosiResult && promosiResult.error;
+
+      let listHtml;
+      if (error) {
+        listHtml = `<div class="lembaga-promo-empty" style="color:var(--error);">${escapeHtml(error)}</div>`;
+      } else if (data.length) {
+        listHtml = data.map(p => `
+            <div class="lembaga-promo-item">
+              <div class="lembaga-promo-item-title">${escapeHtml(p.judul)}</div>
+              ${p.deskripsi ? `<div class="lembaga-promo-item-desc">${escapeHtml(p.deskripsi)}</div>` : ''}
+              <div class="lembaga-promo-item-period">Berlaku ${escapeHtml(formatTanggalPromo(p.tanggal_mulai))} – ${escapeHtml(formatTanggalPromo(p.tanggal_akhir))}</div>
+            </div>`).join('');
+      } else {
+        listHtml = '<div class="lembaga-promo-empty">Belum ada promosi aktif dari lembaga ini.</div>';
+      }
+
+      return `
+        <div class="lembaga-promo" id="lembagaPromoSection">
+          <div class="lembaga-promo-head">
+            <div class="lembaga-promo-title">Promosi Aktif</div>
+            <div class="lembaga-promo-count">${!error && data.length ? data.length + ' promo' : ''}</div>
+          </div>
+          ${listHtml}
+        </div>`;
     }
 
     async function ambilUlasanLembaga(lembagaId) {
@@ -1296,9 +1384,10 @@
         || DB_PERBANDINGAN.find(item => item.lembaga_id === id);
       if (!b) return;
 
-      const [fotoList, ulasanResult] = await Promise.all([
+      const [fotoList, ulasanResult, promosiResult] = await Promise.all([
         ambilFotoLembaga(b.lembaga_id),
-        ambilUlasanLembaga(b.lembaga_id)
+        ambilUlasanLembaga(b.lembaga_id),
+        ambilPromosiLembaga(b.lembaga_id)
       ]);
 
       const rows = [
@@ -1343,6 +1432,7 @@
           ${galeriHtml}
           <p>${escapeHtml(b.deskripsi || 'Belum ada deskripsi lembaga.')}</p>
           <div style="margin-top:10px;">${details}</div>
+          ${renderPromosiSection(promosiResult)}
           ${renderUlasanSection(b.lembaga_id, ulasanResult)}`,
         confirmText: 'Tutup',
         hideCancel: true

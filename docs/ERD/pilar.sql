@@ -12,6 +12,7 @@ DROP TABLE IF EXISTS perbandingan_detail;
 DROP TABLE IF EXISTS perbandingan;
 DROP TABLE IF EXISTS favorit;
 DROP TABLE IF EXISTS ulasan;
+DROP TABLE IF EXISTS pembayaran_promosi;
 DROP TABLE IF EXISTS promosi;
 DROP TABLE IF EXISTS lembaga_mapel;
 DROP TABLE IF EXISTS mata_pelajaran;
@@ -137,6 +138,31 @@ CREATE TABLE promosi (
     CONSTRAINT pk_promosi        PRIMARY KEY (promosi_id),
     CONSTRAINT fk_promosi_lembaga FOREIGN KEY (lembaga_id) REFERENCES lembaga (lembaga_id)
                                      ON DELETE CASCADE
+);
+
+-- ------------------------------------------------------------
+-- 7b. PEMBAYARAN_PROMOSI  (biaya Rp 100.000 per promosi, 1:1 promosi)
+-- ------------------------------------------------------------
+CREATE TABLE pembayaran_promosi (
+    pembayaran_id  INT             NOT NULL AUTO_INCREMENT,
+    promosi_id     INT             NOT NULL,
+    lembaga_id     INT             NOT NULL,
+    jumlah         DECIMAL(12,2)   NOT NULL DEFAULT 100000.00,
+    status         ENUM('menunggu','lunas','ditolak') NOT NULL DEFAULT 'menunggu',
+    bukti_url      VARCHAR(255),
+    catatan_admin  TEXT,
+    created_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    confirmed_at   DATETIME,
+    confirmed_by   INT,
+    CONSTRAINT pk_pembayaran_promosi PRIMARY KEY (pembayaran_id),
+    CONSTRAINT uq_pembayaran_promosi UNIQUE (promosi_id),
+    CONSTRAINT fk_pembayaran_promosi FOREIGN KEY (promosi_id) REFERENCES promosi (promosi_id)
+                                     ON DELETE CASCADE,
+    CONSTRAINT fk_pembayaran_lembaga FOREIGN KEY (lembaga_id) REFERENCES lembaga (lembaga_id)
+                                     ON DELETE CASCADE,
+    CONSTRAINT fk_pembayaran_admin   FOREIGN KEY (confirmed_by) REFERENCES user (user_id)
+                                     ON DELETE SET NULL
 );
 
 -- ------------------------------------------------------------

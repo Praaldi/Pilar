@@ -26,7 +26,13 @@ router.get('/', async (req, res) => {
     const { kota, q } = req.query;
     let query = `
       SELECT lembaga_id, nama_lembaga, kota, kecamatan, alamat_lengkap,
-             no_telepon, email_lembaga, deskripsi, logo_url, status_verifikasi
+             no_telepon, email_lembaga, deskripsi, logo_url, status_verifikasi,
+             (SELECT COUNT(*) FROM promosi pr
+              INNER JOIN pembayaran_promosi pp
+                ON pp.promosi_id = pr.promosi_id AND pp.status = 'lunas'
+              WHERE pr.lembaga_id = lembaga.lembaga_id
+                AND pr.status = 'aktif'
+                AND CURDATE() BETWEEN pr.tanggal_mulai AND pr.tanggal_akhir) AS promo_aktif
       FROM lembaga
       WHERE 1=1
     `;
@@ -51,6 +57,55 @@ router.get('/', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Gagal mengambil data lembaga' });
+  }
+});
+
+const PROMO_AKTIF_SELECT = `
+  SELECT p.promosi_id, p.lembaga_id, p.judul, p.deskripsi,
+         DATE_FORMAT(p.tanggal_mulai, '%Y-%m-%d') AS tanggal_mulai,
+         DATE_FORMAT(p.tanggal_akhir, '%Y-%m-%d') AS tanggal_akhir,
+         l.nama_lembaga, l.kota
+  FROM promosi p
+  INNER JOIN lembaga l ON l.lembaga_id = p.lembaga_id
+  INNER JOIN pembayaran_promosi pp
+    ON pp.promosi_id = p.promosi_id AND pp.status = 'lunas'
+  WHERE p.status = 'aktif'
+    AND CURDATE() BETWEEN p.tanggal_mulai AND p.tanggal_akhir
+`;
+
+// GET semua promosi aktif (dipakai halaman publik)
+router.get('/promosi-aktif', async (req, res) => {
+  try {
+    const [rows] = await db.query(
+      `${PROMO_AKTIF_SELECT}
+       ORDER BY p.tanggal_akhir ASC, p.promosi_id DESC
+       LIMIT 12`
+    );
+    res.json({ total: rows.length, data: rows });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Gagal mengambil daftar promosi aktif' });
+  }
+});
+
+// GET promosi aktif satu lembaga (dipakai detail lembaga oleh siswa)
+router.get('/:id/promosi', async (req, res) => {
+  const lembagaId = Number(req.params.id);
+  if (!Number.isInteger(lembagaId) || lembagaId <= 0) {
+    return res.status(400).json({ message: 'ID lembaga tidak valid' });
+  }
+
+  try {
+    const [rows] = await db.query(
+      `${PROMO_AKTIF_SELECT}
+       AND p.lembaga_id = ?
+       ORDER BY p.tanggal_akhir ASC, p.promosi_id DESC`,
+      [lembagaId]
+    );
+    res.json({ total: rows.length, data: rows });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Gagal mengambil promosi lembaga' });
   }
 });
 
