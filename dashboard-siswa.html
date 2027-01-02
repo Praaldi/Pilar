@@ -255,6 +255,70 @@
       background-color: var(--gray-50); color: var(--gray-500); font-size: 12px;
     }
 
+    .lembaga-ulasan { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--gray-200); }
+    .lembaga-ulasan-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .lembaga-ulasan-title { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+    .lembaga-ulasan-summary { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-500); }
+    .lembaga-ulasan-summary .rating-value { font-size: 18px; font-weight: 800; color: var(--gray-900); }
+    .lembaga-ulasan-stars { color: var(--accent); font-size: 13px; letter-spacing: 1px; }
+    .lembaga-ulasan-stars .off { color: var(--gray-300); }
+    .lembaga-ulasan-form {
+      background-color: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md); padding: 12px; margin-bottom: 14px;
+    }
+    .lembaga-ulasan-form-title { font-size: 12px; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; }
+    .lembaga-rating-picker { display: flex; gap: 4px; margin-bottom: 8px; }
+    .lembaga-rating-star {
+      border: none; background: none; padding: 0; font-size: 24px; line-height: 1;
+      color: var(--gray-300); cursor: pointer;
+    }
+    .lembaga-rating-star.active { color: var(--accent); }
+    .lembaga-ulasan-form textarea {
+      width: 100%; min-height: 64px; padding: 9px 10px; resize: vertical;
+      border: 1px solid var(--gray-200); border-radius: 6px; background-color: var(--white);
+      font-family: inherit; font-size: 12px; color: var(--gray-800);
+    }
+    .lembaga-ulasan-form textarea:focus { outline: none; border-color: var(--primary); }
+    .lembaga-ulasan-form-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 8px;
+    }
+    .lembaga-ulasan-hint { font-size: 11px; color: var(--gray-400); line-height: 1.4; }
+    .lembaga-ulasan-submit {
+      padding: 8px 16px; border: none; border-radius: 6px; background-color: var(--primary);
+      color: var(--white); font-size: 12px; font-weight: 700; cursor: pointer;
+      font-family: inherit; white-space: nowrap;
+    }
+    .lembaga-ulasan-submit:hover { background-color: var(--primary-dark); }
+    .lembaga-ulasan-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .lembaga-ulasan-list {
+      display: flex; flex-direction: column; max-height: 280px;
+      overflow-y: auto; padding-right: 4px;
+    }
+    .lembaga-ulasan-item { padding: 10px 0; border-bottom: 1px solid var(--gray-100); }
+    .lembaga-ulasan-item:last-child { border-bottom: none; }
+    .lembaga-ulasan-item-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 3px;
+    }
+    .lembaga-ulasan-name {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 700; color: var(--gray-800);
+    }
+    .lembaga-ulasan-mine {
+      padding: 2px 6px; border-radius: 999px; background-color: var(--primary-lighter);
+      color: var(--primary); font-size: 10px; font-weight: 700;
+    }
+    .lembaga-ulasan-date { font-size: 11px; color: var(--gray-400); white-space: nowrap; }
+    .lembaga-ulasan-text { font-size: 12px; color: var(--gray-600); line-height: 1.55; white-space: pre-line; }
+    .lembaga-ulasan-empty {
+      padding: 16px 12px; text-align: center; color: var(--gray-500); font-size: 12px;
+      background-color: var(--gray-50); border: 1px dashed var(--gray-200); border-radius: 6px;
+    }
+
 .page-section { display: none; }
     .page-section.active { display: block; }
 
@@ -1055,22 +1119,187 @@
       }).join('');
     }
 
+    let ULASAN_RATING_DIPILIH = 0;
+    let ULASAN_MILIK_SAYA = null;
+
+    function buatBintangUlasan(rating) {
+      const nilai = Math.round(Number(rating) || 0);
+      let html = '';
+      for (let i = 1; i <= 5; i++) html += `<span${i <= nilai ? '' : ' class="off"'}>★</span>`;
+      return `<span class="lembaga-ulasan-stars">${html}</span>`;
+    }
+
+    function formatTanggalUlasan(value) {
+      if (!value) return '';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '';
+      return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    async function ambilFotoLembaga(lembagaId) {
+      try {
+        const res = await authFetch(`${API_LEMBAGA}/${lembagaId}/foto`);
+        if (!res.ok) return [];
+        const json = await res.json();
+        return Array.isArray(json.data) ? json.data : [];
+      } catch (err) {
+        console.error('Gagal memuat foto lembaga:', err);
+        return [];
+      }
+    }
+
+    async function ambilUlasanLembaga(lembagaId) {
+      try {
+        const res = await authFetch(`${API_LEMBAGA}/${lembagaId}/ulasan`);
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.message || 'Gagal memuat ulasan');
+        return {
+          summary: json.summary || { total: 0, rata_rating: 0 },
+          data: Array.isArray(json.data) ? json.data : []
+        };
+      } catch (err) {
+        console.error('Gagal memuat ulasan lembaga:', err);
+        return {
+          summary: { total: 0, rata_rating: 0 },
+          data: [],
+          error: err.message || 'Gagal memuat ulasan'
+        };
+      }
+    }
+
+    function renderUlasanSection(lembagaId, ulasan) {
+      const data = Array.isArray(ulasan.data) ? ulasan.data : [];
+      const summary = ulasan.summary || {};
+      const total = Number(summary.total || data.length);
+      const rata = Number(summary.rata_rating || 0);
+      const milikSaya = data.find(item => item.is_mine) || null;
+      ULASAN_MILIK_SAYA = milikSaya;
+      ULASAN_RATING_DIPILIH = milikSaya ? Number(milikSaya.rating) : 0;
+
+      if (ulasan.error) {
+        return `
+          <div class="lembaga-ulasan" id="lembagaUlasanSection">
+            <div class="lembaga-ulasan-head"><div class="lembaga-ulasan-title">Ulasan Siswa</div></div>
+            <div class="lembaga-ulasan-empty">Gagal memuat ulasan. Coba buka ulang detail lembaga.</div>
+          </div>`;
+      }
+
+      const summaryHtml = total > 0
+        ? `<span class="rating-value">${rata.toFixed(1)}</span>${buatBintangUlasan(rata)}<span>· ${total} ulasan</span>`
+        : '<span>Belum ada ulasan</span>';
+
+      const currentRating = ULASAN_RATING_DIPILIH;
+      const starButtons = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" class="lembaga-rating-star${n <= currentRating ? ' active' : ''}" data-rating="${n}" onclick="setUlasanRating(${n})" aria-label="${n} bintang" aria-pressed="${n <= currentRating ? 'true' : 'false'}">★</button>`
+      ).join('');
+
+      const formHtml = `
+        <div class="lembaga-ulasan-form">
+          <div class="lembaga-ulasan-form-title">${milikSaya ? 'Ulasan Anda' : 'Beri Ulasan'}</div>
+          <div class="lembaga-rating-picker" role="group" aria-label="Pilih rating bintang">${starButtons}</div>
+          <textarea id="ulasanKomentar" maxlength="1000" placeholder="Ceritakan pengalamanmu belajar di lembaga ini (opsional)...">${escapeHtml(milikSaya && milikSaya.komentar ? milikSaya.komentar : '')}</textarea>
+          <div class="lembaga-ulasan-form-foot">
+            <span class="lembaga-ulasan-hint">${milikSaya ? 'Anda sudah mengulas lembaga ini. Perbarui jika perlu.' : 'Satu ulasan per lembaga.'}</span>
+            <button type="button" class="lembaga-ulasan-submit" id="ulasanSubmitBtn" onclick="simpanUlasan(${Number(lembagaId)})">${milikSaya ? 'Perbarui Ulasan' : 'Kirim Ulasan'}</button>
+          </div>
+        </div>`;
+
+      const listHtml = data.length > 0
+        ? data.map(item => `
+            <div class="lembaga-ulasan-item">
+              <div class="lembaga-ulasan-item-top">
+                <div class="lembaga-ulasan-name">
+                  ${escapeHtml(item.nama || 'Siswa')}
+                  ${item.is_mine ? '<span class="lembaga-ulasan-mine">Ulasan Anda</span>' : ''}
+                </div>
+                <div class="lembaga-ulasan-date">${escapeHtml(formatTanggalUlasan(item.created_at))}</div>
+              </div>
+              ${buatBintangUlasan(item.rating)}
+              ${item.komentar
+                ? `<div class="lembaga-ulasan-text">${escapeHtml(item.komentar)}</div>`
+                : '<div class="lembaga-ulasan-text" style="color:var(--gray-400);font-style:italic;">Tanpa komentar</div>'}
+            </div>`).join('')
+        : '<div class="lembaga-ulasan-empty">Belum ada ulasan. Jadilah yang pertama mengulas lembaga ini.</div>';
+
+      return `
+        <div class="lembaga-ulasan" id="lembagaUlasanSection">
+          <div class="lembaga-ulasan-head">
+            <div class="lembaga-ulasan-title">Ulasan Siswa</div>
+            <div class="lembaga-ulasan-summary">${summaryHtml}</div>
+          </div>
+          ${formHtml}
+          <div class="lembaga-ulasan-list">${listHtml}</div>
+        </div>`;
+    }
+
+    function setUlasanRating(nilai) {
+      ULASAN_RATING_DIPILIH = Number(nilai);
+      document.querySelectorAll('.lembaga-rating-star').forEach(btn => {
+        const aktif = Number(btn.dataset.rating) <= ULASAN_RATING_DIPILIH;
+        btn.classList.toggle('active', aktif);
+        btn.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+      });
+    }
+
+    async function simpanUlasan(lembagaId) {
+      const rating = Number(ULASAN_RATING_DIPILIH);
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        showToast('Pilih rating bintang terlebih dahulu', 'error');
+        return;
+      }
+
+      const textarea = document.getElementById('ulasanKomentar');
+      const komentar = textarea ? textarea.value.trim() : '';
+      if (komentar.length > 1000) {
+        showToast('Komentar maksimal 1000 karakter', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('ulasanSubmitBtn');
+      const originalText = btn ? btn.textContent : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan...';
+      }
+
+      try {
+        const res = await authFetch(`${API_LEMBAGA}/${lembagaId}/ulasan`, {
+          method: ULASAN_MILIK_SAYA ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rating, komentar })
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Gagal menyimpan ulasan');
+
+        const fresh = await ambilUlasanLembaga(lembagaId);
+        const section = document.getElementById('lembagaUlasanSection');
+        if (section && !fresh.error) {
+          section.outerHTML = renderUlasanSection(lembagaId, fresh);
+        } else if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+        showToast(result.message || 'Ulasan berhasil disimpan');
+      } catch (err) {
+        console.error('Error simpan ulasan:', err);
+        showToast(err.message || 'Gagal menyimpan ulasan', 'error');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      }
+    }
+
     async function showLembagaDetail(id) {
       const b = DB_LEMBAGA.find(item => item.lembaga_id === id)
         || DB_FAVORIT.find(item => item.lembaga_id === id)
         || DB_PERBANDINGAN.find(item => item.lembaga_id === id);
       if (!b) return;
 
-      let fotoList = [];
-      try {
-        const res = await authFetch(`${API_LEMBAGA}/${b.lembaga_id}/foto`);
-        if (res.ok) {
-          const json = await res.json();
-          fotoList = Array.isArray(json.data) ? json.data : [];
-        }
-      } catch (err) {
-        console.error('Gagal memuat foto lembaga:', err);
-      }
+      const [fotoList, ulasanResult] = await Promise.all([
+        ambilFotoLembaga(b.lembaga_id),
+        ambilUlasanLembaga(b.lembaga_id)
+      ]);
 
       const rows = [
         ['Kota', b.kota || '-'],
@@ -1109,10 +1338,12 @@
       openDialog({
         title: `${b.nama_lembaga}`,
         modalClass: 'pilar-modal-wide',
+        autoFocus: false,
         body: `
           ${galeriHtml}
           <p>${escapeHtml(b.deskripsi || 'Belum ada deskripsi lembaga.')}</p>
-          <div style="margin-top:10px;">${details}</div>`,
+          <div style="margin-top:10px;">${details}</div>
+          ${renderUlasanSection(b.lembaga_id, ulasanResult)}`,
         confirmText: 'Tutup',
         hideCancel: true
       });

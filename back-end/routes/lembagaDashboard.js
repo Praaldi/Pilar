@@ -393,4 +393,54 @@ router.delete('/foto/:user_id/:foto_id', requireSelf('user_id'), async (req, res
   }
 });
 
+// ==========================================
+// 5. ULASAN & RATING LEMBAGA (tabel ulasan)
+// ==========================================
+
+// GET /api/lembaga-dashboard/ulasan/:user_id
+router.get('/ulasan/:user_id', requireSelf('user_id'), async (req, res) => {
+  try {
+    const lembaga = await getLembagaByUserId(req.params.user_id);
+    if (!lembaga) {
+      return res.json({
+        summary: { total: 0, rata_rating: 0, distribusi: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } },
+        data: []
+      });
+    }
+
+    const [rows] = await db.query(
+      `SELECT u.ulasan_id, u.rating, u.komentar, u.created_at,
+              TRIM(CONCAT(us.first_name, ' ', us.last_name)) AS nama
+       FROM ulasan u
+       INNER JOIN siswa s ON s.siswa_id = u.siswa_id
+       INNER JOIN user us ON us.user_id = s.user_id
+       WHERE u.lembaga_id = ?
+       ORDER BY u.created_at DESC, u.ulasan_id DESC`,
+      [lembaga.lembaga_id]
+    );
+
+    const distribusi = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    let totalRating = 0;
+    const data = rows.map((row) => {
+      const rating = Number(row.rating);
+      totalRating += rating;
+      if (distribusi[rating] !== undefined) distribusi[rating]++;
+      return { ...row, rating };
+    });
+    const total = rows.length;
+
+    res.json({
+      summary: {
+        total,
+        rata_rating: total ? Number((totalRating / total).toFixed(2)) : 0,
+        distribusi
+      },
+      data
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Gagal mengambil ulasan lembaga' });
+  }
+});
+
 module.exports = router;

@@ -31,6 +31,7 @@
       box-shadow: 0 20px 40px rgba(0,0,0,0.2); font-family: inherit;
       animation: pilarModalIn 180ms ease;
     }
+    .pilar-modal:focus { outline: none; }
     @keyframes pilarModalIn {
       from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -186,6 +187,7 @@
     modal.className = 'pilar-modal' + (opts.modalClass ? ' ' + opts.modalClass : '');
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
+    modal.tabIndex = -1;
 
     const title = document.createElement('div');
     title.className = 'pilar-modal-title';
@@ -254,9 +256,13 @@
     };
     document.addEventListener('keydown', activeKeyHandler);
 
-    const firstField = modal.querySelector('input, textarea, select');
-    if (firstField) setTimeout(() => firstField.focus(), 30);
-    else confirmBtn.focus();
+    if (opts.autoFocus === false) {
+      setTimeout(() => modal.focus({ preventScroll: true }), 30);
+    } else {
+      const firstField = modal.querySelector('input, textarea, select');
+      if (firstField) setTimeout(() => firstField.focus(), 30);
+      else confirmBtn.focus();
+    }
 
     return { overlay, body, close };
   };

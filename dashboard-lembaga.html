@@ -411,29 +411,8 @@
             <div class="card-title"><span class="icon" data-icon="star"></span> Ulasan Terbaru</div>
             <a class="card-link" onclick="showSection('ulasan')">Semua <span class="icon" data-icon="arrow-right"></span></a>
           </div>
-          <div class="review-item">
-            <div class="review-top">
-              <div class="review-name">Andi Pratama</div>
-              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
-            </div>
-            <div class="review-text">"Pengajar sangat profesional, materi lengkap dan mudah dipahami."</div>
-            <div class="review-date">2 hari lalu</div>
-          </div>
-          <div class="review-item">
-            <div class="review-top">
-              <div class="review-name">Siti Rahayu</div>
-              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
-            </div>
-            <div class="review-text">"Fasilitas bagus, lokasi strategis. Harga sedikit mahal tapi sepadan."</div>
-            <div class="review-date">5 hari lalu</div>
-          </div>
-          <div class="review-item">
-            <div class="review-top">
-              <div class="review-name">Budi Santoso</div>
-              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
-            </div>
-            <div class="review-text">"Nilai ujian saya meningkat signifikan setelah bimbel di sini!"</div>
-            <div class="review-date">1 minggu lalu</div>
+          <div id="berandaUlasanList">
+            <div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Memuat ulasan...</div>
           </div>
         </div>
       </div>
@@ -631,67 +610,14 @@
       <div class="content-grid">
         <div class="card">
           <div class="card-header"><div class="card-title">Semua Ulasan</div></div>
-          <div class="review-item">
-            <div class="review-top">
-              <div class="review-name">Andi Pratama</div>
-              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span> (5.0)</div>
-            </div>
-            <div class="review-text">"Pengajar sangat profesional, materi lengkap dan mudah dipahami. Sangat membantu persiapan SNBT saya!"</div>
-            <div class="review-date">2 hari lalu</div>
-            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;"><span class="icon" data-icon="message-circle"></span> Balas Ulasan</button>
-          </div>
-          <div class="review-item">
-            <div class="review-top">
-              <div class="review-name">Siti Rahayu</div>
-              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span> (4.0)</div>
-            </div>
-            <div class="review-text">"Fasilitas bagus, lokasi strategis. Harga sedikit mahal tapi sepadan dengan kualitasnya."</div>
-            <div class="review-date">5 hari lalu</div>
-            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;"><span class="icon" data-icon="message-circle"></span> Balas Ulasan</button>
-          </div>
-          <div class="review-item">
-            <div class="review-top">
-              <div class="review-name">Budi Santoso</div>
-              <div class="review-rating"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span> (5.0)</div>
-            </div>
-            <div class="review-text">"Nilai ujian saya meningkat signifikan setelah bimbel di sini! Metode belajarnya unik dan efektif."</div>
-            <div class="review-date">1 minggu lalu</div>
-            <button onclick="replyReview(this)" style="margin-top:6px;font-size:11px;color:var(--primary);border:none;background:none;cursor:pointer;font-weight:600;"><span class="icon" data-icon="message-circle"></span> Balas Ulasan</button>
+          <div id="lembagaUlasanList">
+            <div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Memuat ulasan...</div>
           </div>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:16px;">Ringkasan Rating</div>
-          <div style="text-align:center;margin-bottom:16px;">
-            <div style="font-size:48px;font-weight:800;color:var(--gray-900);">4.8</div>
-            <div style="font-size:20px;color:var(--accent);margin-bottom:4px;"><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span><span class="icon icon-fill" data-icon="star"></span></div>
-            <div style="font-size:13px;color:var(--gray-500);">234 ulasan total</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">5<span class="icon icon-fill" data-icon="star"></span></span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:72%;background:var(--accent);"></div></div>
-              <span style="color:var(--gray-500);">72%</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">4<span class="icon icon-fill" data-icon="star"></span></span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:20%;background:var(--accent);"></div></div>
-              <span style="color:var(--gray-500);">20%</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">3<span class="icon icon-fill" data-icon="star"></span></span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:5%;background:var(--accent);"></div></div>
-              <span style="color:var(--gray-500);">5%</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">2<span class="icon icon-fill" data-icon="star"></span></span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:2%;background:var(--accent);"></div></div>
-              <span style="color:var(--gray-500);">2%</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
-              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;">1<span class="icon icon-fill" data-icon="star"></span></span>
-              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:1%;background:var(--accent);"></div></div>
-              <span style="color:var(--gray-500);">1%</span>
-            </div>
+          <div id="lembagaUlasanRingkasan">
+            <div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Memuat ringkasan...</div>
           </div>
         </div>
       </div>
@@ -799,6 +725,7 @@
       loadMapel();
       loadPromosi();
       loadGaleriFoto();
+      loadUlasanLembaga();
     });
 
     function applyVerifyBadges(status) {
@@ -1135,39 +1062,6 @@
       });
     }
 
-    function replyReview(btn) {
-      const review = btn.closest('.review-item');
-      const reviewer = review.querySelector('.review-name').textContent.trim();
-      const existing = review.querySelector('.review-reply');
-      const previous = existing ? (existing.dataset.reply || '') : '';
-
-      openDialog({
-        title: 'Balas Ulasan',
-        body: `
-          <div class="form-label">Balasan untuk ${escapeHtml(reviewer)}</div>
-          <textarea class="form-input" id="reviewReplyInput" rows="4" placeholder="Tulis balasan Anda...">${escapeHtml(previous)}</textarea>`,
-        confirmText: 'Kirim Balasan',
-        onConfirm() {
-          const val = document.getElementById('reviewReplyInput').value.trim();
-          if (!val) {
-            showToast('Balasan tidak boleh kosong', 'error');
-            return false;
-          }
-          let reply = existing;
-          if (!reply) {
-            reply = document.createElement('div');
-            reply.className = 'review-reply';
-            review.appendChild(reply);
-          }
-          reply.dataset.reply = val;
-          reply.style.cssText = 'margin-top:8px;padding:10px 12px;background:var(--gray-50);border-left:3px solid var(--primary);border-radius:6px;font-size:12px;color:var(--gray-700);line-height:1.5;';
-          reply.innerHTML = `<strong>Balasan Lembaga:</strong> ${escapeHtml(val)}`;
-          btn.innerHTML = icon('pencil') + ' Edit Balasan';
-          showToast(`Balasan untuk ${reviewer} berhasil dikirim!`);
-        }
-      });
-    }
-
     async function changeLogo(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -1346,6 +1240,116 @@
           return false;
         }
       });
+    }
+
+    // === 6. ULASAN & RATING LEMBAGA ===
+    function formatTanggalUlasan(value) {
+      if (!value) return '';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '';
+      return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function buatBintangLembaga(rating) {
+      const nilai = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += i <= nilai
+          ? icon('star', 'icon-fill')
+          : `<span style="color:var(--gray-300);">${icon('star')}</span>`;
+      }
+      return html;
+    }
+
+    function renderItemUlasanLembaga(item, tampilkanNilai) {
+      const komentar = item.komentar
+        ? `"${escapeHtml(item.komentar)}"`
+        : '<em style="color:var(--gray-400);">Tanpa komentar</em>';
+      return `
+        <div class="review-item">
+          <div class="review-top">
+            <div class="review-name">${escapeHtml(item.nama || 'Siswa')}</div>
+            <div class="review-rating">${buatBintangLembaga(item.rating)}${tampilkanNilai ? ` (${Number(item.rating).toFixed(1)})` : ''}</div>
+          </div>
+          <div class="review-text" style="white-space:pre-line;">${komentar}</div>
+          <div class="review-date">${escapeHtml(formatTanggalUlasan(item.created_at))}</div>
+        </div>`;
+    }
+
+    async function loadUlasanLembaga() {
+      const userId = getCurrentUserId();
+      if (!userId) return;
+
+      const loading = '<div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Memuat ulasan...</div>';
+      const listEl = document.getElementById('lembagaUlasanList');
+      const berandaEl = document.getElementById('berandaUlasanList');
+      const ringkasanEl = document.getElementById('lembagaUlasanRingkasan');
+      if (listEl) listEl.innerHTML = loading;
+      if (berandaEl) berandaEl.innerHTML = loading;
+      if (ringkasanEl) ringkasanEl.innerHTML = loading;
+
+      try {
+        const res = await authFetch(`${API_DASHBOARD}/ulasan/${userId}`);
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Gagal memuat ulasan');
+        renderUlasanLembaga(result);
+      } catch (err) {
+        console.error('Gagal memuat ulasan lembaga:', err);
+        const errorHtml = `<div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">${escapeHtml(err.message || 'Gagal memuat ulasan')}</div>`;
+        if (listEl) listEl.innerHTML = errorHtml;
+        if (berandaEl) berandaEl.innerHTML = errorHtml;
+        if (ringkasanEl) ringkasanEl.innerHTML = errorHtml;
+      }
+    }
+
+    function renderUlasanLembaga(result) {
+      const data = Array.isArray(result.data) ? result.data : [];
+      const summary = result.summary || {};
+      const total = Number(summary.total || data.length);
+      const rata = Number(summary.rata_rating || 0);
+      const distribusi = summary.distribusi || {};
+      const emptyHtml = '<div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Belum ada ulasan dari siswa.</div>';
+
+      const berandaEl = document.getElementById('berandaUlasanList');
+      if (berandaEl) {
+        berandaEl.innerHTML = data.length
+          ? data.slice(0, 3).map(item => renderItemUlasanLembaga(item, false)).join('')
+          : emptyHtml;
+      }
+
+      const listEl = document.getElementById('lembagaUlasanList');
+      if (listEl) {
+        listEl.innerHTML = data.length
+          ? data.map(item => renderItemUlasanLembaga(item, true)).join('')
+          : emptyHtml;
+      }
+
+      const ringkasanEl = document.getElementById('lembagaUlasanRingkasan');
+      if (ringkasanEl) {
+        if (total === 0) {
+          ringkasanEl.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px;">Belum ada rating.</div>';
+          return;
+        }
+
+        const baris = [5, 4, 3, 2, 1].map(star => {
+          const jumlah = Number(distribusi[star] || 0);
+          const persen = total > 0 ? Math.round((jumlah / total) * 100) : 0;
+          return `
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+              <span style="display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;min-width:28px;">${star}${icon('star', 'icon-fill')}</span>
+              <div style="flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${persen}%;background:var(--accent);"></div></div>
+              <span style="color:var(--gray-500);min-width:34px;text-align:right;">${persen}%</span>
+            </div>`;
+        }).join('');
+
+        ringkasanEl.innerHTML = `
+          <div style="text-align:center;margin-bottom:16px;">
+            <div style="font-size:48px;font-weight:800;color:var(--gray-900);">${rata.toFixed(1)}</div>
+            <div style="font-size:20px;color:var(--accent);margin-bottom:4px;display:flex;justify-content:center;gap:2px;">${buatBintangLembaga(rata)}</div>
+            <div style="font-size:13px;color:var(--gray-500);">${total} ulasan total</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">${baris}</div>`;
+      }
     }
 
     function saveLembagaSettings() {
