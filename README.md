@@ -37,4 +37,4 @@ Masalah yang kami lihat yaitu dengan adanya siswa yang merasa kesulitan dalam me
 
 > **Catatan keamanan:** akun demo memakai password yang tertulis di halaman login (`demo.html` / `login.html`). `npm run seed:demo` sengaja menolak berjalan di `NODE_ENV=production` atau database remote. Jangan gunakan akun demo di lingkungan produksi; untuk produksi, daftarkan akun admin sendiri dan ganti password secara berkala.
 
-Jika database sudah pernah di-import sebelum penambahan fitur foto profil, cukup jalankan `npm run migrate` agar kolom `user.foto_url` ditambahkan tanpa menghapus data.
+Jika database sudah pernah di-import sebelum penambahan fitur foto profil dan galeri foto lembaga, cukup jalankan `npm run migrate` agar kolom `user.foto_url` dan tabel `lembaga_foto` ditambahkan tanpa menghapus data.

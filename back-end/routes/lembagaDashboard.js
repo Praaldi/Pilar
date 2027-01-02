@@ -1,5 +1,9 @@
 const express = require('express');
 const router = express.Router();
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
 const db = require('../config/db');
 const { requireAuth, requireRole, requireSelf } = require('../middleware/auth');
 
@@ -225,6 +229,167 @@ router.delete('/promosi/:user_id/:promosi_id', requireSelf('user_id'), async (re
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Gagal menghapus promosi' });
+  }
+});
+
+// ==========================================
+// 4. GALERI FOTO LEMBAGA (tabel lembaga_foto)
+// ==========================================
+
+const MAX_FOTO = 8;
+const galleryDir = path.join(__dirname, '..', 'uploads', 'lembaga');
+fs.mkdirSync(galleryDir, { recursive: true });
+
+const galleryExtensions = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp'
+};
+
+const galleryStorage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, galleryDir),
+  filename: (req, file, cb) => {
+    const suffix = crypto.randomBytes(6).toString('hex');
+    cb(null, `lembaga-${req.user.user_id}-${Date.now()}-${suffix}${galleryExtensions[file.mimetype]}`);
+  }
+});
+
+const galleryUpload = multer({
+  storage: galleryStorage,
+  fileFilter: (req, file, cb) => {
+    if (galleryExtensions[file.mimetype]) cb(null, true);
+    else cb(new Error('Format file harus JPG, PNG, atau WEBP'), false);
+  },
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 } // maks 5MB
+});
+
+function uploadGalleryFoto(req, res, next) {
+  galleryUpload.single('foto')(req, res, (err) => {
+    if (!err) return next();
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({ message: 'Ukuran foto maksimal 5MB' });
+    }
+    if (err instanceof multer.MulterError) {
+      return res.status(400).json({ message: `Gagal mengunggah foto: ${err.message}` });
+    }
+    return res.status(400).json({ message: err.message || 'Gagal mengunggah foto' });
+  });
+}
+
+function removeGalleryFile(filePath) {
+  if (!filePath) return;
+  fs.unlink(filePath, (err) => {
+    if (err && err.code !== 'ENOENT') console.warn('Gagal menghapus file galeri:', err.message);
+  });
+}
+
+// GET /api/lembaga-dashboard/foto/:user_id
+router.get('/foto/:user_id', requireSelf('user_id'), async (req, res) => {
+  try {
+    const lembaga = await getLembagaByUserId(req.params.user_id);
+    if (!lembaga) return res.json({ data: [], max: MAX_FOTO });
+
+    const [rows] = await db.query(
+      `SELECT foto_id, lembaga_id, foto_url, created_at
+       FROM lembaga_foto
+       WHERE lembaga_id = ?
+       ORDER BY foto_id ASC`,
+      [lembaga.lembaga_id]
+    );
+    res.json({ data: rows, max: MAX_FOTO });
+  } catch (err) {
+    console.error(err);
+    if (err.code === 'ER_NO_SUCH_TABLE') {
+      return res.status(500).json({ message: 'Tabel foto lembaga belum ada. Jalankan migrasi terlebih dahulu.' });
+    }
+    res.status(500).json({ message: 'Gagal mengambil foto lembaga' });
+  }
+});
+
+// POST /api/lembaga-dashboard/foto
+router.post('/foto', uploadGalleryFoto, async (req, res) => {
+  const cleanup = () => { if (req.file) removeGalleryFile(req.file.path); };
+
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: 'File foto wajib dipilih' });
+    }
+    if (!bodyUserMatches(req)) {
+      cleanup();
+      return res.status(403).json({ message: 'Akses ditolak. Anda tidak boleh mengubah data lembaga lain.' });
+    }
+
+    const lembaga = await getLembagaByUserId(req.user.user_id);
+    if (!lembaga) {
+      cleanup();
+      return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
+    }
+
+    const [countRows] = await db.query(
+      'SELECT COUNT(*) AS total FROM lembaga_foto WHERE lembaga_id = ?',
+      [lembaga.lembaga_id]
+    );
+    if (Number(countRows[0].total) >= MAX_FOTO) {
+      cleanup();
+      return res.status(400).json({ message: `Maksimal ${MAX_FOTO} foto untuk galeri lembaga` });
+    }
+
+    const fotoUrl = `/uploads/lembaga/${req.file.filename}`;
+    const [result] = await db.query(
+      'INSERT INTO lembaga_foto (lembaga_id, foto_url) VALUES (?, ?)',
+      [lembaga.lembaga_id, fotoUrl]
+    );
+
+    res.status(201).json({
+      message: 'Foto berhasil diunggah',
+      data: {
+        foto_id: result.insertId,
+        lembaga_id: lembaga.lembaga_id,
+        foto_url: fotoUrl
+      }
+    });
+  } catch (err) {
+    cleanup();
+    console.error(err);
+    if (err.code === 'ER_NO_SUCH_TABLE') {
+      return res.status(500).json({ message: 'Tabel foto lembaga belum ada. Jalankan migrasi terlebih dahulu.' });
+    }
+    res.status(500).json({ message: 'Gagal mengunggah foto lembaga' });
+  }
+});
+
+// DELETE /api/lembaga-dashboard/foto/:user_id/:foto_id
+router.delete('/foto/:user_id/:foto_id', requireSelf('user_id'), async (req, res) => {
+  const fotoId = Number(req.params.foto_id);
+  if (!Number.isInteger(fotoId) || fotoId <= 0) {
+    return res.status(400).json({ message: 'ID foto tidak valid' });
+  }
+
+  try {
+    const lembaga = await getLembagaByUserId(req.params.user_id);
+    if (!lembaga) return res.status(404).json({ message: 'Lembaga tidak ditemukan' });
+
+    const [rows] = await db.query(
+      'SELECT foto_url FROM lembaga_foto WHERE foto_id = ? AND lembaga_id = ?',
+      [fotoId, lembaga.lembaga_id]
+    );
+    if (rows.length === 0) {
+      return res.status(404).json({ message: 'Foto tidak ditemukan' });
+    }
+
+    await db.query(
+      'DELETE FROM lembaga_foto WHERE foto_id = ? AND lembaga_id = ?',
+      [fotoId, lembaga.lembaga_id]
+    );
+    removeGalleryFile(path.join(galleryDir, path.basename(rows[0].foto_url)));
+
+    res.json({ message: 'Foto berhasil dihapus' });
+  } catch (err) {
+    console.error(err);
+    if (err.code === 'ER_NO_SUCH_TABLE') {
+      return res.status(500).json({ message: 'Tabel foto lembaga belum ada. Jalankan migrasi terlebih dahulu.' });
+    }
+    res.status(500).json({ message: 'Gagal menghapus foto lembaga' });
   }
 });
 

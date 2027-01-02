@@ -183,7 +183,7 @@
     const overlay = document.createElement('div');
     overlay.className = 'pilar-modal-overlay show';
     const modal = document.createElement('div');
-    modal.className = 'pilar-modal';
+    modal.className = 'pilar-modal' + (opts.modalClass ? ' ' + opts.modalClass : '');
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
 

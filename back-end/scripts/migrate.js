@@ -11,6 +11,24 @@ async function main() {
   } else {
     console.log('Kolom user.foto_url sudah ada, tidak ada perubahan.');
   }
+
+  const [fotoTables] = await db.query("SHOW TABLES LIKE 'lembaga_foto'");
+  if (fotoTables.length === 0) {
+    await db.query(`
+      CREATE TABLE lembaga_foto (
+        foto_id    INT          NOT NULL AUTO_INCREMENT,
+        lembaga_id INT          NOT NULL,
+        foto_url   VARCHAR(255) NOT NULL,
+        created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT pk_lembaga_foto PRIMARY KEY (foto_id),
+        CONSTRAINT fk_foto_lembaga FOREIGN KEY (lembaga_id) REFERENCES lembaga (lembaga_id)
+                                       ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
+    console.log('Tabel lembaga_foto berhasil dibuat.');
+  } else {
+    console.log('Tabel lembaga_foto sudah ada, tidak ada perubahan.');
+  }
 }
 
 main()

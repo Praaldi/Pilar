@@ -248,6 +248,37 @@
       overflow: hidden;
     }
 
+    .galeri-card { grid-column: 1 / -1; }
+    .galeri-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .galeri-sub { font-size: 12px; color: var(--gray-500); margin-top: 4px; line-height: 1.5; }
+    .galeri-actions { display: flex; align-items: center; gap: 10px; }
+    .galeri-count { font-size: 12px; font-weight: 600; color: var(--gray-500); }
+    .galeri-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
+    }
+    .galeri-item {
+      position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-md);
+      overflow: hidden; background-color: var(--gray-100);
+      border: 1px solid var(--gray-200);
+    }
+    .galeri-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .galeri-delete {
+      position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
+      border: none; border-radius: 50%; background-color: rgba(17, 24, 39, 0.72);
+      color: var(--white); cursor: pointer; display: flex; align-items: center;
+      justify-content: center; font-size: 13px; transition: background-color var(--transition-fast);
+    }
+    .galeri-delete:hover { background-color: var(--error); }
+    .galeri-empty {
+      grid-column: 1 / -1; text-align: center; padding: 28px 16px;
+      border: 2px dashed var(--gray-200); border-radius: var(--radius-md);
+      background-color: var(--gray-50); color: var(--gray-500); font-size: 13px;
+    }
+    .save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
     @media (max-width: 1024px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .content-grid { grid-template-columns: 1fr; }
@@ -504,6 +535,23 @@
           </div>
           <button class="save-btn" onclick="saveLembaga()">Simpan Perubahan</button>
         </div>
+
+        <div class="card galeri-card">
+          <div class="galeri-head">
+            <div>
+              <div class="card-title"><span class="icon" data-icon="camera"></span> Galeri Foto Lembaga</div>
+              <div class="galeri-sub">Unggah foto bangunan, ruang kelas, atau suasana belajar. Foto akan tampil di halaman detail lembaga untuk siswa.</div>
+            </div>
+            <div class="galeri-actions">
+              <span class="galeri-count" id="galeriCount">0/8</span>
+              <button type="button" class="save-btn" id="galeriUploadBtn" onclick="document.getElementById('galeriInput').click()">Upload Foto</button>
+              <input type="file" id="galeriInput" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="uploadGaleriFoto(this)">
+            </div>
+          </div>
+          <div class="galeri-grid" id="galeriGrid">
+            <div class="galeri-empty">Memuat foto...</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -750,6 +798,7 @@
       loadLembagaProfil();
       loadMapel();
       loadPromosi();
+      loadGaleriFoto();
     });
 
     function applyVerifyBadges(status) {
@@ -1172,6 +1221,131 @@
       } finally {
         input.value = '';
       }
+    }
+
+    // === 5. GALERI FOTO LEMBAGA ===
+    let GALERI_FOTO = [];
+    let GALERI_MAX = 8;
+
+    async function loadGaleriFoto() {
+      const userId = getCurrentUserId();
+      const grid = document.getElementById('galeriGrid');
+      if (!userId || !grid) return;
+
+      grid.innerHTML = '<div class="galeri-empty">Memuat foto...</div>';
+      try {
+        const res = await authFetch(`${API_DASHBOARD}/foto/${userId}`);
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Gagal memuat foto');
+
+        GALERI_FOTO = Array.isArray(result.data) ? result.data : [];
+        GALERI_MAX = result.max || 8;
+        renderGaleriFoto();
+      } catch (err) {
+        console.error('Gagal memuat galeri foto:', err);
+        grid.innerHTML = `<div class="galeri-empty">${escapeHtml(err.message || 'Gagal memuat foto')}</div>`;
+      }
+    }
+
+    function renderGaleriFoto() {
+      const grid = document.getElementById('galeriGrid');
+      const count = document.getElementById('galeriCount');
+      const uploadBtn = document.getElementById('galeriUploadBtn');
+      if (!grid) return;
+
+      if (count) count.textContent = `${GALERI_FOTO.length}/${GALERI_MAX}`;
+      if (uploadBtn) uploadBtn.disabled = GALERI_FOTO.length >= GALERI_MAX;
+
+      if (GALERI_FOTO.length === 0) {
+        grid.innerHTML = '<div class="galeri-empty">Belum ada foto. Klik <strong>Upload Foto</strong> untuk menambahkan foto pertama.</div>';
+        return;
+      }
+
+      grid.innerHTML = GALERI_FOTO.map((foto) => `
+        <div class="galeri-item">
+          <img src="${escapeHtml(foto.foto_url)}" alt="Foto galeri lembaga" loading="lazy">
+          <button type="button" class="galeri-delete" onclick="deleteGaleriFoto(${Number(foto.foto_id)})" title="Hapus foto" aria-label="Hapus foto">${icon('trash')}</button>
+        </div>
+      `).join('');
+    }
+
+    async function uploadGaleriFoto(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        showToast('Format file harus JPG, PNG, atau WEBP', 'error');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 5MB', 'error');
+        return;
+      }
+      if (GALERI_FOTO.length >= GALERI_MAX) {
+        showToast(`Maksimal ${GALERI_MAX} foto untuk galeri lembaga`, 'error');
+        return;
+      }
+
+      const uploadBtn = document.getElementById('galeriUploadBtn');
+      const originalText = uploadBtn ? uploadBtn.textContent : '';
+      if (uploadBtn) {
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = 'Mengunggah...';
+      }
+
+      const formData = new FormData();
+      formData.append('foto', file);
+
+      try {
+        const res = await authFetch(`${API_DASHBOARD}/foto`, {
+          method: 'POST',
+          body: formData
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Gagal mengunggah foto');
+
+        await loadGaleriFoto();
+        showToast('Foto berhasil diunggah!');
+      } catch (err) {
+        console.error('Error upload foto galeri:', err);
+        showToast(err.message || 'Gagal mengunggah foto', 'error');
+      } finally {
+        if (uploadBtn) uploadBtn.textContent = originalText;
+        renderGaleriFoto();
+      }
+    }
+
+    function deleteGaleriFoto(fotoId) {
+      const userId = getCurrentUserId();
+      if (!userId) {
+        showToast('Sesi tidak valid. Silakan login ulang.', 'error');
+        return;
+      }
+
+      openDialog({
+        title: 'Hapus Foto',
+        message: 'Hapus foto ini dari galeri lembaga? Tindakan ini tidak dapat dibatalkan.',
+        confirmText: 'Hapus',
+        confirmClass: 'danger',
+        onConfirm({ close }) {
+          (async () => {
+            try {
+              const res = await authFetch(`${API_DASHBOARD}/foto/${userId}/${fotoId}`, { method: 'DELETE' });
+              const result = await res.json();
+              if (!res.ok) throw new Error(result.message || 'Gagal menghapus foto');
+              close();
+              await loadGaleriFoto();
+              showToast('Foto berhasil dihapus!');
+            } catch (err) {
+              console.error('Error hapus foto galeri:', err);
+              showToast(err.message || 'Gagal menghapus foto', 'error');
+            }
+          })();
+          return false;
+        }
+      });
     }
 
     function saveLembagaSettings() {

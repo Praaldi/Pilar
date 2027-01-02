@@ -9,6 +9,7 @@ DROP TABLE IF EXISTS promosi;
 DROP TABLE IF EXISTS lembaga_mapel;
 DROP TABLE IF EXISTS mata_pelajaran;
 DROP TABLE IF EXISTS admin;
+DROP TABLE IF EXISTS lembaga_foto;
 DROP TABLE IF EXISTS lembaga;
 DROP TABLE IF EXISTS siswa;
 DROP TABLE IF EXISTS user;
@@ -55,6 +56,16 @@ CREATE TABLE lembaga (
     CONSTRAINT pk_lembaga        PRIMARY KEY (lembaga_id),
     CONSTRAINT uq_lembaga_user   UNIQUE (user_id),
     CONSTRAINT fk_lembaga_user   FOREIGN KEY (user_id) REFERENCES user (user_id)
+                                     ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE lembaga_foto (
+    foto_id    INT          NOT NULL AUTO_INCREMENT,
+    lembaga_id INT          NOT NULL,
+    foto_url   VARCHAR(255) NOT NULL,
+    created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_lembaga_foto  PRIMARY KEY (foto_id),
+    CONSTRAINT fk_foto_lembaga  FOREIGN KEY (lembaga_id) REFERENCES lembaga (lembaga_id)
                                      ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

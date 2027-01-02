@@ -230,6 +230,31 @@
     .badge.verified { background-color: #D1FAE5; color: #065F46; }
     .badge.pending { background-color: #FEF3C7; color: #92400E; }
 
+    .pilar-modal.pilar-modal-wide { max-width: 760px; }
+    .lembaga-galeri { margin-bottom: 16px; }
+    .lembaga-galeri-main {
+      display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md);
+      overflow: hidden; background-color: var(--gray-100);
+      border: 1px solid var(--gray-200);
+    }
+    .lembaga-galeri-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lembaga-galeri-thumbs {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 8px; margin-top: 8px;
+    }
+    .lembaga-galeri-thumb {
+      padding: 0; aspect-ratio: 4 / 3; border: 2px solid transparent;
+      border-radius: 6px; overflow: hidden; background-color: var(--gray-100);
+      cursor: pointer;
+    }
+    .lembaga-galeri-thumb.active { border-color: var(--primary); }
+    .lembaga-galeri-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lembaga-galeri-empty {
+      margin-bottom: 16px; padding: 22px 14px; text-align: center;
+      border: 2px dashed var(--gray-200); border-radius: var(--radius-md);
+      background-color: var(--gray-50); color: var(--gray-500); font-size: 12px;
+    }
+
 .page-section { display: none; }
     .page-section.active { display: block; }
 
@@ -1030,11 +1055,23 @@
       }).join('');
     }
 
-    function showLembagaDetail(id) {
+    async function showLembagaDetail(id) {
       const b = DB_LEMBAGA.find(item => item.lembaga_id === id)
         || DB_FAVORIT.find(item => item.lembaga_id === id)
         || DB_PERBANDINGAN.find(item => item.lembaga_id === id);
       if (!b) return;
+
+      let fotoList = [];
+      try {
+        const res = await authFetch(`${API_LEMBAGA}/${b.lembaga_id}/foto`);
+        if (res.ok) {
+          const json = await res.json();
+          fotoList = Array.isArray(json.data) ? json.data : [];
+        }
+      } catch (err) {
+        console.error('Gagal memuat foto lembaga:', err);
+      }
+
       const rows = [
         ['Kota', b.kota || '-'],
         ['Kecamatan', b.kecamatan || '-'],
@@ -1049,14 +1086,47 @@
           <span style="font-weight:600;color:#1F2937;text-align:right;">${escapeHtml(value)}</span>
         </div>`
       ).join('');
+
+      const nama = escapeHtml(b.nama_lembaga);
+      let galeriHtml = '<div class="lembaga-galeri-empty">Belum ada foto dari lembaga ini.</div>';
+      if (fotoList.length > 0) {
+        const utama = escapeHtml(fotoList[0].foto_url);
+        const thumbs = fotoList.length > 1
+          ? `<div class="lembaga-galeri-thumbs">${fotoList.map((foto, i) => `
+              <button type="button" class="lembaga-galeri-thumb${i === 0 ? ' active' : ''}" data-src="${escapeHtml(foto.foto_url)}" onclick="selectLembagaFoto(this)" aria-label="Lihat foto ${i + 1}">
+                <img src="${escapeHtml(foto.foto_url)}" alt="Foto ${i + 1} ${nama}" loading="lazy">
+              </button>`).join('')}</div>`
+          : '';
+        galeriHtml = `
+          <div class="lembaga-galeri">
+            <a class="lembaga-galeri-main" id="lembagaGaleriMain" href="${utama}" target="_blank" rel="noopener" title="Buka foto ukuran penuh">
+              <img src="${utama}" alt="Foto ${nama}">
+            </a>
+            ${thumbs}
+          </div>`;
+      }
+
       openDialog({
         title: `${b.nama_lembaga}`,
+        modalClass: 'pilar-modal-wide',
         body: `
+          ${galeriHtml}
           <p>${escapeHtml(b.deskripsi || 'Belum ada deskripsi lembaga.')}</p>
           <div style="margin-top:10px;">${details}</div>`,
         confirmText: 'Tutup',
         hideCancel: true
       });
+    }
+
+    function selectLembagaFoto(btn) {
+      const src = btn.dataset.src;
+      const main = document.getElementById('lembagaGaleriMain');
+      if (!main || !src) return;
+      main.href = src;
+      const img = main.querySelector('img');
+      if (img) img.src = src;
+      document.querySelectorAll('.lembaga-galeri-thumb').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
     }
 
     function showSection(id, el) {

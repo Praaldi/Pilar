@@ -257,14 +257,6 @@ function forgotPassword(event) {
   showAlert('loginAlert', `Instruksi reset kata sandi telah dikirim ke ${email} (simulasi).`, 'success');
 }
 
-function socialLogin(provider) {
-  showAlert(
-    document.getElementById('loginAlert') ? 'loginAlert' : 'registerAlert',
-    `Login dengan ${provider.charAt(0).toUpperCase() + provider.slice(1)} belum tersedia saat ini.`,
-    'error'
-  );
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   const loginEmail = document.getElementById('loginEmail');
   if (loginEmail) {
